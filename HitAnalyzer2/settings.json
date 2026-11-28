@@ -78,7 +78,7 @@
     "Profile": {
       "Type": "ha_weapon",
       "Name": "weapon1",
-      "Caliber": 20,
+      "Caliber": 0,
       "OffsetX": 0,
       "OffsetY": 0,
       "Trigger": "FirstSpot",
