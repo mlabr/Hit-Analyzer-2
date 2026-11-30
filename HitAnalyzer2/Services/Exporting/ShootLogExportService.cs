@@ -51,7 +51,7 @@ namespace HitAnalyzer2.Services.Exporting
 
         private static void Write(TextWriter writer, ShootingSessionService.CompletedSession session, double total)
         {
-            writer.WriteLine("Shootlog version: 3");
+            writer.WriteLine("Shootlog version: 4");
             writer.WriteLine($"Date: {session.StartedAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}");
             writer.WriteLine($"Time: {session.StartedAt.ToString("HH:mm:ss.fff zzz", CultureInfo.InvariantCulture)}");
             writer.WriteLine($"Shooter: {SingleLine(session.Info.Shooter)}");
@@ -88,6 +88,30 @@ namespace HitAnalyzer2.Services.Exporting
             writer.WriteLine("Score;Diameter_mm");
             foreach (var ring in session.Target.Rings.OrderBy(ring => ring.PointValue))
                 writer.WriteLine($"{Number(ring.PointValue)};{Number(ring.Diameter * session.Target.MillimetersPerUnit)}");
+
+            writer.WriteLine();
+            writer.WriteLine("[AimPath]");
+            writer.WriteLine("Type;HitNo;Data (T in ms relative to hit, X/Y in mm from target center)");
+            for (int i = 0; i < session.Hits.Count; i++)
+                WriteAimPath(writer, session.Hits[i], i + 1, diameter);
+        }
+
+        private static void WriteAimPath(TextWriter writer, HitRecord record, int hitNumber, double? diameter)
+        {
+            var after = record.AimPathAfter ?? Array.Empty<LaserPosition>();
+            if (record.AimPathBefore.Count == 0 && after.Count == 0)
+                return;
+
+            var hit = record.HitPosition;
+            var points = record.AimPathBefore.Concat(after)
+                .Where(point => (long)(point.Time - hit.Time).TotalMilliseconds != 0)
+                .Append(hit)
+                .OrderBy(point => point.Time)
+                .ToArray();
+            string number = hitNumber.ToString(CultureInfo.InvariantCulture);
+            writer.WriteLine($"T;{number};{string.Join(";", points.Select(point => Milliseconds(point.Time - hit.Time)))}");
+            writer.WriteLine($"X;{number};{string.Join(";", points.Select(point => Number((point.X - TargetModel.Center.X) * diameter)))}");
+            writer.WriteLine($"Y;{number};{string.Join(";", points.Select(point => Number((TargetModel.Center.Y - point.Y) * diameter)))}");
         }
 
         private static string SingleLine(string? value) => value?.Replace('\r', ' ').Replace('\n', ' ') ?? "";
