@@ -64,6 +64,7 @@ namespace HitAnalyzer2.Services.Shooting
         private CancellationTokenSource? _sessionTimeout;
 
         private TimeSpan NextDetectionTimestamp { get; set; }
+        private CompletedSession? _pendingExport;
 
         internal event Action? SessionStatusChanged;
         internal event Action<CompletedSession>? SessionCompleted;
@@ -196,17 +197,34 @@ namespace HitAnalyzer2.Services.Shooting
             _sessionEndedAt = elapsed;
             _sessionEndReason = reason;
             StopSessionTimeout();
-            CompleteRecordingFollowPath();
             if (_sessionInfo is { } info && _sessionStartedAt is { } startedAt)
             {
                 var (target, hits) = recording.GetSnapshot();
                 double caliber = hits.Count == 0 ? (double)weaponHandler.Current.CaliberDiameterMm : _lastHitCaliberDiameterMm;
-                SessionCompleted?.Invoke(new(info, _sessionStartedAtLocal,
+                _pendingExport = new(info, _sessionStartedAtLocal,
                     Stopwatch.GetElapsedTime(appStartedTimestampMs, startedAt), elapsed,
-                    _sessionTimeLimit, _sessionHitLimit, reason, caliber, target, hits));
+                    _sessionTimeLimit, _sessionHitLimit, reason, caliber, target, hits);
             }
+            if (_recordingFollowPath is { } follow && _pendingExport is { } pending)
+                _ = FinishExportAfterFollowPathAsync(pending, follow.Record.HitPosition.Time);
+            else
+                CompleteRecordingFollowPath();
             SessionRunningChanged?.Invoke(false);
             SessionStatusChanged?.Invoke();
+        }
+
+        private async Task FinishExportAfterFollowPathAsync(CompletedSession pending, TimeSpan hitTime)
+        {
+            var remaining = hitTime + TimeSpan.FromSeconds(Math.Max(0, shootingSettings.AimPathAfterTimeLimit))
+                - Stopwatch.GetElapsedTime(appStartedTimestampMs);
+            if (remaining > TimeSpan.Zero)
+                await Task.Delay(remaining).ConfigureAwait(false);
+
+            lock (_hitGate)
+            {
+                if (ReferenceEquals(_pendingExport, pending))
+                    CompleteRecordingFollowPath();
+            }
         }
 
         private void StopSessionTimeout()
@@ -317,6 +335,7 @@ namespace HitAnalyzer2.Services.Shooting
             lock (_hitGate)
             {
                 bool wasRunning = _sessionStartedAt.HasValue && !_sessionEndedAt.HasValue;
+                CompleteRecordingFollowPath();
                 StopSessionTimeout();
                 _startCountdown = 0;
                 _sessionStartedAt = null;
@@ -352,6 +371,11 @@ namespace HitAnalyzer2.Services.Shooting
         {
             _recordingFollowPath?.Record.CompleteAimPathAfter();
             _recordingFollowPath = null;
+            if (_pendingExport is { } completed)
+            {
+                _pendingExport = null;
+                SessionCompleted?.Invoke(completed);
+            }
         }
 
         internal (AimPosition? Hit, LaserPosition[] AimPath, LaserPosition[] FollowPath,
@@ -378,6 +402,11 @@ namespace HitAnalyzer2.Services.Shooting
                 if (!CanDetectHits() || (_sessionStartedAt is { } startedAt && frameCapturedTimestampMs < startedAt))
                 {
                     reportGuidance?.Invoke(double.NaN, null, 0);
+                    if (_pendingExport is not null && _recordingFollowPath is not null)
+                    {
+                        var followPosition = _laserDetector.GetLaserPosition(frame, elapsed);
+                        UpdateRecordedFollowPath(followPosition, elapsed, false, frame.Width, frame.Height);
+                    }
                     return GetLastHitSnapshot(weapon);
                 }
 
@@ -485,30 +514,7 @@ namespace HitAnalyzer2.Services.Shooting
 
                 lastHit = _lastHit;
                 aimPath = _lastHitAimPath;
-                var (updatedFollowPath, addedPoint, isCollecting) =
-                    aimPositionHandler.UpdateFollowPath(position, elapsed, startFollowPath);
-                if (startFollowPath || updatedFollowPath.Length > 0)
-                    _lastHitFollowPath = updatedFollowPath;
-
-                if (_recordingFollowPath is { } active && !ReferenceEquals(active.Calibration, calibration.Settings))
-                    CompleteRecordingFollowPath();
-
-                if (_recordingFollowPath is { } pending && updatedFollowPath.Length > 0)
-                {
-                    var oldestTime = updatedFollowPath[0].Time;
-                    int removedCount = 0;
-                    while (removedCount < pending.Path.Count && pending.Path[removedCount].Time < oldestTime)
-                        removedCount++;
-                    pending.Path.RemoveRange(0, removedCount);
-
-                    if (addedPoint is not null &&
-                        MapAimPoint(addedPoint, pending.OffsetX, pending.OffsetY, frame.Width, frame.Height) is { } mapped &&
-                        ReferenceEquals(pending.Calibration, calibration.Settings))
-                        pending.Path.Add(mapped);
-                }
-
-                if (!isCollecting)
-                    CompleteRecordingFollowPath();
+                UpdateRecordedFollowPath(position, elapsed, startFollowPath, frame.Width, frame.Height);
 
                 if (hitRecord is not null && calibrationAtHit is not null &&
                     recording.TryAddNormalizedHitRecord(hitRecord, calibrationAtHit))
@@ -540,6 +546,36 @@ namespace HitAnalyzer2.Services.Shooting
             return (lastHit is { } lastPosition ? weapon.GetAimPosition(lastPosition) : null,
                 aimPath, followPath, lastTargetHit, caliberDiameterMm,
                 position is { } currentPosition ? weapon.GetAimPosition(currentPosition) : null, readiness, (double)weapon.CaliberDiameterMm);
+        }
+
+        private void UpdateRecordedFollowPath(LaserPosition? position, TimeSpan elapsed, bool startFollowPath,
+            int frameWidth, int frameHeight)
+        {
+            var (updatedFollowPath, addedPoint, isCollecting) =
+                aimPositionHandler.UpdateFollowPath(position, elapsed, startFollowPath);
+            if (startFollowPath || updatedFollowPath.Length > 0)
+                _lastHitFollowPath = updatedFollowPath;
+
+            if (_recordingFollowPath is { } active && !ReferenceEquals(active.Calibration, calibration.Settings))
+                CompleteRecordingFollowPath();
+
+            if (_recordingFollowPath is { } pending && updatedFollowPath.Length > 0)
+            {
+                var oldestTime = updatedFollowPath[0].Time;
+                int removedCount = 0;
+                while (removedCount < pending.Path.Count && pending.Path[removedCount].Time < oldestTime)
+                    removedCount++;
+                pending.Path.RemoveRange(0, removedCount);
+
+                if (addedPoint is not null &&
+                    MapAimPoint(addedPoint, pending.OffsetX, pending.OffsetY, frameWidth, frameHeight) is { } mapped &&
+                    ReferenceEquals(pending.Calibration, calibration.Settings))
+                    pending.Path.Add(mapped);
+            }
+
+            if (!isCollecting)
+                CompleteRecordingFollowPath();
+
         }
 
         private void ProcessMonoscopeHit(LaserPosition hit, int frameWidth, int frameHeight)

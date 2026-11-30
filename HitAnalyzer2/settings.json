@@ -11,7 +11,7 @@
     "AimPathTimeLimit": 15,
     "AimPathTimeoutMs": 400,
     "AimPathTimeoutMinimumDuration": 1.5,
-    "AimPathAfterTimeLimit": 4
+    "AimPathAfterTimeLimit": 2
   },
   "Camera": {
     "DeviceId": "\\\\?\\usb#vid_328f\u0026pid_006d\u0026mi_00#6\u002634c3077b\u00260\u00260000#{e5323777-f976-4f5b-9b55-b94699c46e44}\\global",

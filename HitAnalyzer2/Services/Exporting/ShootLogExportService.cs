@@ -91,7 +91,7 @@ namespace HitAnalyzer2.Services.Exporting
 
             writer.WriteLine();
             writer.WriteLine("[AimPath]");
-            writer.WriteLine("Type;HitNo;Data (T in ms relative to hit, X/Y in mm from target center)");
+            writer.WriteLine("Type;HitNo;Data");
             for (int i = 0; i < session.Hits.Count; i++)
                 WriteAimPath(writer, session.Hits[i], i + 1, diameter);
         }
