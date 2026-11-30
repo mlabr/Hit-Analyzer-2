@@ -24,7 +24,7 @@
 <section id="shooting"><h2>Shooting</h2>
 <h3>Shooter and session controls</h3>
 <p>Shooter sets the name included in the exported session. Target, Weapon and Caliber show the current selections; change them in their respective tabs. Show all hits displays the recorded impacts instead of only the latest impact.</p>
-<p>Enable Hit Limits to finish after the specified number of hits. Enable Time Limit to finish after the specified minutes and seconds. When both limits are enabled, the first reached ends the session. Countdown changes the session time display to remaining time when a time limit is active. Start Session uses a three-second start countdown for scored targets. Settings tabs are locked during the start countdown and a running session.</p>
+<p>Enable Hit Limits to finish after the specified number of hits. Enable Time Limit to finish after the specified minutes and seconds. When both limits are enabled, the first reached ends the session. End Session, to the right of Save, manually finishes a running scored session and exports its records even with limits disabled. It also allows an early finish when a limit is active. The button is disabled before the session starts, after it ends and in Monoscope mode. Countdown changes the session time display to remaining time when a time limit is active. Start Session uses a three-second start countdown for scored targets. Settings tabs are locked during the start countdown and a running session.</p>
 <p>Reset shooting clears recorded hits, the last hit, aim paths and session state. Monoscope sessions report target positions; scored-session hit and time limit controls are disabled for Monoscope.</p>
 <h3>Aim, readiness and results</h3>
 <p>The red cross shows the live aim with the weapon offset applied. TimeOut shows the saved approach path; The External Event mode, which is under development and not fully implemented, supports a yellow path before the hit and a cyan path after it. The after-path limit defaults to two seconds and may end earlier when the spot disappears.</p>
@@ -87,6 +87,6 @@
 <h3>Shifted hits or missing weapon</h3>
 <p>Align calibration with the physical target first, then adjust Weapon offset if all impacts have the same shift. If a weapon is missing, check Data/Weapons and the load error message. A valid SelectedWeapon.Profile in settings.json can restore a missing selected file.</p>
 <h3>Missing export</h3>
-<p>Automatic export requires a completed scored session. Check Exports beside the application and any export error on the completion display. With an active after-path, allow up to its configured limit (two seconds by default) for completion. The application folder must be writable.</p>
+<p>Automatic export requires a completed scored session. Use End Session to finish a session without limits. Check Exports beside the application and any export error on the completion display. With an active after-path, allow up to its configured limit (two seconds by default) for completion. The application folder must be writable.</p>
 </section>
 </main></body></html>

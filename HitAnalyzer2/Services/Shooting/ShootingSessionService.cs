@@ -19,7 +19,7 @@ namespace HitAnalyzer2.Services.Shooting
         WeaponHandler weaponHandler, ShootingSettings shootingSettings, DetectionSettings detectionSettings, TargetCalibrationService calibration,
         RecordingService recording, long appStartedTimestampMs)
     {
-        internal enum SessionEndReason { TimeLimit, HitLimit }
+        internal enum SessionEndReason { TimeLimit, HitLimit, Manual }
         internal sealed record SessionInfo(string Shooter, string? Weapon, decimal RealRange, decimal SimulatedRange);
         internal sealed record CompletedSession(SessionInfo Info, DateTimeOffset StartedAt, TimeSpan HitTimeOrigin,
             TimeSpan Elapsed, TimeSpan? TimeLimit, int? HitLimit, SessionEndReason EndReason,
@@ -192,8 +192,22 @@ namespace HitAnalyzer2.Services.Shooting
             return true;
         }
 
+        internal void EndSessionManually()
+        {
+            lock (_hitGate)
+            {
+                if (_sessionStartedAt is not { } startedAt || _sessionEndedAt.HasValue)
+                    return;
+
+                EndSession(Stopwatch.GetElapsedTime(startedAt), SessionEndReason.Manual);
+            }
+        }
+
         private void EndSession(TimeSpan elapsed, SessionEndReason reason)
         {
+            if (_sessionEndedAt.HasValue)
+                return;
+
             _sessionEndedAt = elapsed;
             _sessionEndReason = reason;
             StopSessionTimeout();

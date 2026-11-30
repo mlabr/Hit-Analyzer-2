@@ -76,7 +76,12 @@
                 <TextBlock Text="{Binding DetectionReadiness}" HorizontalAlignment="Center" />
             </StackPanel>
         </Border>
-        <Button Content="Save" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Button Content="Save" HorizontalAlignment="Left"
+                    Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
+            <Button Grid.Column="1" Content="End Session" Command="{Binding EndSessionCommand}"
+                    HorizontalAlignment="Right" />
+        </Grid>
     </StackPanel>
 
 </UserControl>

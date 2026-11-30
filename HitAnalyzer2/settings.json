@@ -73,7 +73,7 @@
     "Method": "Blob",
     "DetectionSensitivity": 1,
     "BrightnessPercent": 50,
-    "ContrastPercent": 56,
+    "ContrastPercent": 49,
     "SaturationPercent": 0,
     "MinimumHitAreaPixels": null,
     "ShowFlares": true,
@@ -98,7 +98,7 @@
       "Caliber": 0,
       "OffsetX": 0,
       "OffsetY": 0,
-      "Trigger": "TimeOut",
+      "Trigger": "NewSpot",
       "NexDetectionInterval": 500
     }
   }

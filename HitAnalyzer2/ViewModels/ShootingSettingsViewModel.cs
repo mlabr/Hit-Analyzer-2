@@ -230,6 +230,15 @@ namespace HitAnalyzer2.ViewModels
 
         private bool CanStartSession() => _shootingSession.GetSessionStatus().CanStart;
 
+        private bool CanEndSession() => !IsMonoscope && _shootingSession.GetSessionStatus().IsRunning;
+
+        [RelayCommand(CanExecute = nameof(CanEndSession))]
+        private void EndSession()
+        {
+            _shootingSession.EndSessionManually();
+            RefreshSessionStatus();
+        }
+
         [RelayCommand(CanExecute = nameof(CanStartSession))]
         private void StartSession()
         {
@@ -256,6 +265,7 @@ namespace HitAnalyzer2.ViewModels
             {
                 ShootingSessionService.SessionEndReason.TimeLimit => "Time limit reached",
                 ShootingSessionService.SessionEndReason.HitLimit => "Hit limit reached",
+                ShootingSessionService.SessionEndReason.Manual => "Session ended manually",
                 _ => null
             };
             if (reason != SessionCompletionReason)
@@ -268,6 +278,7 @@ namespace HitAnalyzer2.ViewModels
             }
 
             StartSessionCommand.NotifyCanExecuteChanged();
+            EndSessionCommand.NotifyCanExecuteChanged();
             OnPropertyChanged(nameof(SessionElapsedText));
             OnPropertyChanged(nameof(StartCountdown));
             OnPropertyChanged(nameof(IsStartCountdownVisible));
