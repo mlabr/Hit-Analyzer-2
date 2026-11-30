@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="HitAnalyzer2.Views.HelpView">
-    <!-- Static conversion of Data/Help/index.html. Update this view when the guide changes. -->
+    <!-- Keep chapter content synchronized with Data/Help/index.html. -->
     <UserControl.Styles>
         <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
         <Style Selector="TextBlock.section"><Setter Property="FontSize" Value="22" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,16,0,0" /></Style>
@@ -10,91 +10,81 @@
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="24" Spacing="12" MaxWidth="760" HorizontalAlignment="Stretch">
             <TextBlock FontSize="28" FontWeight="SemiBold">Hit Analyzer 2 Help</TextBlock>
-            <TextBlock>Hit Analyzer 2 uses a webcam to detect a laser spot, register hits, and show where they landed on a calibrated target. Open <Bold>Help</Bold> or press <Span FontFamily="monospace">F1</Span> to return to this guide.</TextBlock>
+            <HyperlinkButton Content="LISHRA — Libre Shooting Range · lishra.org"
+                             NavigateUri="https://lishra.org" />
+            <TextBlock>Use the chapters below to find the controls in each tab. Complete setup before starting a session.</TextBlock>
             <Button Content="Record your first hit" Tag="#quick-start" Click="NavigateToSection" />
-            <Button Content="Calibrate the target" Tag="#calibration" Click="NavigateToSection" />
-            <Button Content="Settings reference" Tag="#settings" Click="NavigateToSection" />
-            <Button Content="Audio and sound guided aiming" Tag="#audio" Click="NavigateToSection" />
-            <Button Content="Trigger types" Tag="#triggers" Click="NavigateToSection" />
+            <Button Content="Shooting" Tag="#shooting" Click="NavigateToSection" />
+            <Button Content="Weapon" Tag="#weapon" Click="NavigateToSection" />
+            <Button Content="Target" Tag="#target" Click="NavigateToSection" />
+            <Button Content="Audio" Tag="#audio" Click="NavigateToSection" />
+            <Button Content="Camera" Tag="#camera" Click="NavigateToSection" />
+            <Button Content="Detection" Tag="#detection" Click="NavigateToSection" />
+            <Button Content="AppLink" Tag="#applink" Click="NavigateToSection" />
+            <Button Content="About and shared controls" Tag="#about" Click="NavigateToSection" />
             <Button Content="Troubleshooting" Tag="#troubleshooting" Click="NavigateToSection" />
             <TextBlock x:Name="Help_quick_start" Classes="section">Record your first hit</TextBlock>
-            <TextBlock Margin="12,0,0,0">1. Connect your webcam and point it at the target so the shooting area is visible in the preview.</TextBlock>
-            <TextBlock Margin="12,0,0,0">2. Open <Bold>Camera</Bold> and select the webcam. If it is missing from the list, click <Bold>Refresh webcams</Bold>. Choose a camera mode if the list is available, set the preview orientation, and click <Bold>Save</Bold>. On Linux, see <InlineUIContainer><HyperlinkButton Padding="0" Content="camera mode detection" Tag="#linux-camera-modes" Click="NavigateToSection" /></InlineUIContainer> if the mode list is empty.</TextBlock>
-            <TextBlock Margin="12,0,0,0">3. Open <Bold>Weapon</Bold> and select a profile. Choose <Bold>FirstSpot</Bold> for a test with a short laser pulse.</TextBlock>
-            <TextBlock Margin="12,0,0,0">4. <InlineUIContainer><HyperlinkButton Padding="0" Content="Select and calibrate the target" Tag="#calibration" Click="NavigateToSection" /></InlineUIContainer>. Then open <Bold>Shooting</Bold> and click <Bold>Reset shooting</Bold> to start from zero.</TextBlock>
-            <TextBlock Margin="12,0,0,0">5. Fire a test pulse at the target. A hit mapped to the calibrated target increases the <Bold>Hits</Bold> counter. If the counter stays at zero, follow the <InlineUIContainer><HyperlinkButton Padding="0" Content="missed hits checklist" Tag="#missed-hits" Click="NavigateToSection" /></InlineUIContainer>.</TextBlock>
-            <TextBlock x:Name="Help_calibration" Classes="section">Calibrate the target</TextBlock>
-            <TextBlock Margin="12,0,0,0">1. Set the camera, resolution, and flip orientation before calibrating. Keep the camera and target fixed while shooting.</TextBlock>
-            <TextBlock Margin="12,0,0,0">2. Open <Bold>Target</Bold> and select the profile that matches the physical target. Profiles are loaded from JSON files in <Span FontFamily="monospace">Data/Targets</Span> under the application folder. Click <Bold>Reset calibration</Bold> if you need a centered starting shape.</TextBlock>
-            <TextBlock Margin="12,0,0,0">3. Drag the center handle to move the entire guide. Drag the four corner handles until the projected circle follows the outer edge of the physical target and its center matches the bullseye. The guide is yellow when the geometry is valid. If it turns cyan, uncross the edges and spread out the corners until the circle returns.</TextBlock>
-            <TextBlock Margin="12,0,0,0">4. Click <Bold>Save</Bold> to save the calibration together with the current camera settings.</TextBlock>
-            <TextBlock Margin="12,0,0,0">5. Return to <Bold>Shooting</Bold>. Test a hit at a known location and check where the marker appears.</TextBlock>
-            <TextBlock>The calibration scale is shown in millimeters per pixel when available. Check the calibration again after moving the camera or target. Changing the target profile, camera, camera mode, or flip resets the active calibration. Changes to the calibration geometry clear recorded hits.</TextBlock>
-            <TextBlock>Use <Bold>Calibration zoom</Bold> to inspect the calibration at 2×, 4× or 8×. <Bold>Physical distance</Bold> is the distance to the actual target. <Bold>Simulated distance</Bold> sets the distance represented by the target. A <Bold>Monoscope</Bold> profile uses a rectangular calibration and reports positions instead of ring scores.</TextBlock>
-            <TextBlock x:Name="Help_settings" Classes="section">Settings reference</TextBlock>
-            <TextBlock Classes="subsection">Shooting</TextBlock>
-            <TextBlock><Bold>Start Session</Bold> starts a new session using the selected hit limit, time limit and countdown. <Bold>Reset shooting</Bold> clears recorded hits and aim paths. <Bold>Show all hits</Bold> displays the recorded hits on the target.</TextBlock>
-            <TextBlock>The target preview shows the current aim as a red cross with the weapon offset applied. The cross disappears when the camera loses the spot. <Bold>TimeOut</Bold> displays the saved path after a hit. <Bold>External Event</Bold> displays the path before the hit in yellow and the path after it in cyan.</TextBlock>
-            <TextBlock>The readiness circle above <Bold>Save</Bold> is gray for <Bold>Waiting</Bold>, orange for <Bold>Tracking</Bold>, and green for <Bold>Ready</Bold>. <Bold>FirstSpot</Bold> becomes ready after the detection interval. <Bold>NewSpot</Bold> also requires the previous spot to disappear. <Bold>TimeOut</Bold> shows Tracking while building the path and Ready once the path meets the duration and allowed-area requirements. <Bold>External Event</Bold> shows Tracking when a spot is visible and Ready while an accepted trigger press is active.</TextBlock>
-            <TextBlock>Session results show the mean point of impact and the <Bold>CEP50 (R50)</Bold> and <Bold>CEP80 (R80)</Bold> circles. Both are centered on the mean. <Bold>Show smallest 80% circle</Bold> adds the smallest circle covering at least 80% of the recorded hits when available.</TextBlock>
-            <TextBlock Classes="subsection">Camera</TextBlock>
-            <TextBlock>Select a webcam, choose an available resolution and frame rate, and use the flip selector to orient the image. Click <Bold>Save</Bold> to keep your changes.</TextBlock>
-            <TextBlock x:Name="Help_linux_camera_modes" Classes="subsection">Camera mode detection on Linux</TextBlock>
-            <TextBlock>Install the <Span FontFamily="monospace">v4l-utils</Span> package to enable <InlineUIContainer><HyperlinkButton Padding="0" Content="camera mode detection" Tag="#linux-camera-modes" Click="NavigateToSection" /></InlineUIContainer>. Hit Analyzer 2 uses its <Span FontFamily="monospace">v4l2-ctl</Span> command to list supported resolutions, frame rates, and pixel formats. After installing it, open <Bold>Camera</Bold> and click <Bold>Refresh webcams</Bold>. The mode list shows supported modes at 640 × 480 or higher and 25 FPS or faster.</TextBlock>
-            <TextBlock>Without <InlineUIContainer><HyperlinkButton Padding="0" Content="v4l-utils" Tag="#linux-camera-modes" Click="NavigateToSection" /></InlineUIContainer>, the mode selector is unavailable and the camera opens at its default resolution, typically 640 × 480. The exact resolution depends on the camera and driver.</TextBlock>
-            <TextBlock Classes="subsection">Detection</TextBlock>
-            <TextBlock FontWeight="SemiBold">Simple</TextBlock>
-            <TextBlock>Looks for the brightest part of the image that meets the detection threshold.</TextBlock>
-            <TextBlock FontWeight="SemiBold">Blob</TextBlock>
-            <TextBlock>Uses the center of the largest connected bright region that meets the minimum area.</TextBlock>
-            <TextBlock FontWeight="SemiBold">Sensitivity</TextBlock>
-            <TextBlock>Increase sensitivity to pick up dimmer spots. Decrease it if bright areas in the scene are counted as hits.</TextBlock>
-            <TextBlock FontWeight="SemiBold">Brightness, contrast, and saturation</TextBlock>
-            <TextBlock>Adjust the camera image that the detector processes. Check the preview and test a pulse after changing these values.</TextBlock>
-            <TextBlock FontWeight="SemiBold">Show flares</TextBlock>
-            <TextBlock>Highlights bright regions that meet the detection threshold so you can see which parts of the image may affect detection.</TextBlock>
-            <TextBlock FontWeight="SemiBold">Show Allowed Area</TextBlock>
-            <TextBlock>Outlines the allowed area and hatches the margins on the camera image. In <Bold>TimeOut</Bold> mode, the final aim position must fall inside this area to register a hit.</TextBlock>
-            <TextBlock><Bold>Save</Bold> in any settings panel saves the current configuration, including the camera, detection, preview, and target settings.</TextBlock>
-            <TextBlock Classes="subsection">Weapon</TextBlock>
-            <TextBlock>The selector displays each profile as its name followed by its filename in parentheses. Profiles are loaded from JSON files in <Span FontFamily="monospace">Data/Weapons</Span> under the application folder. Selecting a profile applies its saved trigger, interval, and offsets. Click <Bold>Save</Bold> to write the changes to that profile and select it for the next launch.</TextBlock>
-            <TextBlock FontWeight="SemiBold">Next detection interval (ms)</TextBlock>
-            <TextBlock>Set a delay of 100 to 5,000 milliseconds. See <InlineUIContainer><HyperlinkButton Padding="0" Content="Trigger types" Tag="#triggers" Click="NavigateToSection" /></InlineUIContainer> for when the delay starts and how it applies.</TextBlock>
-            <TextBlock FontWeight="SemiBold">Weapon offset (px)</TextBlock>
-            <TextBlock>Adjust X and Y from −100 to +100 pixels to align the displayed aim with the point of aim. Positive X moves it right and positive Y moves it up. Click <Bold>Reset</Bold> to zero both offsets.</TextBlock>
-            <TextBlock>The live red cross shows the detected laser spot. The cyan circle shows the same point after applying the weapon offset.</TextBlock>
-            <TextBlock x:Name="Help_audio" Classes="subsection">Audio</TextBlock>
-            <TextBlock>Use <Bold>Enable audio</Bold> to turn on sound. <Bold>Hit sound effect</Bold> selects a hit sound alone, spoken score, or spoken score with 8- or 12-direction spotter calls.</TextBlock>
-            <TextBlock><Bold>Effect volume</Bold> controls hit sounds, spotter calls and session start and end sounds. <Bold>SGA volume</Bold> independently controls sound guided aiming. Both range from 0 (muted) to 100. The default of 50 uses the normal playback level at the current system volume.</TextBlock>
-            <TextBlock><Bold>Sound guided aiming</Bold> (SGA) works with <Bold>TimeOut</Bold> and <Bold>External Event</Bold> on scored targets. The tone rises with the score and becomes quieter as the aim moves farther outside the scoring rings. Switching to another trigger turns SGA off.</TextBlock>
-            <TextBlock>With <Bold>Stereo guidance</Bold>, <Bold>Focus on Aim</Bold> makes the tone louder on the side of the detected aim and <Bold>Focus on Target</Bold> makes it louder toward the target center. Turning off stereo sends the same tone to both channels. The Audio preview shows the current SGA aim as a red cross and indicates the sound direction with speaker icons.</TextBlock>
-            <TextBlock>Click <Bold>Save</Bold> to keep your audio settings. Advanced tone settings are in <Span FontFamily="monospace">Audio.SGA</Span> in <Span FontFamily="monospace">settings.json</Span>. They include the three frequencies, two pulse periods, quiet-channel gain and duty cycle. Restart after editing the file.</TextBlock>
-            <TextBlock Classes="subsection">AppLink</TextBlock>
-            <TextBlock>Use <Bold>AppLink</Bold> to connect compatible software through HIP. Set the receive and destination ports. <Bold>Advanced settings</Bold> exposes the local and destination addresses and application SID. Use <Bold>Send test message</Bold> to check the connection, then click <Bold>Save</Bold>. Monoscope hits are sent as target coordinates when HIP is enabled.</TextBlock>
-            <TextBlock x:Name="Help_triggers" Classes="section">Trigger types</TextBlock>
-            <TextBlock FontWeight="SemiBold">FirstSpot</TextBlock>
-            <TextBlock>Registers a hit whenever a spot is detected and the interval since the last hit has elapsed. A spot that stays visible can register repeatedly.</TextBlock>
-            <TextBlock FontWeight="SemiBold">NewSpot</TextBlock>
-            <TextBlock>Registers a hit when a spot appears after the interval since the last hit. If it appears too early and stays visible, let it disappear and try again after the interval.</TextBlock>
-            <TextBlock FontWeight="SemiBold">TimeOut</TextBlock>
-            <TextBlock>Tracks the spot while you aim. After the spot disappears and the aim path times out, the last position registers if the path meets the configured minimum duration and the final aim position is inside the allowed area. The included configuration uses a minimum path duration of 1.5 seconds and a timeout of 400 milliseconds without a detected spot.</TextBlock>
-            <TextBlock FontWeight="SemiBold">External Event</TextBlock>
-            <TextBlock>With the main window active, press and hold <Span FontFamily="monospace">T</Span> long enough for the camera to capture the visible spot. Each accepted press can register one hit. The interval starts at the accepted press, even if it yields no hit. Release <Span FontFamily="monospace">T</Span> and wait for the interval before pressing again.</TextBlock>
+            <TextBlock>Connect the webcam and keep the physical target visible. In Camera, select the camera, resolution and image flip. In Weapon, select a profile and use FirstSpot for a short test pulse. In Target, select the matching target and align the calibration guide.</TextBlock>
+            <TextBlock>Return to Shooting, enter the shooter name and configure any session limits. Click Start Session for a recorded session. Use Reset shooting to clear hits and aim paths before another attempt. Save stores the current configuration and selected weapon profile.</TextBlock>
+            <TextBlock x:Name="Help_shooting" Classes="section">Shooting</TextBlock>
+            <TextBlock Classes="subsection">Shooter and session controls</TextBlock>
+            <TextBlock>Shooter sets the name included in the exported session. Target, Weapon and Caliber show the current selections; change them in their respective tabs. Show all hits displays the recorded impacts instead of only the latest impact.</TextBlock>
+            <TextBlock>Enable Hit Limits to finish after the specified number of hits. Enable Time Limit to finish after the specified minutes and seconds. When both limits are enabled, the first reached ends the session. Countdown changes the session time display to remaining time when a time limit is active. Start Session uses a three-second start countdown for scored targets. Settings tabs are locked during the start countdown and a running session.</TextBlock>
+            <TextBlock>Reset shooting clears recorded hits, the last hit, aim paths and session state. Monoscope sessions report target positions; scored-session hit and time limit controls are disabled for Monoscope.</TextBlock>
+            <TextBlock Classes="subsection">Aim, readiness and results</TextBlock>
+            <TextBlock>The red cross shows the live aim with the weapon offset applied. TimeOut shows the saved approach path; The External Event mode, which is under development and not fully implemented, supports a yellow path before the hit and a cyan path after it. The after-path limit defaults to two seconds and may end earlier when the spot disappears.</TextBlock>
+            <TextBlock>The readiness indicator shows Waiting, Tracking or Ready. FirstSpot becomes ready after its detection interval. NewSpot also requires the previous spot to disappear. TimeOut becomes ready when the tracked path meets its minimum duration and allowed-area requirements. External Event readiness is part of the unfinished external-trigger functionality.</TextBlock>
+            <TextBlock>After a scored session, the target shows the impacts and group circles. CEP50 (R50) and CEP80 (R80) are centered on the mean point of impact (MPI). The reported group size is a diameter. The optional Enhanced R80 calculation finds the smallest circle covering at least 80% of hits. Its Show smallest 80% circle control is currently hidden in this build. The score histogram shows the number of hits in each score bin. Results and histogram remain visible as the window is resized; the statistics wrap below the target.</TextBlock>
+            <TextBlock Classes="subsection">Automatic shootlog export</TextBlock>
+            <TextBlock>Completed scored sessions are exported automatically to Exports beside the application. Export errors appear with the completion message. For recorded after-paths, export waits for the final AimPathAfter to finish; this does not extend the session time or register additional hits. External Event support is under development and not fully implemented. Reset or stopping the camera closes the remaining path with the points collected so far.</TextBlock>
+            <TextBlock>Shootlog version 4 contains session details, Hits, Target and AimPath. Each hit with a recorded path has three semicolon-separated rows: T;HitNo;data, X;HitNo;data and Y;HitNo;data. T is milliseconds relative to the hit, with exactly one zero-time hit point. X and Y are millimeters from the target center, positive right and up, with the weapon offset applied. Negative times precede the shot; positive times follow it. Row lengths vary between hits; all three rows for one hit have matching lengths. Select a triplet to transfer it to a spreadsheet.</TextBlock>
+            <TextBlock x:Name="Help_weapon" Classes="section">Weapon</TextBlock>
+            <TextBlock>Select Weapon lists profiles from Data/Weapons as a name followed by the filename. Selecting a profile applies its caliber, trigger, detection interval and offsets. Save writes the edited profile and stores the selection for the next launch. If the selected JSON is missing, the application attempts to recreate it from SelectedWeapon.Profile in settings.json.</TextBlock>
+            <TextBlock Classes="subsection">Caliber</TextBlock>
+            <TextBlock>Enter the projectile diameter. Values below 1 are interpreted as inches and converted to millimeters; values of 1 or more are interpreted as millimeters. The displayed unit identifies the interpretation. Press Enter or leave the field to apply it. Caliber affects scoring at ring boundaries and the displayed impact size. The supplied default profiles use zero caliber and zero offsets.</TextBlock>
+            <TextBlock Classes="subsection">Trigger type</TextBlock>
+            <TextBlock>FirstSpot registers a hit when a spot is visible and the detection interval has elapsed. A continuously visible spot can register repeatedly.</TextBlock>
+            <TextBlock>NewSpot registers a newly appearing spot once the interval has elapsed. A spot appearing too early must disappear before another appearance can count.</TextBlock>
+            <TextBlock>TimeOut tracks the visible spot and registers its last position after it disappears and the path times out. The path must meet the configured minimum duration, and the final corrected aim must be inside the allowed area. The supplied configuration uses a 1.5-second minimum and a 400 ms spot timeout; these are configured in settings.json.</TextBlock>
+            <TextBlock>External Event is under development and is not fully implemented. The listener for an external trigger has not yet been implemented. Next detection interval (ms) ranges from 100 to 5,000; for FirstSpot and NewSpot, the interval starts at the registered hit.</TextBlock>
+            <TextBlock Classes="subsection">Weapon offset (px)</TextBlock>
+            <TextBlock>The X and Y arrow buttons move the correction one camera pixel per click; hold an arrow to repeat. Values range from -100 to +100 pixels. Displayed positive X moves the aim right and displayed positive Y moves it up. Each row also shows its total correction in millimeters using the current calibration. An unavailable scale is shown as a dash.</TextBlock>
+            <TextBlock>The live red cross is the corrected aim. With a nonzero offset, a cyan circle marks the uncorrected laser position. In the Weapon tab, drag the latest hit marker in the target preview to adjust the offset. To center aligns the latest hit with the target center. Reset zeros both offsets. Offset zoom offers 2×, 4× and 8× inspection of the aim area.</TextBlock>
+            <TextBlock x:Name="Help_target" Classes="section">Target</TextBlock>
+            <TextBlock>Select target reads profiles from Data/Targets and displays their names and filenames. Ring diameters and scores come from the selected JSON. MarkedRingPoints identifies the ring where the dark center begins. Monoscope profiles use a rectangular target and report positions instead of ring scores.</TextBlock>
+            <TextBlock Classes="subsection">Calibration</TextBlock>
+            <TextBlock>Choose the camera, resolution and flip before calibrating. Drag the center handle to move the guide, and drag the four corners until the projected outer circle matches the physical target. For Monoscope, match the rectangle to its physical boundaries. Yellow indicates valid geometry; cyan indicates invalid geometry. Correct crossed or collapsed corners before shooting.</TextBlock>
+            <TextBlock>Reset calibration restores the centered starting square. Selecting another target also resets the guide. Changing the camera, camera mode or flip resets calibration. Calibration changes clear recorded hits, so complete and export the session before adjusting the guide. Keep the camera and target fixed after calibration.</TextBlock>
+            <TextBlock>Calibration zoom shows the area under the pointer at 2×, 4× or 8× to help align the guide. Physical distance is the camera setup&#x27;s actual shooting distance in meters. Simulated distance is the represented distance and must be at least the physical distance. Scale at simulated distance shows the corresponding millimeters per camera pixel. Save stores the selection, distances, zoom and calibration.</TextBlock>
+            <TextBlock x:Name="Help_audio" Classes="section">Audio</TextBlock>
+            <TextBlock>Enable audio controls playback. Hit sound effect selects a hit sound, spoken score or spoken score with 8- or 12-direction spotter calls. Effect volume controls hit and session start/end sounds from 0 to 100. SGA volume independently controls the aiming guidance tone; 50 is normal playback level at the current system volume.</TextBlock>
+            <TextBlock>Sound guided aiming (SGA) is available with TimeOut on scored targets. It also supports the External Event mode, which is under development and not fully implemented. The tone rises with the score and becomes quieter farther outside the scoring area. Changing to an unsupported trigger disables SGA.</TextBlock>
+            <TextBlock>Stereo guidance varies the left and right channels. Focus on Aim emphasizes the side of the aim; Focus on Target emphasizes the direction toward the center. With stereo off, both channels receive the same tone. The Audio preview shows the corrected aim and speaker levels.</TextBlock>
+            <TextBlock>Save stores the audio settings. Advanced frequencies, pulse periods, quiet-channel gain and duty cycle are in Audio.SGA in settings.json; restart after editing them. Check the displayed audio error if playback is unavailable.</TextBlock>
+            <TextBlock x:Name="Help_camera" Classes="section">Camera</TextBlock>
+            <TextBlock>Select Camera chooses the webcam. Resolution and frame rate selects an offered mode, including its pixel format. Image flip changes the preview orientation. Refresh webcams repeats discovery; Save stores the camera selection and mode. Recheck calibration after changing these settings.</TextBlock>
+            <TextBlock>The FPS overlay on the camera image measures accepted samples over a time interval. The mode selector shows the requested nominal rate. Lighting, exposure, the driver and processing can affect delivered images; a new sample timestamp can accompany repeated image content.</TextBlock>
+            <TextBlock Classes="subsection">Camera mode detection on Linux</TextBlock>
+            <TextBlock>Install v4l-utils so that v4l2-ctl can list supported camera modes, then use Refresh webcams. The list includes modes of at least 640 × 480 and 25 FPS. Without the tool, mode selection may be unavailable and the camera opens with its driver defaults.</TextBlock>
+            <TextBlock x:Name="Help_detection" Classes="section">Detection</TextBlock>
+            <TextBlock>Detection type selects Simple or Blob. Simple uses the brightest matching pixels to locate the spot. Blob uses the center of the largest connected bright region meeting the configured minimum area.</TextBlock>
+            <TextBlock>Sensitivity ranges from 1 to 99. Increase it for dim spots; reduce it when reflections or lights cause hits. Brightness, Contrast and Saturation adjust the image before detection, so they also affect which pixels qualify.</TextBlock>
+            <TextBlock>Show flares highlights pixels meeting the intensity threshold. Use it to distinguish the laser from unwanted bright areas. Show Allowed Area outlines the accepted region and hatches the excluded margins. TimeOut requires the final corrected aim to fall inside the allowed region. Save stores the detection settings.</TextBlock>
+            <TextBlock x:Name="Help_applink" Classes="section">AppLink</TextBlock>
+            <TextBlock>Enable HIP communication enables exchange with compatible software through HIP over UDP. Receive port is the application&#x27;s incoming port; Destination port is the receiving application&#x27;s port. Match these to the other application&#x27;s settings.</TextBlock>
+            <TextBlock>Advanced settings exposes Local IP address, Destination IP address and Application SID. Use a valid local IP address or the listening wildcard 0.0.0.0, a valid destination IP address, ports from 1 to 65,535 and an SID of exactly eight digits.</TextBlock>
+            <TextBlock>Send test message sends a UDP test using the entered settings. Its status confirms sending; check the receiving application to verify delivery. Save stores the communication settings. When enabled, registered hits are sent to the destination; Monoscope messages contain target coordinates.</TextBlock>
+            <TextBlock x:Name="Help_about" Classes="section">About and shared controls</TextBlock>
+            <TextBlock>About describes Hit Analyzer 2 and its connection to LISHRA — Libre Shooting Range. Theme switches between the available application themes. Help (F1) opens the built-in guide; F1 also opens it from the main window. Help (html) opens Data/Help/index.html in the default browser. Save stores the current configuration.</TextBlock>
             <TextBlock x:Name="Help_troubleshooting" Classes="section">Troubleshooting</TextBlock>
-            <TextBlock Classes="subsection">No camera preview</TextBlock>
-            <TextBlock>Check the camera connection, close other apps that may be using the webcam, and click <Bold>Refresh webcams</Bold>. Select the camera again and try another available camera mode if the preview stays blank.</TextBlock>
-            <TextBlock Classes="subsection">Camera resolution or frame rate is unavailable on Linux</TextBlock>
-            <TextBlock>If the mode selector says <Bold>Could not load camera modes</Bold>, check that <InlineUIContainer><HyperlinkButton Padding="0" Content="v4l-utils" Tag="#linux-camera-modes" Click="NavigateToSection" /></InlineUIContainer> is installed and refresh the camera list.</TextBlock>
-            <TextBlock x:Name="Help_missed_hits" Classes="subsection">The counter misses hits</TextBlock>
-            <TextBlock Margin="12,0,0,0">1. Check that the preview shows the entire shooting area and that the laser spot is inside the frame.</TextBlock>
-            <TextBlock Margin="12,0,0,0">2. Open <Bold>Target</Bold> and check the calibration guides. A hit needs valid calibration to be included in the counter.</TextBlock>
-            <TextBlock Margin="12,0,0,0">3. Turn on <Bold>Show flares</Bold>. Increase sensitivity a little at a time and repeat the test. If the background starts lighting up, reduce glare on the target and test again.</TextBlock>
-            <TextBlock Margin="12,0,0,0">4. If <Bold>Blob</Bold> misses a small spot, try <Bold>Simple</Bold> and compare the counter after a test pulse.</TextBlock>
-            <TextBlock Margin="12,0,0,0">5. Check the selected <InlineUIContainer><HyperlinkButton Padding="0" Content="trigger type" Tag="#triggers" Click="NavigateToSection" /></InlineUIContainer>. With <Bold>NewSpot</Bold>, let the spot disappear and wait for the interval before firing again. With <Bold>TimeOut</Bold>, turn on <Bold>Show Allowed Area</Bold> and check the final aim position. With <Bold>External Event</Bold>, check that the main window is active and that the spot is visible while you hold <Span FontFamily="monospace">T</Span>.</TextBlock>
-            <TextBlock Classes="subsection">The counter increases without a shot</TextBlock>
-            <TextBlock>Use <Bold>Show flares</Bold> to locate bright reflections or background lights in the preview. Remove them from the frame or lower sensitivity, then fire another test pulse.</TextBlock>
-            <TextBlock Classes="subsection">Hits appear in the wrong place on the target</TextBlock>
-            <TextBlock>Open <Bold>Target</Bold> and check the projected circle and center against the physical target. If the calibration lines up but every hit is shifted in the same direction, check the selected profile's <Bold>Weapon offset (px)</Bold>.</TextBlock>
+            <TextBlock Classes="subsection">No preview or missing mode</TextBlock>
+            <TextBlock>Check the camera connection, close other camera applications and use Refresh webcams. Try another mode. On Linux, install v4l-utils if mode detection fails.</TextBlock>
+            <TextBlock Classes="subsection">Missed or unwanted hits</TextBlock>
+            <TextBlock>Keep the spot inside the frame and verify target calibration. Use Show flares to inspect the threshold, then adjust Sensitivity gradually. Try Simple if Blob rejects a small spot. Check trigger timing; NewSpot requires a fresh appearance, and TimeOut requires sufficient tracking time and an allowed final position. External Event is under development and not fully implemented.</TextBlock>
+            <TextBlock Classes="subsection">Shifted hits or missing weapon</TextBlock>
+            <TextBlock>Align calibration with the physical target first, then adjust Weapon offset if all impacts have the same shift. If a weapon is missing, check Data/Weapons and the load error message. A valid SelectedWeapon.Profile in settings.json can restore a missing selected file.</TextBlock>
+            <TextBlock Classes="subsection">Missing export</TextBlock>
+            <TextBlock>Automatic export requires a completed scored session. Check Exports beside the application and any export error on the completion display. With an active after-path, allow up to its configured limit (two seconds by default) for completion. The application folder must be writable.</TextBlock>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
