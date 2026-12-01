@@ -3,7 +3,6 @@ using MiniAudioEx.Core.StandardAPI;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using HitAnalyzer2.Services.Localization;
 
 namespace HitAnalyzer2.Services.Audio
@@ -14,7 +13,6 @@ namespace HitAnalyzer2.Services.Audio
     public sealed class AudioService : IDisposable
     {
         private readonly Dictionary<string, AudioClip> _clips = new(StringComparer.Ordinal);
-        private readonly HashSet<string> _completeLanguages = new(StringComparer.Ordinal);
         private readonly Dictionary<AudioSource, Queue<AudioClip>> _playbacks = new();
         private readonly DispatcherTimer _updateTimer = new() { Interval = TimeSpan.FromMilliseconds(10) };
         private bool _disposed;
@@ -57,15 +55,6 @@ namespace HitAnalyzer2.Services.Audio
                     _clips.Add(name, new AudioClip(File.ReadAllBytes(path)));
                 }
 
-                var englishSamples = _clips.Keys
-                    .Where(name => name.StartsWith("en/", StringComparison.Ordinal))
-                    .Select(name => name[3..]).ToArray();
-                foreach (var languageDirectory in Directory.EnumerateDirectories(directory))
-                {
-                    var language = Path.GetFileName(languageDirectory);
-                    if (englishSamples.Length > 0 && englishSamples.All(name => _clips.ContainsKey($"{language}/{name}")))
-                        _completeLanguages.Add(language);
-                }
             }
             catch
             {
@@ -156,8 +145,8 @@ namespace HitAnalyzer2.Services.Audio
             if (!sample.StartsWith("en/", StringComparison.Ordinal))
                 return sample;
 
-            var language = LocalizationService.Current.SelectedLanguage.Code;
-            return _completeLanguages.Contains(language) ? $"{language}/{sample[3..]}" : sample;
+            var language = AudioSamples.GetLanguageCode(LocalizationService.Current.SelectedLanguage.Code, _clips.Keys);
+            return $"{language}/{sample[3..]}";
         }
 
         private void Update(object? sender, EventArgs e)

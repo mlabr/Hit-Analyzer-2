@@ -316,6 +316,8 @@
                                 <ComboBox ItemsSource="{Binding Source={x:Static loc:LocalizationService.Current}, Path=Languages}"
                                           SelectedItem="{Binding Source={x:Static loc:LocalizationService.Current}, Path=SelectedLanguage, Mode=TwoWay}"
                                           HorizontalAlignment="Stretch" />
+                                <TextBlock Text="{Binding Source={x:Static loc:LocalizationService.Current}, Path=AudioLanguageText}"
+                                           TextWrapping="Wrap" />
                                 <TextBlock Text="{Binding Source={x:Static loc:LocalizationService.Current}, Path=Error}"
                                            TextWrapping="Wrap" />
                                 <StackPanel Spacing="4">

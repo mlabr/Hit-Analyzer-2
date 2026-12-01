@@ -27,6 +27,15 @@ namespace HitAnalyzer2.Services.Localization
         private LanguageOption _selectedLanguage = new("en", "English");
         public event PropertyChangedEventHandler? PropertyChanged;
         public string? Error { get; private set; }
+        public string AudioLanguageText
+        {
+            get
+            {
+                var code = Audio.AudioSamples.GetLanguageCode(SelectedLanguage.Code);
+                var name = Languages.FirstOrDefault(language => language.Code == code)?.Name ?? code;
+                return Translate("Audio language: {0}", $"{name} ({code})");
+            }
+        }
         public string VersionText => Translate("Version {0}",
             typeof(LocalizationService).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
                 ?.InformationalVersion.Split('+')[0].Replace('-', ' ') ?? "");
@@ -111,6 +120,7 @@ namespace HitAnalyzer2.Services.Localization
             PropertyChanged?.Invoke(this, new(nameof(SelectedLanguage)));
             PropertyChanged?.Invoke(this, new(nameof(Error)));
             PropertyChanged?.Invoke(this, new(nameof(VersionText)));
+            PropertyChanged?.Invoke(this, new(nameof(AudioLanguageText)));
         }
 
         public string Translate(string text, params object[] arguments)

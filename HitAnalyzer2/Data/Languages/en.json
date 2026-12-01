@@ -22,7 +22,8 @@
     "Save": "Save",
     "About": "About",
     "Reset": "Reset",
-    "Language": "Language"
+    "Language": "Language",
+    "AudioLanguage": "Audio language: {0}"
   },
   "Audio": {
     "EnableAudio": "Enable audio",

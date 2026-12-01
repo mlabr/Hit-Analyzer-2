@@ -22,7 +22,8 @@
     "Save": "Uložit",
     "About": "O aplikaci",
     "Reset": "Vynulovat",
-    "Language": "Jazyk"
+    "Language": "Jazyk",
+    "AudioLanguage": "Jazyk audia: {0}"
   },
   "Audio": {
     "EnableAudio": "Povolit zvuk",
