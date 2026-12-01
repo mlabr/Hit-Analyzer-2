@@ -3,6 +3,8 @@ using MiniAudioEx.Core.StandardAPI;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using HitAnalyzer2.Services.Localization;
 
 namespace HitAnalyzer2.Services.Audio
 {
@@ -12,6 +14,7 @@ namespace HitAnalyzer2.Services.Audio
     public sealed class AudioService : IDisposable
     {
         private readonly Dictionary<string, AudioClip> _clips = new(StringComparer.Ordinal);
+        private readonly HashSet<string> _completeLanguages = new(StringComparer.Ordinal);
         private readonly Dictionary<AudioSource, Queue<AudioClip>> _playbacks = new();
         private readonly DispatcherTimer _updateTimer = new() { Interval = TimeSpan.FromMilliseconds(10) };
         private bool _disposed;
@@ -52,6 +55,16 @@ namespace HitAnalyzer2.Services.Audio
                 {
                     var name = Path.GetRelativePath(directory, path).Replace(Path.DirectorySeparatorChar, '/');
                     _clips.Add(name, new AudioClip(File.ReadAllBytes(path)));
+                }
+
+                var englishSamples = _clips.Keys
+                    .Where(name => name.StartsWith("en/", StringComparison.Ordinal))
+                    .Select(name => name[3..]).ToArray();
+                foreach (var languageDirectory in Directory.EnumerateDirectories(directory))
+                {
+                    var language = Path.GetFileName(languageDirectory);
+                    if (englishSamples.Length > 0 && englishSamples.All(name => _clips.ContainsKey($"{language}/{name}")))
+                        _completeLanguages.Add(language);
                 }
             }
             catch
@@ -103,7 +116,7 @@ namespace HitAnalyzer2.Services.Audio
         {
             if (_lastShot is { } clips)
             {
-                clips.Enqueue(_clips[sample]);
+                clips.Enqueue(_clips[ResolveSample(sample)]);
                 _lastShot = null;
             }
             else
@@ -123,7 +136,7 @@ namespace HitAnalyzer2.Services.Audio
             var clips = new Queue<AudioClip>(samples.Length);
             foreach (var sample in samples)
             {
-                if (!_clips.TryGetValue(sample, out var clip))
+                if (!_clips.TryGetValue(ResolveSample(sample), out var clip))
                     throw new ArgumentException($"Unknown audio sample '{sample}'.", nameof(samples));
 
                 clips.Enqueue(clip);
@@ -135,6 +148,16 @@ namespace HitAnalyzer2.Services.Audio
             _playbacks.Add(source, clips);
             _updateTimer.Start();
             return clips;
+        }
+
+        private string ResolveSample(string sample)
+        {
+            // Language-independent effects keep their original path.
+            if (!sample.StartsWith("en/", StringComparison.Ordinal))
+                return sample;
+
+            var language = LocalizationService.Current.SelectedLanguage.Code;
+            return _completeLanguages.Contains(language) ? $"{language}/{sample[3..]}" : sample;
         }
 
         private void Update(object? sender, EventArgs e)
