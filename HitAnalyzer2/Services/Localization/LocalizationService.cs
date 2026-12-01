@@ -72,9 +72,9 @@ namespace HitAnalyzer2.Services.Localization
 
         private static Dictionary<string, string> ReadLanguage(string code, bool embeddedOnly = false)
         {
-            string path = Path.Combine(AppContext.BaseDirectory, "Languages", code + ".json");
+            string path = Path.Combine(AppContext.BaseDirectory, "Data", "Languages", code + ".json");
             using var stream = !embeddedOnly && File.Exists(path) ? File.OpenRead(path)
-                : typeof(LocalizationService).Assembly.GetManifestResourceStream($"HitAnalyzer2.Languages.{code}.json")
+                : typeof(LocalizationService).Assembly.GetManifestResourceStream($"HitAnalyzer2.Data.Languages.{code}.json")
                     ?? throw new FileNotFoundException("Language file is missing.", path);
             using var document = JsonDocument.Parse(stream);
             if (document.RootElement.ValueKind != JsonValueKind.Object)
