@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:HitAnalyzer2.ViewModels"
              xmlns:views="using:HitAnalyzer2.Views"
@@ -6,9 +6,9 @@
              x:Class="HitAnalyzer2.Views.WeaponSettingsView"
              x:DataType="vm:WeaponSettingsViewModel">
     <StackPanel Spacing="4">
-        <TextBlock Text="Select Weapon" FontWeight="SemiBold" />
-        <ComboBox HorizontalAlignment="Stretch" AutomationProperties.Name="Weapon"
-                  PlaceholderText="Select a weapon" ItemsSource="{Binding Weapons}"
+        <TextBlock Text="{DynamicResource L.Weapon.SelectWeapon}" FontWeight="SemiBold" />
+        <ComboBox HorizontalAlignment="Stretch" AutomationProperties.Name="{DynamicResource L.Shooting.Weapon}"
+                  PlaceholderText="{DynamicResource L.Weapon.SelectAWeapon}" ItemsSource="{Binding Weapons}"
                   SelectedItem="{Binding SelectedWeapon, Mode=TwoWay}">
             <ComboBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:WeaponProfileItem">
@@ -16,69 +16,83 @@
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
-        <TextBlock Text="Caliber" />
+        <TextBlock Text="{DynamicResource L.Shooting.Caliber}" />
         <Grid ColumnDefinitions="*,*">
             <TextBox Classes="settingsInput" Text="{Binding CaliberText, Mode=OneWay}" LostFocus="CommitCaliberOnLostFocus"
-                     KeyDown="CommitCaliberOnEnter" AutomationProperties.Name="Caliber" />
-            <TextBlock Grid.Column="1" Text="{Binding CaliberUnit}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                     KeyDown="CommitCaliberOnEnter" AutomationProperties.Name="{DynamicResource L.Shooting.Caliber}" />
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0" Text="{Binding CaliberUnit}" />
         </Grid>
-        <TextBlock Text="Trigger type" />
-        <ComboBox HorizontalAlignment="Stretch" AutomationProperties.Name="Trigger type"
+        <TextBlock Text="{DynamicResource L.Weapon.TriggerType}" />
+        <ComboBox HorizontalAlignment="Stretch" AutomationProperties.Name="{DynamicResource L.Weapon.TriggerType}"
                   ItemsSource="{Binding Triggers}"
                   SelectedItem="{Binding SelectedTrigger, Mode=TwoWay}">
             <ComboBox.ItemTemplate>
                 <DataTemplate x:DataType="models:TriggerTypeEnum">
-                    <TextBlock Text="{Binding Converter={x:Static views:WeaponSettingsView.TriggerLabel}}" />
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                <Binding Converter="{x:Static views:WeaponSettingsView.TriggerLabel}" />
+                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
-        <TextBlock Text="Next detection interval (ms)" />
+        <TextBlock Text="{DynamicResource L.Weapon.NextDetectionIntervalMs}" />
         <NumericUpDown Minimum="100" Maximum="5000" Increment="1" ShowButtonSpinner="False"
                        ClipValueToMinMax="True" ParsingNumberStyle="Integer" FormatString="0"
                        Value="{Binding NexDetectionInterval, Mode=TwoWay}"
-                       AutomationProperties.Name="Next detection interval in millis" />
-        <TextBlock Text="{Binding SettingsMessage}" TextWrapping="Wrap"
-                   IsVisible="{Binding SettingsMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                       AutomationProperties.Name="{DynamicResource L.Weapon.NextDetectionIntervalInMillis}" />
+        <TextBlock TextWrapping="Wrap"
+                   IsVisible="{Binding SettingsMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock.Text>
+                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                    <Binding Path="SettingsMessage" />
+                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
         <StackPanel Spacing="4">
-            <TextBlock Text="Weapon offset" />
+            <TextBlock Text="{DynamicResource L.Weapon.WeaponOffset}" />
             <Grid RowDefinitions="Auto,Auto" RowSpacing="4" ColumnDefinitions="Auto,32,Auto,Auto,Auto,*" ColumnSpacing="4">
                 <TextBlock Text="X" VerticalAlignment="Center" />
-                <TextBlock Grid.Column="1" Text="{Binding OffsetX}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding OffsetX}" />
                 <RepeatButton Grid.Column="2" Classes="settingsButton" Content="←" Command="{Binding NudgeOffsetCommand}" CommandParameter="Left"
-                              AutomationProperties.Name="Move offset left one pixel" />
+                              AutomationProperties.Name="{DynamicResource L.Weapon.MoveOffsetLeftOnePixel}" />
                 <RepeatButton Grid.Column="3" Classes="settingsButton" Content="→" Command="{Binding NudgeOffsetCommand}" CommandParameter="Right"
-                              AutomationProperties.Name="Move offset right one pixel" />
+                              AutomationProperties.Name="{DynamicResource L.Weapon.MoveOffsetRightOnePixel}" />
                 <TextBlock Grid.Column="4" VerticalAlignment="Center" IsVisible="False"
-                           Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TargetSettings.OffsetStepText}" />
-                <TextBlock Grid.Column="5" Text="{Binding OffsetXMmText}" VerticalAlignment="Center"
-                           HorizontalAlignment="Right" AutomationProperties.Name="Total horizontal offset in millimeters" />
+ Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TargetSettings.OffsetStepText}" />
+                <TextBlock Grid.Column="5" VerticalAlignment="Center"
+                           HorizontalAlignment="Right" AutomationProperties.Name="{DynamicResource L.Weapon.TotalHorizontalOffsetInMillimeters}" Text="{Binding OffsetXMmText}" />
                 <TextBlock Grid.Row="1" Text="Y" VerticalAlignment="Center" />
-                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DisplayOffsetY}" VerticalAlignment="Center" />
+                <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Text="{Binding DisplayOffsetY}" />
                 <RepeatButton Grid.Row="1" Grid.Column="2" Classes="settingsButton" Content="↑" Command="{Binding NudgeOffsetCommand}" CommandParameter="Up"
-                              AutomationProperties.Name="Move offset up one pixel" />
+                              AutomationProperties.Name="{DynamicResource L.Weapon.MoveOffsetUpOnePixel}" />
                 <RepeatButton Grid.Row="1" Grid.Column="3" Classes="settingsButton" Content="↓" Command="{Binding NudgeOffsetCommand}" CommandParameter="Down"
-                              AutomationProperties.Name="Move offset down one pixel" />
+                              AutomationProperties.Name="{DynamicResource L.Weapon.MoveOffsetDownOnePixel}" />
                 <TextBlock Grid.Row="1" Grid.Column="4" VerticalAlignment="Center" IsVisible="False"
-                           Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TargetSettings.OffsetStepText}" />
-                <TextBlock Grid.Row="1" Grid.Column="5" Text="{Binding OffsetYMmText}" VerticalAlignment="Center"
-                           HorizontalAlignment="Right" AutomationProperties.Name="Total vertical offset in millimeters" />
+ Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TargetSettings.OffsetStepText}" />
+                <TextBlock Grid.Row="1" Grid.Column="5" VerticalAlignment="Center"
+                           HorizontalAlignment="Right" AutomationProperties.Name="{DynamicResource L.Weapon.TotalVerticalOffsetInMillimeters}" Text="{Binding OffsetYMmText}" />
             </Grid>
             <views:CalibrationZoomView x:Name="OffsetZoomPreview" Height="180" IsHitTestVisible="False" />
             <Grid ColumnDefinitions="Auto,64" ColumnSpacing="8">
-                <TextBlock Text="Offset zoom" VerticalAlignment="Center" />
+                <TextBlock Text="{DynamicResource L.Weapon.OffsetZoom}" VerticalAlignment="Center" />
                 <ComboBox x:Name="OffsetZoomSelector" Grid.Column="1" SelectedIndex="0" MinWidth="0"
-                          HorizontalAlignment="Stretch" AutomationProperties.Name="Offset zoom">
+                          HorizontalAlignment="Stretch" AutomationProperties.Name="{DynamicResource L.Weapon.OffsetZoom}">
                     <ComboBoxItem Content="2×" />
                     <ComboBoxItem Content="4×" />
                     <ComboBoxItem Content="8×" />
                 </ComboBox>
             </Grid>
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                <Button Content="To center" Command="{Binding ToCenterCommand}" HorizontalAlignment="Left" />
-                <Button Grid.Column="1" Content="Reset" Command="{Binding ResetOffsetCommand}"
-                        AutomationProperties.Name="Reset weapon offset" HorizontalAlignment="Right" />
+                <Button Content="{DynamicResource L.Weapon.ToCenter}" Command="{Binding ToCenterCommand}" HorizontalAlignment="Left" />
+                <Button Grid.Column="1" Content="{DynamicResource L.Common.Reset}" Command="{Binding ResetOffsetCommand}"
+                        AutomationProperties.Name="{DynamicResource L.Weapon.ResetWeaponOffset}" HorizontalAlignment="Right" />
             </Grid>
-            <Button Content="Save" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
+            <Button Content="{DynamicResource L.Common.Save}" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
         </StackPanel>
     </StackPanel>
 </UserControl>

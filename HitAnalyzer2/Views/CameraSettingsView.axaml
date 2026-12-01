@@ -1,27 +1,47 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:HitAnalyzer2.ViewModels"
              x:Class="HitAnalyzer2.Views.CameraSettingsView"
              x:DataType="vm:CameraSettingsViewModel">
     <StackPanel Spacing="4">
-        <TextBlock Text="Select Camera" FontWeight="SemiBold" />
-        <ComboBox PlaceholderText="Select camera" HorizontalAlignment="Stretch"
+        <TextBlock Text="{DynamicResource L.Camera.SelectCamera}" FontWeight="SemiBold" />
+        <ComboBox PlaceholderText="{DynamicResource L.Camera.SelectCamera2}" HorizontalAlignment="Stretch"
                   ItemsSource="{Binding Cameras}" SelectedItem="{Binding SelectedCamera, Mode=TwoWay}"
                   IsEnabled="{Binding !IsDiscoveringCameras}"
-                  AutomationProperties.Name="Select Camera" />
-        <TextBlock Text="Resolution and frame rate" />
-        <ComboBox PlaceholderText="{Binding CameraModePlaceholder}" HorizontalAlignment="Stretch"
+                  AutomationProperties.Name="{DynamicResource L.Camera.SelectCamera}" />
+        <TextBlock Text="{DynamicResource L.Camera.ResolutionAndFrameRate}" />
+        <ComboBox HorizontalAlignment="Stretch"
                   ItemsSource="{Binding CameraModes}" SelectedItem="{Binding SelectedCameraMode, Mode=TwoWay}"
                   IsEnabled="{Binding CanSelectCameraMode}"
-                  AutomationProperties.Name="Resolution and frame rate" />
-        <TextBlock Text="Image flip" />
+                  AutomationProperties.Name="{DynamicResource L.Camera.ResolutionAndFrameRate}">
+            <ComboBox.PlaceholderText>
+                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                    <Binding Path="CameraModePlaceholder" />
+                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                </MultiBinding>
+            </ComboBox.PlaceholderText>
+        </ComboBox>
+        <TextBlock Text="{DynamicResource L.Camera.ImageFlip}" />
         <ComboBox HorizontalAlignment="Stretch"
                   ItemsSource="{Binding CameraFlipOptions}" SelectedItem="{Binding SelectedCameraFlip, Mode=TwoWay}"
-                  AutomationProperties.Name="Image flip" />
-        <Button Content="Refresh webcams" Command="{Binding RefreshCamerasCommand}"
+                  AutomationProperties.Name="{DynamicResource L.Camera.ImageFlip}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:CompileBindings="False">
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                <Binding Path="Label" />
+                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Button Content="{DynamicResource L.Camera.RefreshWebcams}" Command="{Binding RefreshCamerasCommand}"
                  IsEnabled="{Binding !IsDiscoveringCameras}" />
 
-        <Button Content="Save" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
+        <Button Content="{DynamicResource L.Common.Save}" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
     </StackPanel>
 
 </UserControl>

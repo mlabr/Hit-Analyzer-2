@@ -200,6 +200,12 @@ namespace HitAnalyzer2.Views
         private void ShowHtmlHelp(object? sender, RoutedEventArgs e)
         {
             string helpPath = Path.Combine(AppContext.BaseDirectory, "Data", "Help", "index.html");
+            if (Services.Localization.LocalizationService.Current.SelectedLanguage.Code == "cs")
+            {
+                string translatedHelp = Path.Combine(AppContext.BaseDirectory, "Data", "Help", "cs", "index.html");
+                if (File.Exists(translatedHelp))
+                    helpPath = translatedHelp;
+            }
             try
             {
                 if (!File.Exists(helpPath))

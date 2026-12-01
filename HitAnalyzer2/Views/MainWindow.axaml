@@ -1,4 +1,4 @@
-<Window xmlns="https://github.com/avaloniaui"
+<Window xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:HitAnalyzer2.ViewModels"
         xmlns:views="using:HitAnalyzer2.Views"
@@ -21,29 +21,42 @@
 
     <Grid RowDefinitions="Auto,*">
         <Menu x:Name="SettingsMenu" IsEnabled="{Binding ShootingSettings.IsTabSwitchingEnabled}">
-            <MenuItem Header="_Shooting" Click="ShowShootingSettings" Classes.active="{Binding #ShootingSettings.IsVisible}" />
-            <MenuItem Header="_Weapon" Click="ShowWeaponSettings" Classes.active="{Binding #WeaponSettings.IsVisible}" />
-            <MenuItem Header="_Target" Click="ShowTargetSettings" Classes.active="{Binding #TargetSettings.IsVisible}" />
-            <MenuItem Header="Audi_o" Click="ShowAudioSettings" Classes.active="{Binding #AudioSettings.IsVisible}" />
-            <MenuItem Header="_Camera" Click="ShowCameraSettings" Classes.active="{Binding #CameraSettings.IsVisible}" />
-            <MenuItem Header="_Detection" Click="ShowDetectionSettings" Classes.active="{Binding #DetectionSettings.IsVisible}" />
-            <MenuItem Header="App_Link" Click="ShowAppLink" Classes.active="{Binding #AppLink.IsVisible}" />
-            <MenuItem Header="_About" Click="ShowAbout" Classes.active="{Binding #About.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.Shooting}" Click="ShowShootingSettings" Classes.active="{Binding #ShootingSettings.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.Weapon}" Click="ShowWeaponSettings" Classes.active="{Binding #WeaponSettings.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.Target}" Click="ShowTargetSettings" Classes.active="{Binding #TargetSettings.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.AudiO}" Click="ShowAudioSettings" Classes.active="{Binding #AudioSettings.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.Camera}" Click="ShowCameraSettings" Classes.active="{Binding #CameraSettings.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.Detection}" Click="ShowDetectionSettings" Classes.active="{Binding #DetectionSettings.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.AppLink}" Click="ShowAppLink" Classes.active="{Binding #AppLink.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.About}" Click="ShowAbout" Classes.active="{Binding #About.IsVisible}" />
         </Menu>
         <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" ColumnDefinitions="Auto,*">
             <Grid x:Name="SessionElapsed" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8"
                   Margin="12,0" IsHitTestVisible="False">
                 <StackPanel VerticalAlignment="Center" IsVisible="{Binding ShootingSettings.IsSessionComplete}">
-                    <TextBlock Text="Session complete" FontWeight="SemiBold"
+                    <TextBlock Text="{DynamicResource L.MainWindow.SessionComplete}" FontWeight="SemiBold"
                                Foreground="{DynamicResource AccentTextBrush}" />
-                    <TextBlock Text="{Binding ShootingSettings.SessionCompletionReason}" TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding ExportError}" TextWrapping="Wrap"
-                               IsVisible="{Binding ExportError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <TextBlock TextWrapping="Wrap">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                <Binding Path="ShootingSettings.SessionCompletionReason" />
+                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap"
+                               IsVisible="{Binding ExportError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                <Binding Path="ExportError" />
+                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="Time" FontSize="32" />
-                    <TextBlock Text="{Binding ShootingSettings.SessionElapsedText}"
-                               Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" />
+                    <TextBlock Text="{DynamicResource L.MainWindow.Time}" FontSize="32" />
+                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Text="{Binding ShootingSettings.SessionElapsedText}" />
                 </StackPanel>
             </Grid>
             <Grid x:Name="AudioPreview" Grid.Row="1" Grid.Column="1" RowDefinitions="*,Auto" IsVisible="False">
@@ -78,11 +91,25 @@
             <Grid x:Name="CameraPreview" Grid.Row="1" Grid.Column="1">
                 <Image x:Name="PreviewImage" Source="{Binding CameraPreview.WebcamImage}" Stretch="Uniform"
                        StretchDirection="Both" />
-                <TextBlock Text="{Binding CameraPreview.StatusMessage}" TextWrapping="Wrap" Margin="16"
-                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                <TextBlock Text="{Binding CameraPreview.FpsText}" Foreground="{DynamicResource SuccessTextBrush}" Background="{DynamicResource SuccessSurfaceBrush}"
+                <TextBlock TextWrapping="Wrap" Margin="16"
+                           HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                            <Binding Path="CameraPreview.StatusMessage" />
+                            <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Foreground="{DynamicResource SuccessTextBrush}" Background="{DynamicResource SuccessSurfaceBrush}"
                            Margin="10" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Top"
-                           IsVisible="{Binding CameraPreview.FpsText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                           IsVisible="{Binding CameraPreview.FpsText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                            <Binding Path="CameraPreview.FpsText" />
+                            <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
                 <views:CameraCalibrationOverlay x:Name="CalibrationOverlay" IsVisible="False" />
                 <views:AimOverlay Aim="{Binding CameraPreview.PreviewAim}"
                                   SourceSize="{Binding #PreviewImage.Source.Size}"
@@ -103,22 +130,50 @@
                                 Background="{DynamicResource PanelBrush}"
                                 IsVisible="{Binding MeanHitGroupText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="{Binding Cep50Text}" Foreground="{DynamicResource Cep50Brush}"
-                                           TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding MeanHitGroupText}" Foreground="{DynamicResource MeanHitGroupBrush}"
-                                           TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding SmallestHitGroupText}" Foreground="{DynamicResource SmallestHitGroupBrush}"
+                                <TextBlock Foreground="{DynamicResource Cep50Brush}"
+                                           TextWrapping="Wrap">
+                                    <TextBlock.Text>
+                                        <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                            <Binding Path="Cep50Text" />
+                                            <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Foreground="{DynamicResource MeanHitGroupBrush}"
+                                           TextWrapping="Wrap">
+                                    <TextBlock.Text>
+                                        <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                            <Binding Path="MeanHitGroupText" />
+                                            <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Foreground="{DynamicResource SmallestHitGroupBrush}"
                                            TextWrapping="Wrap"
-                                           IsVisible="{Binding SmallestHitGroupText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                <TextBlock Text="{Binding MeanPointOfImpactText}" Foreground="{DynamicResource MeanHitGroupBrush}"
+                                           IsVisible="{Binding SmallestHitGroupText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                    <TextBlock.Text>
+                                        <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                            <Binding Path="SmallestHitGroupText" />
+                                            <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Foreground="{DynamicResource MeanHitGroupBrush}"
                                            TextWrapping="Wrap"
-                                           IsVisible="{Binding MeanPointOfImpactText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                           IsVisible="{Binding MeanPointOfImpactText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                    <TextBlock.Text>
+                                        <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                            <Binding Path="MeanPointOfImpactText" />
+                                            <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
                             </StackPanel>
                         </Border>
                         <Border x:Name="ResultScoreHistogram"
                                 Margin="8" Padding="6" Background="{DynamicResource PanelBrush}"
                                 ClipToBounds="True">
-                            <ItemsControl ItemsSource="{Binding ScoreHistogram}" AutomationProperties.Name="Score distribution">
+                            <ItemsControl ItemsSource="{Binding ScoreHistogram}" AutomationProperties.Name="{DynamicResource L.MainWindow.ScoreDistribution}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <StackPanel Orientation="Horizontal" Spacing="2" />
@@ -128,12 +183,12 @@
                                     <DataTemplate x:DataType="vm:ScoreHistogramBin">
                                         <Grid RowDefinitions="60,Auto" MinWidth="14">
                                             <StackPanel VerticalAlignment="Bottom" Spacing="2">
-                                                <TextBlock Text="{Binding Count}" FontSize="11" HorizontalAlignment="Center" />
+                                                <TextBlock FontSize="11" HorizontalAlignment="Center" Text="{Binding Count}" />
                                                 <Border Width="8" Height="{Binding BarHeight}" HorizontalAlignment="Center"
                                                         Background="{DynamicResource AccentTextBrush}" />
                                             </StackPanel>
-                                            <TextBlock Grid.Row="1" Text="{Binding Score}" FontSize="11"
-                                                       HorizontalAlignment="Center" />
+                                            <TextBlock Grid.Row="1"  FontSize="11"
+                                                       HorizontalAlignment="Center" Text="{Binding Score}" />
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -151,18 +206,23 @@
                         <Grid Width="160" Height="160">
                             <Grid IsVisible="{Binding ShootingSettings.IsStartCountdownVisible}">
                                 <Border Background="{DynamicResource PanelBrush}" Opacity="0.85" />
-                                <TextBlock Text="{Binding ShootingSettings.StartCountdown}"
-                                           Foreground="{DynamicResource AccentTextBrush}"
+                                <TextBlock Foreground="{DynamicResource AccentTextBrush}"
                                            FontSize="128" FontWeight="Bold"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding ShootingSettings.StartCountdown}" />
                             </Grid>
                             <Grid IsVisible="{Binding ShootingSettings.IsSessionCompleteOverlayVisible}">
                                 <Border Background="{DynamicResource PanelBrush}" Opacity="0.85" />
                                 <StackPanel Margin="8" Spacing="4" VerticalAlignment="Center">
-                                    <TextBlock Text="Session complete" TextAlignment="Center" TextWrapping="Wrap"
+                                    <TextBlock Text="{DynamicResource L.MainWindow.SessionComplete}" TextAlignment="Center" TextWrapping="Wrap"
                                                Foreground="{DynamicResource AccentTextBrush}" FontSize="20" FontWeight="Bold" />
-                                    <TextBlock Text="{Binding ShootingSettings.SessionCompletionReason}"
-                                               TextAlignment="Center" TextWrapping="Wrap" FontSize="12" />
+                                    <TextBlock TextAlignment="Center" TextWrapping="Wrap" FontSize="12">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                                <Binding Path="ShootingSettings.SessionCompletionReason" />
+                                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
                                 </StackPanel>
                             </Grid>
                         </Grid>
@@ -174,16 +234,23 @@
                 <views:HelpView x:Name="HelpContent" IsVisible="False" />
             </Grid>
             <StackPanel x:Name="HitCounter" Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="10,0,10,10">
-                    <TextBlock Text="Score" FontSize="32" />
-                    <TextBlock x:Name="RecordedScore" Text="{Binding ShootingSettings.LastHitScore}"
-                               Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Margin="0,0,76,0" />
-                    <TextBlock x:Name="WeaponPreviewScore" Text="{Binding CameraPreview.WeaponPreviewScore, TargetNullValue='0'}"
+                    <TextBlock Text="{DynamicResource L.MainWindow.Score}" FontSize="32" />
+                    <TextBlock x:Name="RecordedScore"
+                               Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Margin="0,0,76,0" Text="{Binding ShootingSettings.LastHitScore}" />
+                    <TextBlock x:Name="WeaponPreviewScore"
                                Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Margin="0,0,76,0"
-                               IsVisible="False" />
-                    <TextBlock Text="Hits" FontSize="32" />
-                    <TextBlock Text="{Binding ShootingSettings.HitCount}" Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Margin="0,0,76,0" />
-                    <TextBlock Text="Total" FontSize="32" />
-                    <TextBlock Text="{Binding ShootingSettings.TotalScore}" Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" MinWidth="72" />
+                               IsVisible="False">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                <Binding Path="CameraPreview.WeaponPreviewScore" TargetNullValue="0" />
+                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock Text="{DynamicResource L.MainWindow.Hits}" FontSize="32" />
+                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Margin="0,0,76,0" Text="{Binding ShootingSettings.HitCount}" />
+                    <TextBlock Text="{DynamicResource L.MainWindow.Total}" FontSize="32" />
+                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" MinWidth="72" Text="{Binding ShootingSettings.TotalScore}" />
             </StackPanel>
             <Border x:Name="SettingsPanel" Grid.RowSpan="3" Width="280" BorderThickness="0,0,1,0"
                     Background="{DynamicResource PanelBrush}"
@@ -245,20 +312,46 @@
                             <views:AppLinkView x:Name="AppLink" IsVisible="False"
                                                DataContext="{Binding AppLink}" />
                             <StackPanel x:Name="About" IsVisible="False" Spacing="4">
+                                <TextBlock Text="{DynamicResource L.Common.Language}" />
+                                <ComboBox ItemsSource="{Binding Source={x:Static loc:LocalizationService.Current}, Path=Languages}"
+                                          SelectedItem="{Binding Source={x:Static loc:LocalizationService.Current}, Path=SelectedLanguage, Mode=TwoWay}"
+                                          HorizontalAlignment="Stretch" />
+                                <TextBlock Text="{Binding Source={x:Static loc:LocalizationService.Current}, Path=Error}"
+                                           TextWrapping="Wrap" />
                                 <StackPanel Spacing="4">
-                                    <TextBlock Text="Theme" />
+                                    <TextBlock Text="{DynamicResource L.MainWindow.Theme}" />
                                     <ComboBox ItemsSource="{Binding ShootingSettings.ThemeOptions}"
                                               SelectedIndex="{Binding ShootingSettings.SelectedThemeIndex, Mode=TwoWay}"
-                                              AutomationProperties.Name="Application theme"
-                                              HorizontalAlignment="Stretch" />
+                                              AutomationProperties.Name="{DynamicResource L.MainWindow.ApplicationTheme}"
+                                              HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:CompileBindings="False">
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                <Binding Path="." />
+                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
                                 </StackPanel>
-                                <Button Content="Help (F1)" Click="ShowHelp" />
-                                <Button Content="Help (html)" Click="ShowHtmlHelp" />
-                                <Button Content="About" Click="ShowAbout" />
+                                <Button Content="{DynamicResource L.MainWindow.HelpF1}" Click="ShowHelp" />
+                                <Button Content="{DynamicResource L.MainWindow.HelpHtml}" Click="ShowHtmlHelp" />
+                                <Button Content="{DynamicResource L.Common.About}" Click="ShowAbout" />
                             </StackPanel>
                         </Grid>
-                        <TextBlock Text="{Binding ConfigurationMessage}" TextWrapping="Wrap"
-                                   IsVisible="{Binding ConfigurationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <TextBlock TextWrapping="Wrap"
+                                   IsVisible="{Binding ConfigurationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <TextBlock.Text>
+                                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                    <Binding Path="ConfigurationMessage" />
+                                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
                     </StackPanel>
                 </ScrollViewer>
             </Border>

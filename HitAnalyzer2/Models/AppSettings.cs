@@ -10,6 +10,7 @@ namespace HitAnalyzer2
 {
     internal sealed record AppSettings
     {
+        public string Language { get; init; } = "en";
         public ThemePreference Theme { get; init; } = ThemePreference.System;
         public ShootingSettings Shooting { get; init; } = new();
         public CameraSettings Camera { get; init; } = new();

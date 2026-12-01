@@ -9,82 +9,82 @@
     </UserControl.Styles>
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="24" Spacing="12" MaxWidth="760" HorizontalAlignment="Stretch">
-            <TextBlock FontSize="28" FontWeight="SemiBold">Hit Analyzer 2 Help</TextBlock>
+            <TextBlock FontSize="28" FontWeight="SemiBold" Text="{DynamicResource L.Help.IntroductionText1}" />
             <HyperlinkButton Content="LISHRA — Libre Shooting Range · lishra.org"
                              NavigateUri="https://lishra.org" />
-            <TextBlock>Use the chapters below to find the controls in each tab. Complete setup before starting a session.</TextBlock>
-            <Button Content="Record your first hit" Tag="#quick-start" Click="NavigateToSection" />
-            <Button Content="Shooting" Tag="#shooting" Click="NavigateToSection" />
-            <Button Content="Weapon" Tag="#weapon" Click="NavigateToSection" />
-            <Button Content="Target" Tag="#target" Click="NavigateToSection" />
-            <Button Content="Audio" Tag="#audio" Click="NavigateToSection" />
-            <Button Content="Camera" Tag="#camera" Click="NavigateToSection" />
-            <Button Content="Detection" Tag="#detection" Click="NavigateToSection" />
-            <Button Content="AppLink" Tag="#applink" Click="NavigateToSection" />
-            <Button Content="About and shared controls" Tag="#about" Click="NavigateToSection" />
-            <Button Content="Troubleshooting" Tag="#troubleshooting" Click="NavigateToSection" />
-            <TextBlock x:Name="Help_quick_start" Classes="section">Record your first hit</TextBlock>
-            <TextBlock>Connect the webcam and keep the physical target visible. In Camera, select the camera, resolution and image flip. In Weapon, select a profile and use FirstSpot for a short test pulse. In Target, select the matching target and align the calibration guide.</TextBlock>
-            <TextBlock>Return to Shooting, enter the shooter name and configure any session limits. Click Start Session for a recorded session. Use Reset shooting to clear hits and aim paths before another attempt. Save stores the current configuration and selected weapon profile.</TextBlock>
-            <TextBlock x:Name="Help_shooting" Classes="section">Shooting</TextBlock>
-            <TextBlock Classes="subsection">Shooter and session controls</TextBlock>
-            <TextBlock>Shooter sets the name included in the exported session. Target, Weapon and Caliber show the current selections; change them in their respective tabs. Show all hits displays the recorded impacts instead of only the latest impact.</TextBlock>
-            <TextBlock>Enable Hit Limits to finish after the specified number of hits. Enable Time Limit to finish after the specified minutes and seconds. When both limits are enabled, the first reached ends the session. End Session, to the right of Save, manually finishes a running scored session and exports its records even with limits disabled. It also allows an early finish when a limit is active. The button is disabled before the session starts, after it ends and in Monoscope mode. Countdown changes the session time display to remaining time when a time limit is active. Start Session uses a three-second start countdown for scored targets. Settings tabs are locked during the start countdown and a running session.</TextBlock>
-            <TextBlock>Reset shooting clears recorded hits, the last hit, aim paths and session state. Monoscope sessions report target positions; scored-session hit and time limit controls are disabled for Monoscope.</TextBlock>
-            <TextBlock Classes="subsection">Aim, readiness and results</TextBlock>
-            <TextBlock>The red cross shows the live aim with the weapon offset applied. TimeOut shows the saved approach path; The External Event mode, which is under development and not fully implemented, supports a yellow path before the hit and a cyan path after it. The after-path limit defaults to two seconds and may end earlier when the spot disappears.</TextBlock>
-            <TextBlock>The readiness indicator shows Waiting, Tracking or Ready. FirstSpot becomes ready after its detection interval. NewSpot also requires the previous spot to disappear. TimeOut becomes ready when the tracked path meets its minimum duration and allowed-area requirements. External Event readiness is part of the unfinished external-trigger functionality.</TextBlock>
-            <TextBlock>After a scored session, the target shows the impacts and group circles. CEP50 (R50) and CEP80 (R80) are centered on the mean point of impact (MPI). The reported group size is a diameter. The optional Enhanced R80 calculation finds the smallest circle covering at least 80% of hits. Its Show smallest 80% circle control is currently hidden in this build. The score histogram shows the number of hits in each score bin. Results and histogram remain visible as the window is resized; the statistics wrap below the target.</TextBlock>
-            <TextBlock Classes="subsection">Automatic shootlog export</TextBlock>
-            <TextBlock>Completed scored sessions are exported automatically to Exports beside the application. Export errors appear with the completion message. For recorded after-paths, export waits for the final AimPathAfter to finish; this does not extend the session time or register additional hits. External Event support is under development and not fully implemented. Reset or stopping the camera closes the remaining path with the points collected so far.</TextBlock>
-            <TextBlock>Shootlog version 4 contains session details, Hits, Target and AimPath. Each hit with a recorded path has three semicolon-separated rows: T;HitNo;data, X;HitNo;data and Y;HitNo;data. T is milliseconds relative to the hit, with exactly one zero-time hit point. X and Y are millimeters from the target center, positive right and up, with the weapon offset applied. Negative times precede the shot; positive times follow it. Row lengths vary between hits; all three rows for one hit have matching lengths. Select a triplet to transfer it to a spreadsheet.</TextBlock>
-            <TextBlock x:Name="Help_weapon" Classes="section">Weapon</TextBlock>
-            <TextBlock>Select Weapon lists profiles from Data/Weapons as a name followed by the filename. Selecting a profile applies its caliber, trigger, detection interval and offsets. Save writes the edited profile and stores the selection for the next launch. If the selected JSON is missing, the application attempts to recreate it from SelectedWeapon.Profile in settings.json.</TextBlock>
-            <TextBlock Classes="subsection">Caliber</TextBlock>
-            <TextBlock>Enter the projectile diameter. Values below 1 are interpreted as inches and converted to millimeters; values of 1 or more are interpreted as millimeters. The displayed unit identifies the interpretation. Press Enter or leave the field to apply it. Caliber affects scoring at ring boundaries and the displayed impact size. The supplied default profiles use zero caliber and zero offsets.</TextBlock>
-            <TextBlock Classes="subsection">Trigger type</TextBlock>
-            <TextBlock>FirstSpot registers a hit when a spot is visible and the detection interval has elapsed. A continuously visible spot can register repeatedly.</TextBlock>
-            <TextBlock>NewSpot registers a newly appearing spot once the interval has elapsed. A spot appearing too early must disappear before another appearance can count.</TextBlock>
-            <TextBlock>TimeOut tracks the visible spot and registers its last position after it disappears and the path times out. The path must meet the configured minimum duration, and the final corrected aim must be inside the allowed area. The supplied configuration uses a 1.5-second minimum and a 400 ms spot timeout; these are configured in settings.json.</TextBlock>
-            <TextBlock>External Event is under development and is not fully implemented. The listener for an external trigger has not yet been implemented. Next detection interval (ms) ranges from 100 to 5,000; for FirstSpot and NewSpot, the interval starts at the registered hit.</TextBlock>
-            <TextBlock Classes="subsection">Weapon offset (px)</TextBlock>
-            <TextBlock>The X and Y arrow buttons move the correction one camera pixel per click; hold an arrow to repeat. Values range from -100 to +100 pixels. Displayed positive X moves the aim right and displayed positive Y moves it up. Each row also shows its total correction in millimeters using the current calibration. An unavailable scale is shown as a dash.</TextBlock>
-            <TextBlock>The live red cross is the corrected aim. With a nonzero offset, a cyan circle marks the uncorrected laser position. In the Weapon tab, drag the latest hit marker in the target preview to adjust the offset. To center aligns the latest hit with the target center. Reset zeros both offsets. Offset zoom offers 2×, 4× and 8× inspection of the aim area.</TextBlock>
-            <TextBlock x:Name="Help_target" Classes="section">Target</TextBlock>
-            <TextBlock>Select target reads profiles from Data/Targets and displays their names and filenames. Ring diameters and scores come from the selected JSON. MarkedRingPoints identifies the ring where the dark center begins. Monoscope profiles use a rectangular target and report positions instead of ring scores.</TextBlock>
-            <TextBlock Classes="subsection">Calibration</TextBlock>
-            <TextBlock>Choose the camera, resolution and flip before calibrating. Drag the center handle to move the guide, and drag the four corners until the projected outer circle matches the physical target. For Monoscope, match the rectangle to its physical boundaries. Yellow indicates valid geometry; cyan indicates invalid geometry. Correct crossed or collapsed corners before shooting.</TextBlock>
-            <TextBlock>Reset calibration restores the centered starting square. Selecting another target also resets the guide. Changing the camera, camera mode or flip resets calibration. Calibration changes clear recorded hits, so complete and export the session before adjusting the guide. Keep the camera and target fixed after calibration.</TextBlock>
-            <TextBlock>Calibration zoom shows the area under the pointer at 2×, 4× or 8× to help align the guide. Physical distance is the camera setup&#x27;s actual shooting distance in meters. Simulated distance is the represented distance and must be at least the physical distance. Scale at simulated distance shows the corresponding millimeters per camera pixel. Save stores the selection, distances, zoom and calibration.</TextBlock>
-            <TextBlock x:Name="Help_audio" Classes="section">Audio</TextBlock>
-            <TextBlock>Enable audio controls playback. Hit sound effect selects a hit sound, spoken score or spoken score with 8- or 12-direction spotter calls. Effect volume controls hit and session start/end sounds from 0 to 100. SGA volume independently controls the aiming guidance tone; 50 is normal playback level at the current system volume.</TextBlock>
-            <TextBlock>Sound guided aiming (SGA) is available with TimeOut on scored targets. It also supports the External Event mode, which is under development and not fully implemented. The tone rises with the score and becomes quieter farther outside the scoring area. Changing to an unsupported trigger disables SGA.</TextBlock>
-            <TextBlock>Stereo guidance varies the left and right channels. Focus on Aim emphasizes the side of the aim; Focus on Target emphasizes the direction toward the center. With stereo off, both channels receive the same tone. The Audio preview shows the corrected aim and speaker levels.</TextBlock>
-            <TextBlock>Save stores the audio settings. Advanced frequencies, pulse periods, quiet-channel gain and duty cycle are in Audio.SGA in settings.json; restart after editing them. Check the displayed audio error if playback is unavailable.</TextBlock>
-            <TextBlock x:Name="Help_camera" Classes="section">Camera</TextBlock>
-            <TextBlock>Select Camera chooses the webcam. Resolution and frame rate selects an offered mode, including its pixel format. Image flip changes the preview orientation. Refresh webcams repeats discovery; Save stores the camera selection and mode. Recheck calibration after changing these settings.</TextBlock>
-            <TextBlock>The FPS overlay on the camera image measures accepted samples over a time interval. The mode selector shows the requested nominal rate. Lighting, exposure, the driver and processing can affect delivered images; a new sample timestamp can accompany repeated image content.</TextBlock>
-            <TextBlock Classes="subsection">Camera mode detection on Linux</TextBlock>
-            <TextBlock>Install v4l-utils so that v4l2-ctl can list supported camera modes, then use Refresh webcams. The list includes modes of at least 640 × 480 and 25 FPS. Without the tool, mode selection may be unavailable and the camera opens with its driver defaults.</TextBlock>
-            <TextBlock x:Name="Help_detection" Classes="section">Detection</TextBlock>
-            <TextBlock>Detection type selects Simple or Blob. Simple uses the brightest matching pixels to locate the spot. Blob uses the center of the largest connected bright region meeting the configured minimum area.</TextBlock>
-            <TextBlock>Sensitivity ranges from 1 to 99. Increase it for dim spots; reduce it when reflections or lights cause hits. Brightness, Contrast and Saturation adjust the image before detection, so they also affect which pixels qualify.</TextBlock>
-            <TextBlock>Show flares highlights pixels meeting the intensity threshold. Use it to distinguish the laser from unwanted bright areas. Show Allowed Area outlines the accepted region and hatches the excluded margins. TimeOut requires the final corrected aim to fall inside the allowed region. Save stores the detection settings.</TextBlock>
-            <TextBlock x:Name="Help_applink" Classes="section">AppLink</TextBlock>
-            <TextBlock>Enable HIP communication enables exchange with compatible software through HIP over UDP. Receive port is the application&#x27;s incoming port; Destination port is the receiving application&#x27;s port. Match these to the other application&#x27;s settings.</TextBlock>
-            <TextBlock>Advanced settings exposes Local IP address, Destination IP address and Application SID. Use a valid local IP address or the listening wildcard 0.0.0.0, a valid destination IP address, ports from 1 to 65,535 and an SID of exactly eight digits.</TextBlock>
-            <TextBlock>Send test message sends a UDP test using the entered settings. Its status confirms sending; check the receiving application to verify delivery. Save stores the communication settings. When enabled, registered hits are sent to the destination; Monoscope messages contain target coordinates.</TextBlock>
-            <TextBlock x:Name="Help_about" Classes="section">About and shared controls</TextBlock>
-            <TextBlock>About describes Hit Analyzer 2 and its connection to LISHRA — Libre Shooting Range. Theme switches between the available application themes. Help (F1) opens the built-in guide; F1 also opens it from the main window. Help (html) opens Data/Help/index.html in the default browser. Save stores the current configuration.</TextBlock>
-            <TextBlock x:Name="Help_troubleshooting" Classes="section">Troubleshooting</TextBlock>
-            <TextBlock Classes="subsection">No preview or missing mode</TextBlock>
-            <TextBlock>Check the camera connection, close other camera applications and use Refresh webcams. Try another mode. On Linux, install v4l-utils if mode detection fails.</TextBlock>
-            <TextBlock Classes="subsection">Missed or unwanted hits</TextBlock>
-            <TextBlock>Keep the spot inside the frame and verify target calibration. Use Show flares to inspect the threshold, then adjust Sensitivity gradually. Try Simple if Blob rejects a small spot. Check trigger timing; NewSpot requires a fresh appearance, and TimeOut requires sufficient tracking time and an allowed final position. External Event is under development and not fully implemented.</TextBlock>
-            <TextBlock Classes="subsection">Shifted hits or missing weapon</TextBlock>
-            <TextBlock>Align calibration with the physical target first, then adjust Weapon offset if all impacts have the same shift. If a weapon is missing, check Data/Weapons and the load error message. A valid SelectedWeapon.Profile in settings.json can restore a missing selected file.</TextBlock>
-            <TextBlock Classes="subsection">Missing export</TextBlock>
-            <TextBlock>Automatic export requires a completed scored session. Use End Session to finish a session without limits. Check Exports beside the application and any export error on the completion display. With an active after-path, allow up to its configured limit (two seconds by default) for completion. The application folder must be writable.</TextBlock>
+            <TextBlock Text="{DynamicResource L.Help.IntroductionText2}" />
+            <Button Content="{DynamicResource L.Help.quick_startText1}" Tag="#quick-start" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.shootingText1}" Tag="#shooting" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.weaponText1}" Tag="#weapon" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.targetText1}" Tag="#target" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.audioText1}" Tag="#audio" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.cameraText1}" Tag="#camera" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.detectionText1}" Tag="#detection" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.applinkText1}" Tag="#applink" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.aboutText1}" Tag="#about" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.troubleshootingText1}" Tag="#troubleshooting" Click="NavigateToSection" />
+            <TextBlock x:Name="Help_quick_start" Classes="section" Text="{DynamicResource L.Help.quick_startText1}" />
+            <TextBlock Text="{DynamicResource L.Help.quick_startText2}" />
+            <TextBlock Text="{DynamicResource L.Help.quick_startText3}" />
+            <TextBlock x:Name="Help_shooting" Classes="section" Text="{DynamicResource L.Help.shootingText1}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.shootingText2}" />
+            <TextBlock Text="{DynamicResource L.Help.shootingText3}" />
+            <TextBlock Text="{DynamicResource L.Help.shootingText4}" />
+            <TextBlock Text="{DynamicResource L.Help.shootingText5}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.shootingText6}" />
+            <TextBlock Text="{DynamicResource L.Help.shootingText7}" />
+            <TextBlock Text="{DynamicResource L.Help.shootingText8}" />
+            <TextBlock Text="{DynamicResource L.Help.shootingText9}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.shootingText10}" />
+            <TextBlock Text="{DynamicResource L.Help.shootingText11}" />
+            <TextBlock Text="{DynamicResource L.Help.shootingText12}" />
+            <TextBlock x:Name="Help_weapon" Classes="section" Text="{DynamicResource L.Help.weaponText1}" />
+            <TextBlock Text="{DynamicResource L.Help.weaponText2}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.weaponText3}" />
+            <TextBlock Text="{DynamicResource L.Help.weaponText4}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.weaponText5}" />
+            <TextBlock Text="{DynamicResource L.Help.weaponText6}" />
+            <TextBlock Text="{DynamicResource L.Help.weaponText7}" />
+            <TextBlock Text="{DynamicResource L.Help.weaponText8}" />
+            <TextBlock Text="{DynamicResource L.Help.weaponText9}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.weaponText10}" />
+            <TextBlock Text="{DynamicResource L.Help.weaponText11}" />
+            <TextBlock Text="{DynamicResource L.Help.weaponText12}" />
+            <TextBlock x:Name="Help_target" Classes="section" Text="{DynamicResource L.Help.targetText1}" />
+            <TextBlock Text="{DynamicResource L.Help.targetText2}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.targetText3}" />
+            <TextBlock Text="{DynamicResource L.Help.targetText4}" />
+            <TextBlock Text="{DynamicResource L.Help.targetText5}" />
+            <TextBlock Text="{DynamicResource L.Help.targetText6}" />
+            <TextBlock x:Name="Help_audio" Classes="section" Text="{DynamicResource L.Help.audioText1}" />
+            <TextBlock Text="{DynamicResource L.Help.audioText2}" />
+            <TextBlock Text="{DynamicResource L.Help.audioText3}" />
+            <TextBlock Text="{DynamicResource L.Help.audioText4}" />
+            <TextBlock Text="{DynamicResource L.Help.audioText5}" />
+            <TextBlock x:Name="Help_camera" Classes="section" Text="{DynamicResource L.Help.cameraText1}" />
+            <TextBlock Text="{DynamicResource L.Help.cameraText2}" />
+            <TextBlock Text="{DynamicResource L.Help.cameraText3}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.cameraText4}" />
+            <TextBlock Text="{DynamicResource L.Help.cameraText5}" />
+            <TextBlock x:Name="Help_detection" Classes="section" Text="{DynamicResource L.Help.detectionText1}" />
+            <TextBlock Text="{DynamicResource L.Help.detectionText2}" />
+            <TextBlock Text="{DynamicResource L.Help.detectionText3}" />
+            <TextBlock Text="{DynamicResource L.Help.detectionText4}" />
+            <TextBlock x:Name="Help_applink" Classes="section" Text="{DynamicResource L.Help.applinkText1}" />
+            <TextBlock Text="{DynamicResource L.Help.applinkText2}" />
+            <TextBlock Text="{DynamicResource L.Help.applinkText3}" />
+            <TextBlock Text="{DynamicResource L.Help.applinkText4}" />
+            <TextBlock x:Name="Help_about" Classes="section" Text="{DynamicResource L.Help.aboutText1}" />
+            <TextBlock Text="{DynamicResource L.Help.aboutText2}" />
+            <TextBlock x:Name="Help_troubleshooting" Classes="section" Text="{DynamicResource L.Help.troubleshootingText1}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.troubleshootingText2}" />
+            <TextBlock Text="{DynamicResource L.Help.troubleshootingText3}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.troubleshootingText4}" />
+            <TextBlock Text="{DynamicResource L.Help.troubleshootingText5}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.troubleshootingText6}" />
+            <TextBlock Text="{DynamicResource L.Help.troubleshootingText7}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.troubleshootingText8}" />
+            <TextBlock Text="{DynamicResource L.Help.troubleshootingText9}" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

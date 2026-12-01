@@ -156,6 +156,11 @@ namespace HitAnalyzer2
         }
 
         public AppSettings Current => _current;
+        internal void SaveLanguage(string language)
+        {
+            lock (_saveGate)
+                SaveConfiguration(_current with { Language = language }, null);
+        }
         public string? LoadError { get; }
         internal WeaponSettings InitialWeapon { get; } = new();
 

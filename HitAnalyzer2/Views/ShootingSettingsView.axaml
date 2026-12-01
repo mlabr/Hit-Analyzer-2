@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:HitAnalyzer2.ViewModels"
              x:Class="HitAnalyzer2.Views.ShootingSettingsView"
@@ -6,53 +6,51 @@
 
     <StackPanel Spacing="4">
         <Grid ColumnDefinitions="Auto,*" RowDefinitions="24,24,24,24" ColumnSpacing="8" RowSpacing="4">
-            <TextBlock Text="Shooter" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock Text="{DynamicResource L.Shooting.Shooter}" FontWeight="SemiBold" VerticalAlignment="Center" />
             <TextBox Grid.Column="1" Classes="settingsInput"
-                     Text="{Binding Shooter, Mode=TwoWay}" AutomationProperties.Name="Shooter" />
-            <TextBlock Grid.Row="1" Text="Target" FontWeight="SemiBold" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="1" Grid.Column="1" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
-                       Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TargetSettings.SelectedTarget.Name, TargetNullValue='—'}" />
-            <TextBlock Grid.Row="2" Text="Weapon" FontWeight="SemiBold" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="2" Grid.Column="1" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
-                       Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).WeaponSettings.SelectedWeapon.Name, TargetNullValue='—'}" />
-            <TextBlock Grid.Row="3" Text="Caliber" FontWeight="SemiBold" VerticalAlignment="Center" />
+ Text="{Binding Shooter, Mode=TwoWay}" AutomationProperties.Name="{DynamicResource L.Shooting.Shooter}" />
+            <TextBlock Grid.Row="1" Text="{DynamicResource L.Audio.Target}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1" Grid.Column="1" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TargetSettings.SelectedTarget.Name, TargetNullValue='—'}" />
+            <TextBlock Grid.Row="2" Text="{DynamicResource L.Shooting.Weapon}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="2" Grid.Column="1" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).WeaponSettings.SelectedWeapon.Name, TargetNullValue='—'}" />
+            <TextBlock Grid.Row="3" Text="{DynamicResource L.Shooting.Caliber}" FontWeight="SemiBold" VerticalAlignment="Center" />
             <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                 <TextBlock Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).WeaponSettings.CaliberText}" />
                 <TextBlock Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).WeaponSettings.CaliberUnit}" />
             </StackPanel>
         </Grid>
-        <CheckBox Content="Show all hits" IsChecked="{Binding ShowAllHits, Mode=TwoWay}" />
-        <CheckBox Content="Show smallest 80% circle" IsChecked="{Binding ShowSmallestHitGroup, Mode=TwoWay}"
+        <CheckBox Content="{DynamicResource L.Shooting.ShowAllHits}" IsChecked="{Binding ShowAllHits, Mode=TwoWay}" />
+        <CheckBox Content="{DynamicResource L.Shooting.ShowSmallest80Circle}" IsChecked="{Binding ShowSmallestHitGroup, Mode=TwoWay}"
                   IsVisible="{Binding IsEnhancedR80Available}" />
         <StackPanel Orientation="Horizontal" Spacing="8" IsEnabled="{Binding !IsMonoscope}">
             <CheckBox IsChecked="{Binding IsHitLimitEnabled, Mode=TwoWay}"
-                      VerticalAlignment="Center" AutomationProperties.Name="Hit Limits" />
-            <TextBlock Text="Hit Limits" VerticalAlignment="Center" />
+ VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.Shooting.HitLimits}" />
+            <TextBlock Text="{DynamicResource L.Shooting.HitLimits}" VerticalAlignment="Center" />
             <NumericUpDown Value="{Binding HitCountInitial, Mode=TwoWay}" Width="40" MinWidth="0"
                            Minimum="0" Maximum="2147483647" Increment="1" FormatString="0"
                            ClipValueToMinMax="True" ShowButtonSpinner="False"
-                           AutomationProperties.Name="Initial hit count" />
+                           AutomationProperties.Name="{DynamicResource L.Shooting.InitialHitCount}" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="8" IsEnabled="{Binding !IsMonoscope}">
             <CheckBox IsChecked="{Binding IsTimeLimitEnabled, Mode=TwoWay}"
-                      VerticalAlignment="Center" AutomationProperties.Name="Time Limit" />
-            <TextBlock Text="Time Limit" VerticalAlignment="Center" />
+ VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.Shooting.TimeLimit}" />
+            <TextBlock Text="{DynamicResource L.Shooting.TimeLimit}" VerticalAlignment="Center" />
             <NumericUpDown Value="{Binding TimeLimitMinutes, Mode=TwoWay}" Width="40" MinWidth="0"
                            Minimum="0" Maximum="35791394" Increment="1" FormatString="0"
                            ClipValueToMinMax="True" ShowButtonSpinner="False"
-                           AutomationProperties.Name="Time limit minutes" />
+                           AutomationProperties.Name="{DynamicResource L.Shooting.TimeLimitMinutes}" />
             <TextBlock Text="min" VerticalAlignment="Center" />
             <NumericUpDown Value="{Binding TimeLimitSecondsPart, Mode=TwoWay}" Width="40" MinWidth="0"
                            Minimum="0" Maximum="59" Increment="1" FormatString="0"
                            ClipValueToMinMax="True" ShowButtonSpinner="False"
-                           AutomationProperties.Name="Time limit seconds" />
+                           AutomationProperties.Name="{DynamicResource L.Shooting.TimeLimitSeconds}" />
             <TextBlock Text="s" VerticalAlignment="Center" />
         </StackPanel>
-        <CheckBox Content="Countdown" IsChecked="{Binding Countdown, Mode=TwoWay}"
+        <CheckBox Content="{DynamicResource L.Shooting.Countdown}" IsChecked="{Binding Countdown, Mode=TwoWay}"
                   IsEnabled="{Binding CanUseCountdown}" />
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-            <Button Content="Start Session" Command="{Binding StartSessionCommand}" HorizontalAlignment="Left" />
-            <Button Grid.Column="1" Content="Reset shooting" Command="{Binding ResetCommand}" />
+            <Button Content="{DynamicResource L.Shooting.StartSession}" Command="{Binding StartSessionCommand}" HorizontalAlignment="Left" />
+            <Button Grid.Column="1" Content="{DynamicResource L.Shooting.ResetShooting}" Command="{Binding ResetCommand}" />
         </Grid>
         <Border Padding="0,4">
             <StackPanel Spacing="4"
@@ -73,13 +71,20 @@
                     <Ellipse Grid.Column="1" Height="{Binding $self.Bounds.Width}" Classes="ReadinessIndicator"
                              Classes.ready="{Binding IsDetectionReady}" Classes.tracking="{Binding IsDetectionTracking}" />
                 </Grid>
-                <TextBlock Text="{Binding DetectionReadiness}" HorizontalAlignment="Center" />
+                <TextBlock HorizontalAlignment="Center">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                            <Binding Path="DetectionReadiness" />
+                            <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
             </StackPanel>
         </Border>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-            <Button Content="Save" HorizontalAlignment="Left"
+            <Button Content="{DynamicResource L.Common.Save}" HorizontalAlignment="Left"
                     Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
-            <Button Grid.Column="1" Content="End Session" Command="{Binding EndSessionCommand}"
+            <Button Grid.Column="1" Content="{DynamicResource L.Shooting.EndSession}" Command="{Binding EndSessionCommand}"
                     HorizontalAlignment="Right" />
         </Grid>
     </StackPanel>

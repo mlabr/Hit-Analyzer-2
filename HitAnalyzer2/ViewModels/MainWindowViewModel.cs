@@ -292,6 +292,7 @@ namespace HitAnalyzer2.ViewModels
             var configuration = current with
             {
                 Theme = ShootingSettings.SelectedTheme,
+                Language = Services.Localization.LocalizationService.Current.SelectedLanguage.Code,
                 Shooting = ShootingSettings.GetConfiguration(current.Shooting),
                 Camera = camera,
                 Target = TargetSettings.GetConfiguration(),

@@ -1,27 +1,34 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:HitAnalyzer2.ViewModels"
              x:Class="HitAnalyzer2.Views.AppLinkView"
              x:DataType="vm:AppLinkViewModel">
     <StackPanel Spacing="4">
-        <CheckBox Content="Enable HIP communication" IsChecked="{Binding IsEnabled}" />
-        <TextBlock Text="Receive port" />
-        <TextBox Text="{Binding ReceivePort}" AutomationProperties.Name="Receive port" />
-        <TextBlock Text="Destination port" />
-        <TextBox Text="{Binding DestinationPort}" AutomationProperties.Name="Destination port" />
-        <CheckBox Content="Advanced settings" IsChecked="{Binding ShowAdvanced}" />
+        <CheckBox Content="{DynamicResource L.AppLink.EnableHipCommunication}" IsChecked="{Binding IsEnabled}" />
+        <TextBlock Text="{DynamicResource L.AppLink.ReceivePort}" />
+        <TextBox Text="{Binding ReceivePort}" AutomationProperties.Name="{DynamicResource L.AppLink.ReceivePort}" />
+        <TextBlock Text="{DynamicResource L.AppLink.DestinationPort}" />
+        <TextBox Text="{Binding DestinationPort}" AutomationProperties.Name="{DynamicResource L.AppLink.DestinationPort}" />
+        <CheckBox Content="{DynamicResource L.AppLink.AdvancedSettings}" IsChecked="{Binding ShowAdvanced}" />
         <StackPanel Spacing="4" IsVisible="{Binding ShowAdvanced}">
-            <TextBlock Text="Local IP address" />
-            <TextBox Text="{Binding LocalAddress}" AutomationProperties.Name="Local IP address" />
-            <TextBlock Text="Destination IP address" />
-            <TextBox Text="{Binding DestinationAddress}" AutomationProperties.Name="Destination IP address" />
-            <TextBlock Text="Application SID" />
-            <TextBox Text="{Binding Sid}" MaxLength="8" AutomationProperties.Name="Application SID" />
+            <TextBlock Text="{DynamicResource L.AppLink.LocalIpAddress}" />
+            <TextBox Text="{Binding LocalAddress}" AutomationProperties.Name="{DynamicResource L.AppLink.LocalIpAddress}" />
+            <TextBlock Text="{DynamicResource L.AppLink.DestinationIpAddress}" />
+            <TextBox Text="{Binding DestinationAddress}" AutomationProperties.Name="{DynamicResource L.AppLink.DestinationIpAddress}" />
+            <TextBlock Text="{DynamicResource L.AppLink.ApplicationSid}" />
+            <TextBox Text="{Binding Sid}" MaxLength="8" AutomationProperties.Name="{DynamicResource L.AppLink.ApplicationSid}" />
         </StackPanel>
-        <Button Content="Send test message" Margin="0,8,0,0"
+        <Button Content="{DynamicResource L.AppLink.SendTestMessage}" Margin="0,8,0,0"
                 Command="{Binding SendTestCommand}" IsEnabled="{Binding IsEnabled}" />
-        <TextBlock Text="{Binding TestStatus}" TextWrapping="Wrap" />
-        <Button Content="Save"
+        <TextBlock TextWrapping="Wrap">
+            <TextBlock.Text>
+                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                    <Binding Path="TestStatus" />
+                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
+        <Button Content="{DynamicResource L.Common.Save}"
                 Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
     </StackPanel>
 </UserControl>

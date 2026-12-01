@@ -1,47 +1,67 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:HitAnalyzer2.ViewModels"
              x:Class="HitAnalyzer2.Views.AudioSettingsView"
              x:DataType="vm:AudioSettingsViewModel">
     <StackPanel Spacing="8">
-        <CheckBox Content="Enable audio" IsChecked="{Binding IsEnabled, Mode=TwoWay}" />
-        <TextBlock Text="Hit sound effect" />
+        <CheckBox Content="{DynamicResource L.Audio.EnableAudio}" IsChecked="{Binding IsEnabled, Mode=TwoWay}" />
+        <TextBlock Text="{DynamicResource L.Audio.HitSoundEffect}" />
         <ComboBox HorizontalAlignment="Stretch"
-                  AutomationProperties.Name="Hit sound effect"
+                  AutomationProperties.Name="{DynamicResource L.Audio.HitSoundEffect}"
                   IsEnabled="{Binding IsEnabled}"
                   ItemsSource="{Binding Effects}"
-                  SelectedItem="{Binding SelectedEffect, Mode=TwoWay}" />
+                  SelectedItem="{Binding SelectedEffect, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:CompileBindings="False">
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                <Binding Path="Label" />
+                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
         <StackPanel Spacing="4" IsEnabled="{Binding IsEnabled}">
             <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Text="Effect volume" />
+                <TextBlock Text="{DynamicResource L.Audio.EffectVolume}" />
                 <TextBlock Grid.Column="1" Text="{Binding EffectVolume}" />
             </Grid>
-            <Slider AutomationProperties.Name="Effect volume" Minimum="0" Maximum="100"
+            <Slider AutomationProperties.Name="{DynamicResource L.Audio.EffectVolume}" Minimum="0" Maximum="100"
                     TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                     Value="{Binding EffectVolume, Mode=TwoWay}" />
         </StackPanel>
         <StackPanel Spacing="4" IsEnabled="{Binding IsEnabled}">
-            <CheckBox Content="Sound guided aiming" IsChecked="{Binding IsSgaEnabled}" />
+            <CheckBox Content="{DynamicResource L.Audio.SoundGuidedAiming}" IsChecked="{Binding IsSgaEnabled}" />
             <StackPanel Spacing="4" IsEnabled="{Binding IsSgaEnabled}">
                 <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Text="SGA volume" />
+                    <TextBlock Text="{DynamicResource L.Audio.SgaVolume}" />
                     <TextBlock Grid.Column="1" Text="{Binding SgaVolume}" />
                 </Grid>
-                <Slider AutomationProperties.Name="SGA volume" Minimum="0" Maximum="100"
+                <Slider AutomationProperties.Name="{DynamicResource L.Audio.SgaVolume}" Minimum="0" Maximum="100"
                         TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                         Value="{Binding SgaVolume, Mode=TwoWay}" />
-                <CheckBox Content="Stereo guidance" IsChecked="{Binding IsSgaStereo}" />
+                <CheckBox Content="{DynamicResource L.Audio.StereoGuidance}" IsChecked="{Binding IsSgaStereo}" />
                 <StackPanel Orientation="Horizontal" Spacing="8" IsEnabled="{Binding IsSgaStereo}">
-                    <TextBlock Text="Focus on" VerticalAlignment="Center" />
-                    <ComboBox AutomationProperties.Name="Focus on"
+                    <TextBlock Text="{DynamicResource L.Audio.FocusOn}" VerticalAlignment="Center" />
+                    <ComboBox AutomationProperties.Name="{DynamicResource L.Audio.FocusOn}"
                               SelectedIndex="{Binding SgaFocusIndex, Mode=TwoWay}">
-                        <ComboBoxItem Content="Target" />
-                        <ComboBoxItem Content="Aim" />
+                        <ComboBoxItem Content="{DynamicResource L.Audio.Target}" />
+                        <ComboBoxItem Content="{DynamicResource L.Audio.Aim}" />
                     </ComboBox>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
-        <TextBlock Text="{Binding AudioError}" IsVisible="{Binding HasAudioError}" TextWrapping="Wrap" />
-        <Button Content="Save" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
+        <TextBlock IsVisible="{Binding HasAudioError}" TextWrapping="Wrap">
+            <TextBlock.Text>
+                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                    <Binding Path="AudioError" />
+                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
+        <Button Content="{DynamicResource L.Common.Save}" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
     </StackPanel>
 </UserControl>

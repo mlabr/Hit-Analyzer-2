@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:HitAnalyzer2.ViewModels"
              x:Class="HitAnalyzer2.Views.DetectionSettingsView"
@@ -19,62 +19,75 @@
     </UserControl.Styles>
 
     <StackPanel Spacing="4">
-        <TextBlock Text="Detection type" FontWeight="SemiBold" />
+        <TextBlock Text="{DynamicResource L.Detection.DetectionType}" FontWeight="SemiBold" />
         <ComboBox HorizontalAlignment="Stretch"
-                  AutomationProperties.Name="Detection method"
+                  AutomationProperties.Name="{DynamicResource L.Detection.DetectionMethod}"
                   ItemsSource="{Binding Methods}"
-                  SelectedItem="{Binding SelectedMethod, Mode=TwoWay}" />
-      
+                  SelectedItem="{Binding SelectedMethod, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:CompileBindings="False">
+                    <TextBlock>
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                <Binding Path="." />
+                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
         <Grid Classes="detectionAdjustment" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="6" RowSpacing="4">
-            <TextBlock Grid.ColumnSpan="2" Text="Sensitivity" />
+            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Sensitivity}" />
             <Slider Grid.Row="1" Minimum="1" Maximum="99" TickFrequency="1" SmallChange="1"
                     IsSnapToTickEnabled="True" VerticalAlignment="Center"
                     Value="{Binding DetectionSensitivity, Mode=TwoWay}"
-                    AutomationProperties.Name="Detection sensitivity" />
+                    AutomationProperties.Name="{DynamicResource L.Detection.DetectionSensitivity}" />
             <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="1" Maximum="99" Increment="1"
                            ShowButtonSpinner="False" ClipValueToMinMax="True"
                            ParsingNumberStyle="Integer" FormatString="0"
                            Value="{Binding DetectionSensitivity, Mode=TwoWay}"
-                           AutomationProperties.Name="Manual sensitivity input" />
+                           AutomationProperties.Name="{DynamicResource L.Detection.ManualSensitivityInput}" />
         </Grid>
         <Grid Classes="detectionAdjustment" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="6" RowSpacing="4">
-            <TextBlock Grid.ColumnSpan="2" Text="Brightness (%)" />
+            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Brightness}" />
             <Slider Grid.Row="1"
                     Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                     Value="{Binding BrightnessPercent, Mode=TwoWay}"
-                    VerticalAlignment="Center" AutomationProperties.Name="Brightness (percent)" />
+ VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.Detection.BrightnessPercent}" />
             <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="100" Increment="1"
                            ShowButtonSpinner="False"
                            ClipValueToMinMax="True" ParsingNumberStyle="Integer" FormatString="0"
                            Value="{Binding BrightnessPercent, Mode=TwoWay}"
-                           AutomationProperties.Name="Manual brightness input" />
+                           AutomationProperties.Name="{DynamicResource L.Detection.ManualBrightnessInput}" />
         </Grid>
         <Grid Classes="detectionAdjustment" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="6" RowSpacing="4">
-            <TextBlock Grid.ColumnSpan="2" Text="Contrast (%)" />
+            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Contrast}" />
             <Slider Grid.Row="1"
                     Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                     Value="{Binding ContrastPercent, Mode=TwoWay}"
-                    VerticalAlignment="Center" AutomationProperties.Name="Contrast (percent)" />
+ VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.Detection.ContrastPercent}" />
             <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="100" Increment="1"
                            ShowButtonSpinner="False"
                            ClipValueToMinMax="True" ParsingNumberStyle="Integer" FormatString="0"
                            Value="{Binding ContrastPercent, Mode=TwoWay}"
-                           AutomationProperties.Name="Manual contrast input" />
+                           AutomationProperties.Name="{DynamicResource L.Detection.ManualContrastInput}" />
         </Grid>
         <Grid Classes="detectionAdjustment" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="6" RowSpacing="4">
-            <TextBlock Grid.ColumnSpan="2" Text="Saturation (%)" />
+            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Saturation}" />
             <Slider Grid.Row="1"
                     Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                     Value="{Binding SaturationPercent, Mode=TwoWay}"
-                    VerticalAlignment="Center" AutomationProperties.Name="Saturation (percent)" />
+ VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource L.Detection.SaturationPercent}" />
             <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="100" Increment="1"
                            ShowButtonSpinner="False"
                            ClipValueToMinMax="True" ParsingNumberStyle="Integer" FormatString="0"
                            Value="{Binding SaturationPercent, Mode=TwoWay}"
-                           AutomationProperties.Name="Manual saturation input" />
+                           AutomationProperties.Name="{DynamicResource L.Detection.ManualSaturationInput}" />
         </Grid>
-        <CheckBox Content="Show flares" IsChecked="{Binding ShowFlares, Mode=TwoWay}" />
-        <CheckBox Content="Show Allowed Area" IsChecked="{Binding ShowAllowedArea, Mode=TwoWay}" />
-        <Button Content="Save" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
+        <CheckBox Content="{DynamicResource L.Detection.ShowFlares}" IsChecked="{Binding ShowFlares, Mode=TwoWay}" />
+        <CheckBox Content="{DynamicResource L.Detection.ShowAllowedArea}" IsChecked="{Binding ShowAllowedArea, Mode=TwoWay}" />
+        <Button Content="{DynamicResource L.Common.Save}" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
     </StackPanel>
 </UserControl>

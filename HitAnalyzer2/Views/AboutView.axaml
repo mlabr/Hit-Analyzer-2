@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="HitAnalyzer2.Views.AboutView">
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
@@ -6,19 +6,20 @@
             <Grid ColumnDefinitions="120,*" ColumnSpacing="24">
                 <StackPanel Grid.Column="1" Spacing="16" VerticalAlignment="Center">
                     <TextBlock Text="Hit Analyzer 2" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock x:Name="VersionText" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Source={x:Static loc:LocalizationService.Current}, Path=VersionText}"
+                               TextWrapping="Wrap" />
                 </StackPanel>
                 <Image Source="/Assets/HA2_icon.png" Width="120" Height="120"
                        HorizontalAlignment="Left" VerticalAlignment="Top" />
             </Grid>
-            <TextBlock Text="Hit Analyzer 2 uses a webcam to detect a laser spot, register hits, and show where they landed on a calibrated target."
+            <TextBlock Text="{DynamicResource L.About.HitAnalyzer2UsesAWebcamToDetectALaserSpotRegisterHitsAndShowWhereThe}"
                        TextWrapping="Wrap" />
-            <TextBlock Text="Open Help or press F1 for setup instructions, calibration, and troubleshooting."
+            <TextBlock Text="{DynamicResource L.About.OpenHelpOrPressF1ForSetupInstructionsCalibrationAndTroubleshooting}"
                        TextWrapping="Wrap" />
-          
+
           <Image Source="/Assets/logo_lishra3.png" Width="1072" Height="150" HorizontalAlignment="Center" />
-          <TextBlock Text="Hit Analyzer 2 is part of project LISHRA — Libre Shooting Range" TextWrapping="Wrap"
-                       Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center"  />
+          <TextBlock Text="{DynamicResource L.About.HitAnalyzer2IsPartOfProjectLishraLibreShootingRange}" TextWrapping="Wrap"
+                       Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" />
           <HyperlinkButton Content="lishra.org" NavigateUri="https://lishra.org"
                            HorizontalAlignment="Center" />
         </StackPanel>

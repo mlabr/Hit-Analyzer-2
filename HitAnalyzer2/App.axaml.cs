@@ -28,6 +28,7 @@ namespace HitAnalyzer2
                 var weaponsDirectory = Path.Combine(AppContext.BaseDirectory, "Data", "Weapons");
                 var weaponProfiles = new WeaponFileRepository(weaponsDirectory);
                 var settings = new SettingsService(GetSettingsPath(AppContext.BaseDirectory), weaponProfiles);
+                Services.Localization.LocalizationService.Current.Initialize(settings);
                 ApplyTheme(settings.Current.Theme);
                 var detection = settings.Current.Detection;
                 ILaserDetector CreateDetector(DetectionMethod method, int sensitivity)
