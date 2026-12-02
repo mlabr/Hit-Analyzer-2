@@ -35,7 +35,7 @@
             <MenuItem Header="{DynamicResource L.MainWindow.Camera}" Click="ShowCameraSettings" Classes.active="{Binding #CameraSettings.IsVisible}" />
             <MenuItem Header="{DynamicResource L.MainWindow.Detection}" Click="ShowDetectionSettings" Classes.active="{Binding #DetectionSettings.IsVisible}" />
             <MenuItem Header="{DynamicResource L.MainWindow.AppLink}" Click="ShowAppLink" Classes.active="{Binding #AppLink.IsVisible}" />
-            <MenuItem Header="{DynamicResource L.MainWindow.About}" Click="ShowAbout" Classes.active="{Binding #About.IsVisible}" />
+            <MenuItem Header="{DynamicResource L.MainWindow.General}" Click="ShowGeneral" Classes.active="{Binding #GeneralSettings.IsVisible}" />
         </Menu>
         <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" ColumnDefinitions="Auto,*">
             <Grid x:Name="SessionElapsed" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8"
@@ -237,7 +237,7 @@
                 </Grid>
             </Grid>
             <Grid x:Name="InformationPanel" Grid.Column="1" Grid.RowSpan="3" IsVisible="False">
-                <views:AboutView x:Name="AboutContent" />
+                <views:GeneralView x:Name="GeneralContent" />
                 <views:HelpView x:Name="HelpContent" IsVisible="False" />
             </Grid>
             <StackPanel x:Name="HitCounter" Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="10,0,10,10">
@@ -318,8 +318,9 @@
                                                      DataContext="{Binding AudioSettings}" />
                             <views:AppLinkView x:Name="AppLink" IsVisible="False"
                                                DataContext="{Binding AppLink}" />
-                            <StackPanel x:Name="About" IsVisible="False" Spacing="4">
-                                <TextBlock Text="{DynamicResource L.Common.Language}" />
+                            <StackPanel x:Name="GeneralSettings" IsVisible="False" Spacing="4">
+                                <TextBlock Text="{DynamicResource L.General.Settings}" FontWeight="Bold" Margin="0,0,0,8" />
+                                <TextBlock Text="{DynamicResource L.Common.Language}" FontWeight="SemiBold" />
                                 <ComboBox ItemsSource="{Binding Source={x:Static loc:LocalizationService.Current}, Path=Languages}"
                                           SelectedItem="{Binding Source={x:Static loc:LocalizationService.Current}, Path=SelectedLanguage, Mode=TwoWay}"
                                           HorizontalAlignment="Stretch" />
@@ -327,8 +328,8 @@
                                            TextWrapping="Wrap" />
                                 <TextBlock Text="{Binding Source={x:Static loc:LocalizationService.Current}, Path=Error}"
                                            TextWrapping="Wrap" />
-                                <StackPanel Spacing="4">
-                                    <TextBlock Text="{DynamicResource L.MainWindow.Theme}" />
+                                <StackPanel Spacing="4" Margin="0,8,0,0">
+                                    <TextBlock Text="{DynamicResource L.MainWindow.Theme}" FontWeight="SemiBold" />
                                     <ComboBox ItemsSource="{Binding ShootingSettings.ThemeOptions}"
                                               SelectedIndex="{Binding ShootingSettings.SelectedThemeIndex, Mode=TwoWay}"
                                               AutomationProperties.Name="{DynamicResource L.MainWindow.ApplicationTheme}"
@@ -338,11 +339,12 @@
                                                 <TextBlock Text="{Binding Name}" />
                                             </DataTemplate>
                                         </ComboBox.ItemTemplate>
-        </ComboBox>
+                                    </ComboBox>
                                 </StackPanel>
+                                <TextBlock Text="{DynamicResource L.General.InformationAndHelp}" FontWeight="Bold" Margin="0,16,0,4" />
+                                <Button Content="{DynamicResource L.Common.About}" Click="ShowGeneral" />
                                 <Button Content="{DynamicResource L.MainWindow.HelpF1}" Click="ShowHelp" />
                                 <Button Content="{DynamicResource L.MainWindow.HelpHtml}" Click="ShowHtmlHelp" />
-                                <Button Content="{DynamicResource L.Common.About}" Click="ShowAbout" />
                             </StackPanel>
                         </Grid>
                         <TextBlock TextWrapping="Wrap"

@@ -3,6 +3,10 @@
     "Name": "English",
     "Culture": "en"
   },
+  "General": {
+    "Settings": "General settings",
+    "InformationAndHelp": "Information and help"
+  },
   "About": {
     "License": "Licensed under GNU GPL version 3 (GPL-3.0-only).",
     "HitAnalyzer2UsesAWebcamToDetectALaserSpotRegisterHitsAndShowWhereThe": "Hit Analyzer 2 uses a webcam to detect a laser spot, register hits, and show where they landed on a calibrated target.",
@@ -71,7 +75,7 @@
     "Camera": "_Camera",
     "Detection": "_Detection",
     "AppLink": "App_Link",
-    "About": "_About",
+    "General": "_General",
     "SessionComplete": "Session complete",
     "Time": "Time",
     "ScoreDistribution": "Score distribution",
@@ -246,8 +250,8 @@
     "applinkText2": "Enable HIP communication enables exchange with compatible software through HIP over UDP. Receive port is the application's incoming port; Destination port is the receiving application's port. Match these to the other application's settings.",
     "applinkText3": "Advanced settings exposes Local IP address, Destination IP address and Application SID. Use a valid local IP address or the listening wildcard 0.0.0.0, a valid destination IP address, ports from 1 to 65,535 and an SID of exactly eight digits.",
     "applinkText4": "Send test message sends a UDP test using the entered settings. Its status confirms sending; check the receiving application to verify delivery. Save stores the communication settings. When enabled, registered hits are sent to the destination; Monoscope messages contain target coordinates.",
-    "aboutText1": "About and shared controls",
-    "aboutText2": "About describes Hit Analyzer 2 and its connection to LISHRA — Libre Shooting Range. Theme switches between the available application themes. Language offers English and Čeština; the selection takes effect immediately and is saved for the next launch. Help (F1) opens the built-in guide; F1 also opens it from the main window. Help (html) opens Data/Help/index.html in the default browser. Save stores the current configuration.",
+    "generalText1": "General and shared controls",
+    "generalText2": "The General tab contains language and theme settings, information about Hit Analyzer 2 and its connection to LISHRA — Libre Shooting Range, and help links. Theme names come from JSON files in Data/Themes. Language changes take effect immediately and are saved for the next launch. About shows the version, license and project website. Help (F1) opens the built-in guide; F1 also works from the main window. Help (HTML) opens the guide in the browser. Save stores the current configuration.",
     "troubleshootingText1": "Troubleshooting",
     "troubleshootingText2": "No preview or missing mode",
     "troubleshootingText3": "Check the camera connection, close other camera applications and use Refresh webcams. Try another mode. On Linux, install v4l-utils if mode detection fails.",

@@ -2,9 +2,9 @@ using Avalonia.Controls;
 
 namespace HitAnalyzer2.Views;
 
-public partial class AboutView : UserControl
+public partial class GeneralView : UserControl
 {
-    public AboutView()
+    public GeneralView()
     {
         InitializeComponent();
     }

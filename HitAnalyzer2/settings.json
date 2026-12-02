@@ -54,7 +54,7 @@
   },
   "Audio": {
     "IsEnabled": true,
-    "Effect": "SpotterScore",
+    "Effect": "HitOnly",
     "EffectVolume": 50,
     "SGA": {
       "IsEnabled": false,

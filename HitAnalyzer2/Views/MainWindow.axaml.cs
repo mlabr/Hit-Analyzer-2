@@ -183,19 +183,19 @@ namespace HitAnalyzer2.Views
         private void ShowWeaponSettings(object? sender, RoutedEventArgs e) =>
             ShowSettings(WeaponSettings);
 
-        private void ShowAbout(object? sender, RoutedEventArgs e)
+        private void ShowGeneral(object? sender, RoutedEventArgs e)
         {
-            if (!ShowSettings(About))
+            if (!ShowSettings(GeneralSettings))
                 return;
-            AboutContent.IsVisible = true;
+            GeneralContent.IsVisible = true;
             HelpContent.IsVisible = false;
         }
 
         private void ShowHelp(object? sender, RoutedEventArgs e)
         {
-            if (!ShowSettings(About))
+            if (!ShowSettings(GeneralSettings))
                 return;
-            AboutContent.IsVisible = false;
+            GeneralContent.IsVisible = false;
             HelpContent.IsVisible = true;
         }
 
@@ -251,10 +251,10 @@ namespace HitAnalyzer2.Views
             
             TargetSettings.IsVisible = view == TargetSettings;
             AudioSettings.IsVisible = view == AudioSettings;
-            About.IsVisible = view == About;
-            InformationPanel.IsVisible = About.IsVisible;
+            GeneralSettings.IsVisible = view == GeneralSettings;
+            InformationPanel.IsVisible = GeneralSettings.IsVisible;
             AudioPreview.IsVisible = AudioSettings.IsVisible;
-            CameraPreview.IsVisible = !About.IsVisible && !AppLink.IsVisible && !AudioSettings.IsVisible;
+            CameraPreview.IsVisible = !GeneralSettings.IsVisible && !AppLink.IsVisible && !AudioSettings.IsVisible;
             UpdateAudioTargetPreview();
             UpdateMinimumWindowSize();
             _zoomPointer = null;

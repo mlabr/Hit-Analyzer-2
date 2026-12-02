@@ -1,8 +1,9 @@
 <UserControl xmlns:loc="using:HitAnalyzer2.Services.Localization" xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="HitAnalyzer2.Views.AboutView">
+             x:Class="HitAnalyzer2.Views.GeneralView">
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="24" Spacing="16" MaxWidth="760" HorizontalAlignment="Stretch">
+            <TextBlock Text="{DynamicResource L.Common.About}" FontSize="{DynamicResource ThemeHeadingFontSize}" FontWeight="SemiBold" />
             <Grid ColumnDefinitions="120,*" ColumnSpacing="24">
                 <StackPanel Grid.Column="1" Spacing="16" VerticalAlignment="Center">
                     <TextBlock Text="Hit Analyzer 2" FontSize="{DynamicResource ThemeTitleFontSize}" FontWeight="SemiBold" TextWrapping="Wrap" />

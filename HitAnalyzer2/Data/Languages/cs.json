@@ -3,6 +3,10 @@
     "Name": "Čeština",
     "Culture": "cs"
   },
+  "General": {
+    "Settings": "Obecná nastavení",
+    "InformationAndHelp": "Informace a nápověda"
+  },
   "About": {
     "License": "Licence GNU GPL verze 3 (GPL-3.0-only).",
     "HitAnalyzer2UsesAWebcamToDetectALaserSpotRegisterHitsAndShowWhereThe": "Hit Analyzer 2 pomocí webkamery detekuje laserovou stopu, zaznamenává zásahy a zobrazuje jejich polohu na kalibrovaném terči.",
@@ -71,7 +75,7 @@
     "Camera": "_Kamera",
     "Detection": "_Detekce",
     "AppLink": "App_Link",
-    "About": "O _aplikaci",
+    "General": "_Obecné",
     "SessionComplete": "Střelba ukončena",
     "Time": "Čas",
     "ScoreDistribution": "Rozložení bodového hodnocení",
@@ -246,8 +250,8 @@
     "applinkText2": "Povolit komunikaci HIP zapíná výměnu s kompatibilními aplikacemi přes HIP a UDP. Přijímací port je vstupní port této aplikace, Cílový port patří přijímající aplikaci. Nastavte je podle druhé aplikace.",
     "applinkText3": "Pokročilé nastavení zobrazí Místní IP adresu, Cílovou IP adresu a SID aplikace. Použijte platnou místní adresu nebo naslouchání na 0.0.0.0, platnou cílovou IP adresu, porty 1 až 65 535 a SID složené z přesně osmi číslic.",
     "applinkText4": "Odeslat zkušební zprávu odešle test UDP s právě zadanými hodnotami. Stav potvrzuje odeslání; doručení ověřte v druhé aplikaci. Uložit zapíše komunikační nastavení. Při zapnuté komunikaci se zásahy odesílají na cíl; Monoscope posílá souřadnice terče.",
-    "aboutText1": "O aplikaci a společné ovládání",
-    "aboutText2": "O aplikaci popisuje Hit Analyzer 2 a jeho vazbu na LISHRA — Libre Shooting Range. Motiv přepíná vzhled aplikace. Jazyk nabízí English a Čeština; změna se projeví ihned a uloží se pro příští spuštění. Nápověda (F1) otevře vestavěnou příručku; F1 funguje i v hlavním okně. Nápověda (HTML) otevře příručku v prohlížeči. Uložit zapisuje aktuální konfiguraci.",
+    "generalText1": "Obecné a společné ovládání",
+    "generalText2": "Záložka Obecné obsahuje nastavení jazyka a motivu, informace o Hit Analyzer 2 a jeho vazbě na LISHRA — Libre Shooting Range a odkazy na nápovědu. Názvy motivů se načítají z JSON souborů v Data/Themes. Změna jazyka se projeví ihned a uloží se pro příští spuštění. O aplikaci zobrazí verzi, licenci a web projektu. Nápověda (F1) otevře vestavěnou příručku; F1 funguje i v hlavním okně. Nápověda (HTML) otevře příručku v prohlížeči. Uložit zapisuje aktuální konfiguraci.",
     "troubleshootingText1": "Řešení problémů",
     "troubleshootingText2": "Chybějící náhled nebo režim",
     "troubleshootingText3": "Zkontrolujte připojení kamery, ukončete ostatní aplikace používající kameru a stiskněte Obnovit kamery. Vyzkoušejte jiný režim. Pokud v Linuxu selže hledání režimů, nainstalujte v4l-utils.",

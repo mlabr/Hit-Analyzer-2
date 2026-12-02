@@ -21,7 +21,7 @@
             <Button Content="{DynamicResource L.Help.cameraText1}" Tag="#camera" Click="NavigateToSection" />
             <Button Content="{DynamicResource L.Help.detectionText1}" Tag="#detection" Click="NavigateToSection" />
             <Button Content="{DynamicResource L.Help.applinkText1}" Tag="#applink" Click="NavigateToSection" />
-            <Button Content="{DynamicResource L.Help.aboutText1}" Tag="#about" Click="NavigateToSection" />
+            <Button Content="{DynamicResource L.Help.generalText1}" Tag="#general" Click="NavigateToSection" />
             <Button Content="{DynamicResource L.Help.troubleshootingText1}" Tag="#troubleshooting" Click="NavigateToSection" />
             <TextBlock x:Name="Help_quick_start" Classes="section" Text="{DynamicResource L.Help.quick_startText1}" />
             <TextBlock Text="{DynamicResource L.Help.quick_startText2}" />
@@ -74,8 +74,8 @@
             <TextBlock Text="{DynamicResource L.Help.applinkText2}" />
             <TextBlock Text="{DynamicResource L.Help.applinkText3}" />
             <TextBlock Text="{DynamicResource L.Help.applinkText4}" />
-            <TextBlock x:Name="Help_about" Classes="section" Text="{DynamicResource L.Help.aboutText1}" />
-            <TextBlock Text="{DynamicResource L.Help.aboutText2}" />
+            <TextBlock x:Name="Help_general" Classes="section" Text="{DynamicResource L.Help.generalText1}" />
+            <TextBlock Text="{DynamicResource L.Help.generalText2}" />
             <TextBlock x:Name="Help_troubleshooting" Classes="section" Text="{DynamicResource L.Help.troubleshootingText1}" />
             <TextBlock Classes="subsection" Text="{DynamicResource L.Help.troubleshootingText2}" />
             <TextBlock Text="{DynamicResource L.Help.troubleshootingText3}" />
