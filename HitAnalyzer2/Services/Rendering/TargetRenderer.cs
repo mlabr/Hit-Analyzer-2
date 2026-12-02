@@ -12,20 +12,6 @@ namespace HitAnalyzer2.Services.Rendering
     internal static class TargetRenderer
     {
         private const double PreviewMargin = TargetPreviewModel.PreviewMargin;
-        // OpenCV stores colors in BGRA order.
-        private sealed record PreviewPalette(Scalar Background, Scalar Paper, Scalar Outline,
-            Scalar MarkedArea, Scalar InnerOutline, Scalar Text, Scalar Hit, Scalar HitOutline);
-
-        private static readonly PreviewPalette LightPalette = new(
-            new(211, 211, 211, 255), new(255, 255, 255, 255), new(0, 0, 0, 255),
-            new(64, 64, 64, 255), new(192, 192, 192, 255), new(64, 64, 64, 255),
-            AimTraceRenderer.AimPositionMarkerColor, new(20, 20, 20, 255));
-
-        private static readonly PreviewPalette DarkPalette = new(
-            new(40, 37, 24, 255), new(73, 68, 48, 255), new(170, 167, 145, 255),
-            new(36, 33, 22, 255), new(170, 167, 145, 255), new(218, 219, 207, 255),
-            new(187, 178, 230, 255), new(40, 37, 24, 255));
-
         internal static void DrawTargetPreview(Mat preview, Position? lastTargetHit, TargetModel settings,
             double caliberDiameterMm, IReadOnlyList<HitRecord>? recordedHits = null, bool isDarkTheme = false,
             Position? originalTargetHit = null, HitGroupCircle? cep50 = null,
@@ -33,7 +19,7 @@ namespace HitAnalyzer2.Services.Rendering
             IReadOnlyList<LaserPosition>? aimPath = null, IReadOnlyList<LaserPosition>? followPath = null,
             Func<double, double, Position?>? mapFollowPoint = null, Position? liveLaser = null)
         {
-            var palette = isDarkTheme ? DarkPalette : LightPalette;
+            var palette = isDarkTheme ? PreviewPalette.Dark : PreviewPalette.Light;
             preview.SetTo(palette.Background);
             int size = Math.Min(preview.Width, preview.Height);
             if (size < 2)
@@ -83,9 +69,9 @@ namespace HitAnalyzer2.Services.Rendering
                 Cv2.Circle(preview, point, 8, AimTraceRenderer.AimPathAfterColor, 2, LineTypes.AntiAlias);
             }
 
-            Scalar meanColor = isDarkTheme ? new(209, 213, 169, 255) : new(101, 93, 36, 255);
-            Scalar cep50Color = isDarkTheme ? new(242, 183, 212, 255) : new(159, 73, 206, 255);
-            Scalar smallestColor = isDarkTheme ? new(125, 189, 249, 255) : new(17, 78, 163, 255);
+            Scalar meanColor = palette.Mean;
+            Scalar cep50Color = palette.Cep50;
+            Scalar smallestColor = palette.Smallest;
             if (smallestCircle is { Radius: > 0 } smallest)
                 Cv2.Circle(preview, ToTargetPixel(smallest.Center), RadiusPixels(smallest), smallestColor, 2, LineTypes.AntiAlias);
             if (cep50 is { Radius: > 0 } inner)

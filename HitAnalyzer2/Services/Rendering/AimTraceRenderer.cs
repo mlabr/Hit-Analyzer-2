@@ -9,10 +9,10 @@ namespace HitAnalyzer2.Services.Rendering
     {
         internal const double MarkerSizeRatio = 0.05;
         private const int MinimumAimPathBrightness = 64;
-		internal static readonly Scalar AimPositionMarkerColor = new(0, 255, 255, 255);
-		internal static readonly Scalar LaserPositionMarkerColor = new(255, 0, 0, 255);
-        internal static readonly Scalar AimPathBeforeColor = new(0, 255, 255, 255);
-        internal static readonly Scalar AimPathAfterColor = new(255, 255, 0, 255);
+		internal static Scalar AimPositionMarkerColor => PreviewPalette.AimPosition;
+		internal static Scalar LaserPositionMarkerColor => PreviewPalette.LaserPosition;
+        internal static Scalar AimPathBeforeColor => PreviewPalette.Before;
+        internal static Scalar AimPathAfterColor => PreviewPalette.After;
 
         internal static void DrawHitAndTraceIntoFrame(Mat preview, AimPosition position,
             IReadOnlyList<LaserPosition> aimPath, IReadOnlyList<LaserPosition> followPath, double? projectileDiameterPixels)

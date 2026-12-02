@@ -19,6 +19,8 @@ namespace HitAnalyzer2
         public override void Initialize()
         {
             AvaloniaXamlLoader.Load(this);
+            Services.Theming.ThemeService.Initialize(this);
+            Services.Rendering.PreviewPalette.Initialize(this);
         }
 
         public override void OnFrameworkInitializationCompleted()
