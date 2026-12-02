@@ -26,7 +26,9 @@ namespace HitAnalyzer2.Services.Audio
             var samples = (loadedSamples ?? Directory.EnumerateFiles(directory, "*.wav", SearchOption.AllDirectories)
                 .Select(path => Path.GetRelativePath(directory, path).Replace(Path.DirectorySeparatorChar, '/')))
                 .ToHashSet(StringComparer.Ordinal);
-            var english = samples.Where(name => name.StartsWith(EnglishPrefix, StringComparison.Ordinal)
+            // Older build outputs may still contain this retired sample.
+            var english = samples.Where(name => name != "en/shooting_stop_en.wav"
+                && name.StartsWith(EnglishPrefix, StringComparison.Ordinal)
                 && name.EndsWith(EnglishSuffix, StringComparison.Ordinal)).ToArray();
             return english.Length > 0 && english.All(name => samples.Contains(
                 LocalizedPath(name[EnglishPrefix.Length..^EnglishSuffix.Length], requestedLanguage)))
