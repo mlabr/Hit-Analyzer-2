@@ -12,6 +12,7 @@
   "AppLink": {
     "EnableHipCommunication": "Povolit komunikaci HIP",
     "ReceivePort": "Přijímací port",
+    "HelloReceived": "Přijat pozdrav HIP ({0}).",
     "DestinationPort": "Cílový port",
     "AdvancedSettings": "Pokročilé nastavení",
     "LocalIpAddress": "Místní IP adresa",

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace HitAnalyzer2.Services.AppLink
 {
     // Started, stopped and used from the UI thread.
-    internal sealed class HipListener(Action<long> onTrigger) : IDisposable
+    internal sealed class HipListener(Action<long> onTrigger, Action<string, string> onHello) : IDisposable
     {
         private readonly Dictionary<string, ulong> _lastTriggerIds = new(StringComparer.Ordinal);
         private UdpClient? _client;
@@ -50,7 +50,7 @@ namespace HitAnalyzer2.Services.AppLink
                 while (ReferenceEquals(_client, client))
                 {
                     var datagram = await client.ReceiveAsync();
-                    if (ReferenceEquals(_client, client) && datagram.Buffer.Length is >= 18 and <= 37)
+                    if (ReferenceEquals(_client, client) && datagram.Buffer.Length is >= 16 and <= 1024)
                         HandleMessage(Encoding.ASCII.GetString(datagram.Buffer), isTest: false);
                 }
             }
@@ -70,15 +70,23 @@ namespace HitAnalyzer2.Services.AppLink
         private void HandleMessage(string message, bool isTest)
         {
             Console.WriteLine(message);
-            const string prefix = "HA-0401-";
-            if (message.Length is < 18 or > 37 ||
-                !message.StartsWith(prefix, StringComparison.Ordinal) || message[16] != '-')
+            if (message.Length < 16 || !message.StartsWith("HA-", StringComparison.Ordinal) ||
+                message[7] != '-' || (message.Length > 16 && message[16] != '-'))
                 return;
 
-            var sid = message.AsSpan(prefix.Length, 8);
-            foreach (char digit in sid)
-                if (!char.IsAsciiDigit(digit))
-                    return;
+            var sid = message.AsSpan(8, 8);
+            if (sid.IndexOfAnyExceptInRange('0', '9') >= 0)
+                return;
+
+            var type = message.AsSpan(3, 4);
+            if (type.SequenceEqual("0400"))
+            {
+                onHello("0400", sid.ToString());
+                return;
+            }
+
+            if (!type.SequenceEqual("0401") || message.Length is < 18 or > 37)
+                return;
 
             var triggerId = message.AsSpan(17);
             if (triggerId.IndexOfAnyExceptInRange('0', '9') >= 0 ||

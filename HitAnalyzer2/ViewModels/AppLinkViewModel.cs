@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HitAnalyzer2.Models;
@@ -16,6 +17,7 @@ namespace HitAnalyzer2.ViewModels
     {
         private readonly AppLinkService _appLinkService = new();
         private readonly HipListener _listener;
+        private readonly DispatcherTimer _helloTimer = new() { Interval = TimeSpan.FromSeconds(2) };
 
         [ObservableProperty] private bool _isEnabled;
         [ObservableProperty] private bool _showAdvanced;
@@ -26,10 +28,16 @@ namespace HitAnalyzer2.ViewModels
         [ObservableProperty] private string? _sid;
         [ObservableProperty] private string? _testStatus;
         [ObservableProperty] private string? _receiveStatus;
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasHelloStatus))]
+        private string? _helloStatus;
+
+        public bool HasHelloStatus => HelloStatus is not null;
 
         internal AppLinkViewModel(AppLinkSettings settings, Action<long> onTrigger)
         {
-            _listener = new HipListener(onTrigger);
+            _listener = new HipListener(onTrigger, ShowHello);
+            _helloTimer.Tick += (_, _) => ClearHello();
             IsEnabled = settings.IsEnabled;
             ReceivePort = settings.ReceivePort.ToString(CultureInfo.InvariantCulture);
             DestinationPort = settings.DestinationPort.ToString(CultureInfo.InvariantCulture);
@@ -59,7 +67,24 @@ namespace HitAnalyzer2.ViewModels
                 ex => ReceiveStatus = $"Could not receive HIP messages. {ex.Message}");
         }
 
-        internal void StopListening() => _listener.Dispose();
+        internal void StopListening()
+        {
+            _listener.Dispose();
+            ClearHello();
+        }
+
+        private void ShowHello(string type, string sid)
+        {
+            _helloTimer.Stop();
+            HelloStatus = $"HIP hello received ({type}, SID {sid}).";
+            _helloTimer.Start();
+        }
+
+        private void ClearHello()
+        {
+            _helloTimer.Stop();
+            HelloStatus = null;
+        }
 
         internal void SimulateTrigger() => _listener.SimulateTrigger();
 

@@ -12,6 +12,7 @@
   "AppLink": {
     "EnableHipCommunication": "Enable HIP communication",
     "ReceivePort": "Receive port",
+    "HelloReceived": "HIP hello received ({0}).",
     "DestinationPort": "Destination port",
     "AdvancedSettings": "Advanced settings",
     "LocalIpAddress": "Local IP address",

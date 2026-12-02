@@ -7,6 +7,14 @@
         <CheckBox Content="{DynamicResource L.AppLink.EnableHipCommunication}" IsChecked="{Binding IsEnabled}" />
         <TextBlock Text="{DynamicResource L.AppLink.ReceivePort}" />
         <TextBox Text="{Binding ReceivePort}" AutomationProperties.Name="{DynamicResource L.AppLink.ReceivePort}" />
+        <TextBlock IsVisible="{Binding HasHelloStatus}" TextWrapping="Wrap" FontWeight="SemiBold">
+            <TextBlock.Text>
+                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                    <Binding Path="HelloStatus" />
+                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
         <TextBlock TextWrapping="Wrap">
             <TextBlock.Text>
                 <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
