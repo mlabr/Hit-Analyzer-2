@@ -4,12 +4,12 @@
     <!-- Keep chapter content synchronized with Data/Help/index.html. -->
     <UserControl.Styles>
         <Style Selector="TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
-        <Style Selector="TextBlock.section"><Setter Property="FontSize" Value="22" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,16,0,0" /></Style>
-        <Style Selector="TextBlock.subsection"><Setter Property="FontSize" Value="17" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,10,0,0" /></Style>
+        <Style Selector="TextBlock.section"><Setter Property="FontSize" Value="{DynamicResource ThemeHeadingFontSize}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,16,0,0" /></Style>
+        <Style Selector="TextBlock.subsection"><Setter Property="FontSize" Value="{DynamicResource ThemeSubheadingFontSize}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,10,0,0" /></Style>
     </UserControl.Styles>
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="24" Spacing="12" MaxWidth="760" HorizontalAlignment="Stretch">
-            <TextBlock FontSize="28" FontWeight="SemiBold" Text="{DynamicResource L.Help.IntroductionText1}" />
+            <TextBlock FontSize="{DynamicResource ThemeTitleFontSize}" FontWeight="SemiBold" Text="{DynamicResource L.Help.IntroductionText1}" />
             <HyperlinkButton Content="LISHRA — Libre Shooting Range · lishra.org"
                              NavigateUri="https://lishra.org" />
             <TextBlock Text="{DynamicResource L.Help.IntroductionText2}" />

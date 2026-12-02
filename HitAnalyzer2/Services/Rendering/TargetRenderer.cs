@@ -212,7 +212,7 @@ namespace HitAnalyzer2.Services.Rendering
 
             if (settings.MaxDiameter is not { } maxDiameter)
             {
-                Cv2.Circle(preview, center, outerRadiusPixels, palette.Outline);
+                Cv2.Circle(preview, center, outerRadiusPixels, palette.Outline, palette.RingThickness);
                 Cv2.Circle(preview, center, 2, palette.Outline, -1);
                 return;
             }
@@ -225,7 +225,7 @@ namespace HitAnalyzer2.Services.Rendering
             foreach (var ring in settings.Rings)
             {
                 var color = markedRing is not null && ring.Diameter < markedRing.Diameter ? innerOutline : palette.Outline;
-                Cv2.Circle(preview, center, RingRadius(ring), color, lineType: LineTypes.AntiAlias);
+                Cv2.Circle(preview, center, RingRadius(ring), color, palette.RingThickness, lineType: LineTypes.AntiAlias);
             }
 
             double innerRadius = 0;
@@ -234,7 +234,7 @@ namespace HitAnalyzer2.Services.Rendering
                 double radius = ring.Diameter / maxDiameter * outerRadius;
                 var color = markedRing is not null && ring.Diameter <= markedRing.Diameter
                     ? innerOutline : palette.Text;
-                DrawRingValue(preview, center, innerRadius, radius, ring.PointValue, color);
+                DrawRingValue(preview, center, innerRadius, radius, ring.PointValue, color, palette);
                 innerRadius = radius;
             }
 
@@ -242,18 +242,18 @@ namespace HitAnalyzer2.Services.Rendering
         }
 
         private static void DrawRingValue(Mat preview, Point center, double innerRadius, double outerRadius,
-            double pointValue, Scalar color)
+            double pointValue, Scalar color, PreviewPalette palette)
         {
             if (pointValue == 10)
                 return;
 
             const HersheyFonts font = HersheyFonts.HersheySimplex;
-            const int thickness = 1;
+            int thickness = palette.ScoreTextThickness;
             string text = pointValue.ToString("G", CultureInfo.InvariantCulture);
             double radius = (innerRadius + outerRadius) / 2;
             double bandWidth = outerRadius - innerRadius;
             var fullSize = Cv2.GetTextSize(text, font, 1, thickness, out _);
-            double scale = Math.Min(0.55, (Math.Min(bandWidth, radius) - 2) / Math.Max(fullSize.Width, fullSize.Height));
+            double scale = Math.Min(0.55 * palette.ScoreTextScale, (Math.Min(bandWidth, radius) - 2) / Math.Max(fullSize.Width, fullSize.Height));
             if (scale < 0.25)
                 return;
 

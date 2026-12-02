@@ -19,6 +19,9 @@ internal static class ThemeService
         public Dictionary<string, string> Fluent { get; set; } = new();
         public Dictionary<string, string> Colors { get; set; } = new();
         public Dictionary<string, string> Brushes { get; set; } = new();
+        public Dictionary<string, double> Typography { get; set; } = new();
+        public Dictionary<string, double> Controls { get; set; } = new();
+        public Dictionary<string, double> Preview { get; set; } = new();
     }
 
     internal static void Initialize(Application application)
@@ -36,6 +39,17 @@ internal static class ThemeService
                 resources[key] = Color.Parse(value);
             foreach (var (key, value) in definition.Brushes)
                 resources[key] = new SolidColorBrush(Color.Parse(value));
+            foreach (var (key, value) in definition.Typography)
+                resources["Theme" + key] = value;
+            foreach (var (key, value) in definition.Controls)
+                resources["Theme" + key] = key switch
+                {
+                    "BorderThickness" => (object)new Thickness(value),
+                    "CornerRadius" => new CornerRadius(value),
+                    _ => value
+                };
+            foreach (var (key, value) in definition.Preview)
+                resources["Preview" + key] = value;
             application.Resources.ThemeDictionaries[variant] = resources;
 
             var palette = new ColorPaletteResources();
@@ -65,6 +79,12 @@ internal static class ThemeService
             Validate(custom.Fluent, defaults.Fluent);
             Validate(custom.Colors, defaults.Colors);
             Validate(custom.Brushes, defaults.Brushes);
+            ValidateNumbers(custom.Typography, defaults.Typography, "Typography");
+            ValidateNumbers(custom.Controls, defaults.Controls, "Controls");
+            ValidateNumbers(custom.Preview, defaults.Preview, "Preview");
+            MergeNumbers(custom.Typography, defaults.Typography);
+            MergeNumbers(custom.Controls, defaults.Controls);
+            MergeNumbers(custom.Preview, defaults.Preview);
             Merge(custom.Fluent, defaults.Fluent);
             Merge(custom.Colors, defaults.Colors);
             Merge(custom.Brushes, defaults.Brushes);
@@ -87,6 +107,33 @@ internal static class ThemeService
             if (!Color.TryParse(value, out _))
                 throw new JsonException($"Invalid theme color '{key}'.");
         }
+    }
+
+    private static void ValidateNumbers(Dictionary<string, double>? values, Dictionary<string, double> defaults, string section)
+    {
+        if (values is null)
+            throw new JsonException($"Invalid theme section '{section}'.");
+        foreach (var (key, value) in values)
+        {
+            var (min, max) = (section, key) switch
+            {
+                ("Typography", _) => (10d, 48d),
+                ("Controls", "BorderThickness") => (0d, 4d),
+                ("Controls", "CornerRadius") => (0d, 16d),
+                ("Controls", "MinHeight") => (24d, 64d),
+                ("Preview", "ScoreTextScale") => (0.5d, 2d),
+                _ => (1d, 4d)
+            };
+            if (!defaults.ContainsKey(key) || !double.IsFinite(value) || value < min || value > max
+                || (section == "Preview" && key != "ScoreTextScale" && value != Math.Truncate(value)))
+                throw new JsonException($"Invalid theme value '{section}.{key}'.");
+        }
+    }
+
+    private static void MergeNumbers(Dictionary<string, double> source, Dictionary<string, double> destination)
+    {
+        foreach (var (key, value) in source)
+            destination[key] = value;
     }
 
     private static void Merge(Dictionary<string, string> source, Dictionary<string, string> destination)

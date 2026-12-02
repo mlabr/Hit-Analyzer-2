@@ -55,8 +55,8 @@
                     </TextBlock>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="{DynamicResource L.MainWindow.Time}" FontSize="32" />
-                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Text="{Binding ShootingSettings.SessionElapsedText}" />
+                    <TextBlock Text="{DynamicResource L.MainWindow.Time}" FontSize="{DynamicResource ThemeStatusFontSize}" />
+                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="{DynamicResource ThemeStatusFontSize}" FontWeight="SemiBold" Text="{Binding ShootingSettings.SessionElapsedText}" />
                 </StackPanel>
             </Grid>
             <Grid x:Name="AudioPreview" Grid.Row="1" Grid.Column="1" RowDefinitions="*,Auto" IsVisible="False">
@@ -183,11 +183,11 @@
                                     <DataTemplate x:DataType="vm:ScoreHistogramBin">
                                         <Grid RowDefinitions="60,Auto" MinWidth="14">
                                             <StackPanel VerticalAlignment="Bottom" Spacing="2">
-                                                <TextBlock FontSize="11" HorizontalAlignment="Center" Text="{Binding Count}" />
+                                                <TextBlock FontSize="{DynamicResource ThemeChartFontSize}" HorizontalAlignment="Center" Text="{Binding Count}" />
                                                 <Border Width="8" Height="{Binding BarHeight}" HorizontalAlignment="Center"
                                                         Background="{DynamicResource AccentTextBrush}" />
                                             </StackPanel>
-                                            <TextBlock Grid.Row="1"  FontSize="11"
+                                            <TextBlock Grid.Row="1"  FontSize="{DynamicResource ThemeChartFontSize}"
                                                        HorizontalAlignment="Center" Text="{Binding Score}" />
                                         </Grid>
                                     </DataTemplate>
@@ -214,8 +214,8 @@
                                 <Border Background="{DynamicResource PanelBrush}" Opacity="0.85" />
                                 <StackPanel Margin="8" Spacing="4" VerticalAlignment="Center">
                                     <TextBlock Text="{DynamicResource L.MainWindow.SessionComplete}" TextAlignment="Center" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource AccentTextBrush}" FontSize="20" FontWeight="Bold" />
-                                    <TextBlock TextAlignment="Center" TextWrapping="Wrap" FontSize="12">
+                                               Foreground="{DynamicResource AccentTextBrush}" FontSize="{DynamicResource ThemeResultFontSize}" FontWeight="Bold" />
+                                    <TextBlock TextAlignment="Center" TextWrapping="Wrap" FontSize="{DynamicResource ThemeCaptionFontSize}">
                                         <TextBlock.Text>
                                             <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
                                                 <Binding Path="ShootingSettings.SessionCompletionReason" />
@@ -234,11 +234,11 @@
                 <views:HelpView x:Name="HelpContent" IsVisible="False" />
             </Grid>
             <StackPanel x:Name="HitCounter" Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="10,0,10,10">
-                    <TextBlock Text="{DynamicResource L.MainWindow.Score}" FontSize="32" />
+                    <TextBlock Text="{DynamicResource L.MainWindow.Score}" FontSize="{DynamicResource ThemeStatusFontSize}" />
                     <TextBlock x:Name="RecordedScore"
-                               Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Margin="0,0,76,0" Text="{Binding ShootingSettings.LastHitScore}" />
+                               Foreground="{DynamicResource HitTextBrush}" FontSize="{DynamicResource ThemeStatusFontSize}" FontWeight="SemiBold" Margin="0,0,76,0" Text="{Binding ShootingSettings.LastHitScore}" />
                     <TextBlock x:Name="WeaponPreviewScore"
-                               Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Margin="0,0,76,0"
+                               Foreground="{DynamicResource HitTextBrush}" FontSize="{DynamicResource ThemeStatusFontSize}" FontWeight="SemiBold" Margin="0,0,76,0"
                                IsVisible="False">
                         <TextBlock.Text>
                             <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
@@ -247,10 +247,10 @@
                             </MultiBinding>
                         </TextBlock.Text>
                     </TextBlock>
-                    <TextBlock Text="{DynamicResource L.MainWindow.Hits}" FontSize="32" />
-                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" Margin="0,0,76,0" Text="{Binding ShootingSettings.HitCount}" />
-                    <TextBlock Text="{DynamicResource L.MainWindow.Total}" FontSize="32" />
-                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="32" FontWeight="SemiBold" MinWidth="72" Text="{Binding ShootingSettings.TotalScore}" />
+                    <TextBlock Text="{DynamicResource L.MainWindow.Hits}" FontSize="{DynamicResource ThemeStatusFontSize}" />
+                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="{DynamicResource ThemeStatusFontSize}" FontWeight="SemiBold" Margin="0,0,76,0" Text="{Binding ShootingSettings.HitCount}" />
+                    <TextBlock Text="{DynamicResource L.MainWindow.Total}" FontSize="{DynamicResource ThemeStatusFontSize}" />
+                    <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="{DynamicResource ThemeStatusFontSize}" FontWeight="SemiBold" MinWidth="72" Text="{Binding ShootingSettings.TotalScore}" />
             </StackPanel>
             <Border x:Name="SettingsPanel" Grid.RowSpan="3" Width="280" BorderThickness="0,0,1,0"
                     Background="{DynamicResource PanelBrush}"

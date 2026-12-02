@@ -1,6 +1,12 @@
 <Styles xmlns="https://github.com/avaloniaui">
     <Style Selector="Window">
+        <Setter Property="FontSize" Value="{DynamicResource ThemeFontSize}" />
         <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}" />
+    </Style>
+    <Style Selector="Button, ComboBox, TextBox, NumericUpDown">
+        <Setter Property="BorderThickness" Value="{DynamicResource ThemeBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ThemeCornerRadius}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ThemeMinHeight}" />
     </Style>
 </Styles>

@@ -5,7 +5,7 @@
         <StackPanel Margin="24" Spacing="16" MaxWidth="760" HorizontalAlignment="Stretch">
             <Grid ColumnDefinitions="120,*" ColumnSpacing="24">
                 <StackPanel Grid.Column="1" Spacing="16" VerticalAlignment="Center">
-                    <TextBlock Text="Hit Analyzer 2" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="Hit Analyzer 2" FontSize="{DynamicResource ThemeTitleFontSize}" FontWeight="SemiBold" TextWrapping="Wrap" />
                     <TextBlock Text="{Binding Source={x:Static loc:LocalizationService.Current}, Path=VersionText}"
                                TextWrapping="Wrap" />
                     <TextBlock Text="{DynamicResource L.About.License}" TextWrapping="Wrap" />

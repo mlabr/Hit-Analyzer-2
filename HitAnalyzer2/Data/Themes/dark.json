@@ -53,5 +53,25 @@
     "DetectionWaitingBrush": "#59666A",
     "DetectionTrackingBrush": "#9D6935",
     "DetectionReadyBrush": "#518462"
+  },
+  "Typography": {
+    "FontSize": 14,
+    "TitleFontSize": 28,
+    "HeadingFontSize": 22,
+    "SubheadingFontSize": 17,
+    "StatusFontSize": 32,
+    "ChartFontSize": 11,
+    "CaptionFontSize": 12,
+    "ResultFontSize": 20
+  },
+  "Controls": {
+    "BorderThickness": 1,
+    "CornerRadius": 4,
+    "MinHeight": 32
+  },
+  "Preview": {
+    "RingThickness": 1,
+    "ScoreTextThickness": 1,
+    "ScoreTextScale": 1
   }
 }

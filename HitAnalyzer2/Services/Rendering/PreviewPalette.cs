@@ -10,7 +10,7 @@ namespace HitAnalyzer2.Services.Rendering;
 // Immutable snapshots: rendering threads never access Avalonia resources.
 internal sealed record PreviewPalette(Scalar Background, Scalar Paper, Scalar Outline,
     Scalar MarkedArea, Scalar InnerOutline, Scalar Text, Scalar Hit, Scalar HitOutline,
-    Scalar Mean, Scalar Cep50, Scalar Smallest)
+    Scalar Mean, Scalar Cep50, Scalar Smallest, int RingThickness, int ScoreTextThickness, double ScoreTextScale)
 {
     internal static PreviewPalette Light { get; private set; } = null!;
     internal static PreviewPalette Dark { get; private set; } = null!;
@@ -33,7 +33,13 @@ internal sealed record PreviewPalette(Scalar Background, Scalar Paper, Scalar Ou
             Color("PreviewOutlineColor", theme), Color("PreviewMarkedAreaColor", theme),
             Color("PreviewInnerOutlineColor", theme), Color("PreviewTextColor", theme),
             Color("PreviewHitColor", theme), Color("PreviewHitOutlineColor", theme),
-            Brush("MeanHitGroupBrush", theme), Brush("Cep50Brush", theme), Brush("SmallestHitGroupBrush", theme));
+            Brush("MeanHitGroupBrush", theme), Brush("Cep50Brush", theme), Brush("SmallestHitGroupBrush", theme),
+            (int)Number("PreviewRingThickness", theme), (int)Number("PreviewScoreTextThickness", theme),
+            Number("PreviewScoreTextScale", theme));
+
+        double Number(string key, ThemeVariant theme) =>
+            application.TryFindResource(key, theme, out var value) && value is double number
+                ? number : throw new InvalidOperationException($"Missing theme dimension '{key}'.");
 
         Scalar Color(string key, ThemeVariant theme) => Convert(
             application.TryFindResource(key, theme, out var value) && value is Color color
