@@ -42,7 +42,7 @@
 <p>První stopa (FirstSpot) zaznamená zásah při viditelném laserovém bodu po uplynutí intervalu detekce. Trvale viditelný bod může vytvořit více zásahů.</p>
 <p>Nová stopa (NewSpot) zaznamená nově objevený bod po uplynutí intervalu. Bod, který se objeví příliš brzy, musí před dalším započítáním zmizet.</p>
 <p>Zmizení stopy (TimeOut) sleduje laser a po jeho zmizení a vypršení časového limitu zaznamená poslední polohu. Stopa musí dosáhnout minimální délky a konečné korigované zamíření musí být v povolené oblasti. Dodaná konfigurace používá minimum 1,5 sekundy a prodlevu 400 ms bez laseru; hodnoty jsou v settings.json.</p>
-<p>Externí spoušť (External Event) je ve vývoji a není plně implementovaná. Listener externí spouště zatím chybí. Interval další detekce (ms) lze nastavit od 100 do 5 000; u První stopy a Nové stopy běží od zaznamenaného zásahu.</p>
+<p>Externí spoušť (External Event) přijímá impulzy HIP 0401. Stiskem T lze jeden impulz simulovat přímo v aplikaci. Interval další detekce (ms) lze nastavit od 100 do 5 000; u První stopy a Nové stopy běží od zaznamenaného zásahu.</p>
 <h3>Korekce zbraně (px)</h3>
 <p>Šipky X a Y mění korekci o jeden pixel kamery; podržením se opakují. Rozsah je −100 až +100 pixelů. Zobrazené kladné X posouvá zamíření doprava, kladné Y nahoru. Na každém řádku je i celková korekce v milimetrech podle aktuální kalibrace. Pokud měřítko není dostupné, zobrazí se pomlčka.</p>
 <p>Červený kříž představuje korigované zamíření. Při nenulové korekci azurový kruh označuje původní polohu laseru. V záložce Zbraň lze korekci měnit tažením značky posledního zásahu v náhledu terče. Na střed zarovná poslední zásah na střed terče. Vynulovat vynuluje obě korekce. Zvětšení korekce nabízí 2×, 4× a 8× náhled oblasti zamíření.</p>
@@ -73,6 +73,7 @@
 </section>
 <section id="applink"><h2>AppLink</h2>
 <p>Povolit komunikaci HIP zapíná výměnu s kompatibilními aplikacemi přes HIP a UDP. Přijímací port je vstupní port této aplikace, Cílový port patří přijímající aplikaci. Nastavte je podle druhé aplikace.</p>
+<p>Uložením nastavení HIP se použije místní adresa a přijímací port. Listener přijímá <code>HA-0401-&lt;SID&gt;-&lt;ID&gt;</code> s osmimístným SID odesílatele a nezáporným desetinným ID události. ID musí v rámci SID růst. Pokud odesílač vynuluje čítač, použijte nové SID. Každý datagram představuje jeden impulz bez zprávy o uvolnění.</p>
 <p>Pokročilé nastavení zobrazí Místní IP adresu, Cílovou IP adresu a SID aplikace. Použijte platnou místní adresu nebo naslouchání na 0.0.0.0, platnou cílovou IP adresu, porty 1 až 65 535 a SID složené z přesně osmi číslic.</p>
 <p>Odeslat zkušební zprávu odešle test UDP s právě zadanými hodnotami. Stav potvrzuje odeslání; doručení ověřte v druhé aplikaci. Uložit zapíše komunikační nastavení. Při zapnuté komunikaci se zásahy odesílají na cíl; Monoscope posílá souřadnice terče.</p>
 </section>

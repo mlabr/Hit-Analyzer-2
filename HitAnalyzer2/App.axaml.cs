@@ -53,13 +53,16 @@ namespace HitAnalyzer2
                     (method, sensitivity) => shootingSession.SetLaserDetector(CreateDetector(method, sensitivity)));
                 var weaponSettings = new WeaponSettingsViewModel(settings, shootingSession, weaponHandler, weaponProfiles,
                     cameraCalibration);
+                var viewModel = new MainWindowViewModel(settings, detectionSettings, weaponSettings,
+                    targetSettings, shootingSession, cameraCalibration, recording);
                 var mainWindow = new MainWindow
                 {
-                    DataContext = new MainWindowViewModel(settings, detectionSettings, weaponSettings,
-                        targetSettings, shootingSession, cameraCalibration, recording),
+                    DataContext = viewModel,
                 };
-                var externalTriggerHandler = new ExternalTriggerHandler(mainWindow);
-                externalTriggerHandler.PressChanged += shootingSession.OnExternalTriggerChanged;
+                _ = new ExternalTriggerHandler(mainWindow, viewModel.AppLink.SimulateTrigger);
+                mainWindow.Opened += (_, _) =>
+                    viewModel.AppLink.ConfigureListener(settings.Current.AppLink ?? new AppLinkSettings());
+                mainWindow.Closed += (_, _) => viewModel.AppLink.StopListening();
                 desktop.MainWindow = mainWindow;
             }
 

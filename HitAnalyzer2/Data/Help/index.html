@@ -42,7 +42,7 @@
 <p>FirstSpot registers a hit when a spot is visible and the detection interval has elapsed. A continuously visible spot can register repeatedly.</p>
 <p>NewSpot registers a newly appearing spot once the interval has elapsed. A spot appearing too early must disappear before another appearance can count.</p>
 <p>TimeOut tracks the visible spot and registers its last position after it disappears and the path times out. The path must meet the configured minimum duration, and the final corrected aim must be inside the allowed area. The supplied configuration uses a 1.5-second minimum and a 400 ms spot timeout; these are configured in settings.json.</p>
-<p>External Event is under development and is not fully implemented. The listener for an external trigger has not yet been implemented. Next detection interval (ms) ranges from 100 to 5,000; for FirstSpot and NewSpot, the interval starts at the registered hit.</p>
+<p>External Event accepts a HIP 0401 trigger. Press T to simulate one trigger locally. Next detection interval (ms) ranges from 100 to 5,000; for FirstSpot and NewSpot, the interval starts at the registered hit.</p>
 <h3>Weapon offset (px)</h3>
 <p>The X and Y arrow buttons move the correction one camera pixel per click; hold an arrow to repeat. Values range from -100 to +100 pixels. Displayed positive X moves the aim right and displayed positive Y moves it up. Each row also shows its total correction in millimeters using the current calibration. An unavailable scale is shown as a dash.</p>
 <p>The live red cross is the corrected aim. With a nonzero offset, a cyan circle marks the uncorrected laser position. In the Weapon tab, drag the latest hit marker in the target preview to adjust the offset. To center aligns the latest hit with the target center. Reset zeros both offsets. Offset zoom offers 2×, 4× and 8× inspection of the aim area.</p>
@@ -73,6 +73,7 @@
 </section>
 <section id="applink"><h2>AppLink</h2>
 <p>Enable HIP communication enables exchange with compatible software through HIP over UDP. Receive port is the application&#x27;s incoming port; Destination port is the receiving application&#x27;s port. Match these to the other application&#x27;s settings.</p>
+<p>Save the HIP settings to apply the local receive address and port. The listener accepts <code>HA-0401-&lt;SID&gt;-&lt;ID&gt;</code> with an eight-digit sender SID and an unsigned decimal event ID. IDs must increase within each SID. If the sender resets its counter, use a new SID. Each datagram represents a single trigger, with no release message.</p>
 <p>Advanced settings exposes Local IP address, Destination IP address and Application SID. Use a valid local IP address or the listening wildcard 0.0.0.0, a valid destination IP address, ports from 1 to 65,535 and an SID of exactly eight digits.</p>
 <p>Send test message sends a UDP test using the entered settings. Its status confirms sending; check the receiving application to verify delivery. Save stores the communication settings. When enabled, registered hits are sent to the destination; Monoscope messages contain target coordinates.</p>
 </section>

@@ -2,7 +2,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using System;
-using System.Diagnostics;
 
 namespace HitAnalyzer2.Services.Shooting
 {
@@ -10,14 +9,15 @@ namespace HitAnalyzer2.Services.Shooting
     {
         private bool _isPressed;
 
-        internal ExternalTriggerHandler(Window window)
+        internal ExternalTriggerHandler(Window window, Action onTrigger)
         {
+            _onTrigger = onTrigger;
             window.AddHandler(InputElement.KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
             window.AddHandler(InputElement.KeyUpEvent, OnKeyUp, RoutingStrategies.Tunnel);
             window.Deactivated += (_, _) => SetTriggerState(false);
         }
 
-        internal event Action<bool, long>? PressChanged;
+        private readonly Action _onTrigger;
 
         private void OnKeyDown(object? sender, KeyEventArgs e)
         {
@@ -37,7 +37,8 @@ namespace HitAnalyzer2.Services.Shooting
                 return;
 
             _isPressed = isPressed;
-            PressChanged?.Invoke(isPressed, Stopwatch.GetTimestamp());
+            if (isPressed)
+                _onTrigger();
         }
     }
 }

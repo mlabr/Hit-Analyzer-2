@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HitAnalyzer2.Models;
 using HitAnalyzer2.Services.AppLink;
+using System;
 using System.Globalization;
 using System.Linq;
 using System.Net;
@@ -14,6 +15,7 @@ namespace HitAnalyzer2.ViewModels
     public partial class AppLinkViewModel : ViewModelBase
     {
         private readonly AppLinkService _appLinkService = new();
+        private readonly HipListener _listener;
 
         [ObservableProperty] private bool _isEnabled;
         [ObservableProperty] private bool _showAdvanced;
@@ -23,9 +25,11 @@ namespace HitAnalyzer2.ViewModels
         [ObservableProperty] private string? _destinationAddress;
         [ObservableProperty] private string? _sid;
         [ObservableProperty] private string? _testStatus;
+        [ObservableProperty] private string? _receiveStatus;
 
-        internal AppLinkViewModel(AppLinkSettings settings)
+        internal AppLinkViewModel(AppLinkSettings settings, Action<long> onTrigger)
         {
+            _listener = new HipListener(onTrigger);
             IsEnabled = settings.IsEnabled;
             ReceivePort = settings.ReceivePort.ToString(CultureInfo.InvariantCulture);
             DestinationPort = settings.DestinationPort.ToString(CultureInfo.InvariantCulture);
@@ -33,6 +37,31 @@ namespace HitAnalyzer2.ViewModels
             DestinationAddress = settings.DestinationAddress;
             Sid = settings.Sid;
         }
+
+        internal void ConfigureListener(AppLinkSettings settings)
+        {
+            ReceiveStatus = null;
+            if (!settings.IsEnabled)
+            {
+                StopListening();
+                return;
+            }
+
+            if (!IPAddress.TryParse(settings.LocalAddress, out var address) ||
+                settings.ReceivePort is < 1 or > 65535)
+            {
+                StopListening();
+                ReceiveStatus = "Invalid HIP receive address or port.";
+                return;
+            }
+
+            _listener.Configure(new IPEndPoint(address, settings.ReceivePort),
+                ex => ReceiveStatus = $"Could not receive HIP messages. {ex.Message}");
+        }
+
+        internal void StopListening() => _listener.Dispose();
+
+        internal void SimulateTrigger() => _listener.SimulateTrigger();
 
         partial void OnSidChanged(string? value)
         {

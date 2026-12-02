@@ -85,7 +85,8 @@ namespace HitAnalyzer2.ViewModels
                     AudioSettings.IsSgaEnabled = false;
             };
             shootingSession.GuidanceAimEvaluated += AudioSettings.UpdateGuidance;
-            AppLink = new AppLinkViewModel(settings.Current.AppLink ?? new AppLinkSettings());
+            AppLink = new AppLinkViewModel(settings.Current.AppLink ?? new AppLinkSettings(),
+                shootingSession.OnExternalTrigger);
             _shootingSession = shootingSession;
             _recording = recording;
             ShootingSettings = new ShootingSettingsViewModel(settings, shootingSession, recording, SaveConfiguration);
@@ -306,7 +307,9 @@ namespace HitAnalyzer2.ViewModels
 
             try
             {
-                _settings.SaveConfiguration(configuration with { AppLink = AppLink.GetConfiguration() }, weapon);
+                var appLink = AppLink.GetConfiguration();
+                _settings.SaveConfiguration(configuration with { AppLink = appLink }, weapon);
+                AppLink.ConfigureListener(appLink);
                 if (weapon is not null && WeaponSettings.SelectedWeapon is { } selected)
                     selected.Profile = weapon.Profile;
                 ConfigurationMessage = "Settings saved.";

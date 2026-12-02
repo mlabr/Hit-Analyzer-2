@@ -84,7 +84,7 @@
     "HorizontalForbiddenZoneSize": 50
   },
   "AppLink": {
-    "IsEnabled": false,
+    "IsEnabled": true,
     "ReceivePort": 45100,
     "DestinationPort": 45101,
     "LocalAddress": "127.0.0.1",
@@ -92,14 +92,14 @@
     "Sid": "00000001"
   },
   "SelectedWeapon": {
-    "FileName": "weapon1.json",
+    "FileName": "weapon4.json",
     "Profile": {
       "Type": "ha_weapon",
-      "Name": "weapon1",
+      "Name": "weapon4",
       "Caliber": 0,
       "OffsetX": 0,
       "OffsetY": 0,
-      "Trigger": "FirstSpot",
+      "Trigger": "ExternalEvent",
       "NexDetectionInterval": 500
     }
   }

@@ -50,7 +50,7 @@ namespace HitAnalyzer2.Services.Shooting
         private bool _spotWasVisible;
         private long? _lastAcceptedExternalTriggerEventTimestamp;
         private long? _externalPressedAt;
-        private long _externalReleasedAt;
+        private static readonly TimeSpan ExternalTriggerWindow = TimeSpan.FromMilliseconds(250);
         private long? _sessionStartedAt;
         private DateTimeOffset _sessionStartedAtLocal;
         private SessionInfo? _sessionInfo;
@@ -296,7 +296,7 @@ namespace HitAnalyzer2.Services.Shooting
             }
         }
 
-        internal void OnExternalTriggerChanged(bool isPressed, long timestamp)
+        internal void OnExternalTrigger(long timestamp)
         {
             lock (_hitGate)
             {
@@ -304,22 +304,14 @@ namespace HitAnalyzer2.Services.Shooting
                     (_sessionStartedAt is { } startedAt && timestamp < startedAt))
                     return;
 
-                if (isPressed)
+                var settings = weaponHandler.Current.Settings;
+                if (settings.Trigger == TriggerTypeEnum.ExternalEvent &&
+                    (_lastAcceptedExternalTriggerEventTimestamp is not { } previousPress ||
+                     Stopwatch.GetElapsedTime(previousPress, timestamp) >=
+                     TimeSpan.FromMilliseconds(settings.NexDetectionInterval)))
                 {
-                    var settings = weaponHandler.Current.Settings;
-                    if (settings.Trigger == TriggerTypeEnum.ExternalEvent &&
-                        (_lastAcceptedExternalTriggerEventTimestamp is not { } previousPress ||
-                         Stopwatch.GetElapsedTime(previousPress, timestamp) >=
-                         TimeSpan.FromMilliseconds(settings.NexDetectionInterval)))
-                    {
-                        _lastAcceptedExternalTriggerEventTimestamp = timestamp;
-                        _externalPressedAt = timestamp;
-                        _externalReleasedAt = long.MaxValue;
-                    }
-                }
-                else if (_externalReleasedAt == long.MaxValue)
-                {
-                    _externalReleasedAt = timestamp;
+                    _lastAcceptedExternalTriggerEventTimestamp = timestamp;
+                    _externalPressedAt = timestamp;
                 }
             }
         }
@@ -691,7 +683,7 @@ namespace HitAnalyzer2.Services.Shooting
         {
             if (trigger == TriggerTypeEnum.ExternalEvent)
             {
-                // Compare against capture time, even if the frame is processed after key-up.
+                // Compare against capture time so queued frames retain their timing.
                 return position is not null && IsExternalTriggerActive(capturedAt);
             }
 
@@ -705,6 +697,7 @@ namespace HitAnalyzer2.Services.Shooting
         }
 
         private bool IsExternalTriggerActive(long capturedAt) =>
-            _externalPressedAt is { } pressedAt && capturedAt >= pressedAt && capturedAt < _externalReleasedAt;
+            _externalPressedAt is { } pressedAt && capturedAt >= pressedAt &&
+            Stopwatch.GetElapsedTime(pressedAt, capturedAt) < ExternalTriggerWindow;
     }
 }
