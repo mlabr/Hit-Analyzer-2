@@ -7,14 +7,29 @@ namespace HitAnalyzer2.Services.Audio
 {
     internal static class AudioSamples
     {
+        private const string EnglishPrefix = "en/";
+        private const string EnglishSuffix = "_en.wav";
+        private const string WaveExtension = ".wav";
+
+        private static string LocalizedPath(string name, string language) => $"{language}/{name}_{language}.wav";
+
+        internal static bool IsLocalized(string sample) =>
+            sample.StartsWith(EnglishPrefix, StringComparison.Ordinal)
+            && sample.EndsWith(WaveExtension, StringComparison.Ordinal);
+
+        internal static string ResolveLocalizedPath(string sample, string language) =>
+            LocalizedPath(sample[EnglishPrefix.Length..^WaveExtension.Length], language);
+
         internal static string GetLanguageCode(string requestedLanguage, IEnumerable<string>? loadedSamples = null)
         {
             var directory = Path.Combine(AppContext.BaseDirectory, "Data", "Audio");
             var samples = (loadedSamples ?? Directory.EnumerateFiles(directory, "*.wav", SearchOption.AllDirectories)
                 .Select(path => Path.GetRelativePath(directory, path).Replace(Path.DirectorySeparatorChar, '/')))
                 .ToHashSet(StringComparer.Ordinal);
-            var english = samples.Where(name => name.StartsWith("en/", StringComparison.Ordinal)).ToArray();
-            return english.Length > 0 && english.All(name => samples.Contains($"{requestedLanguage}/{name[3..]}"))
+            var english = samples.Where(name => name.StartsWith(EnglishPrefix, StringComparison.Ordinal)
+                && name.EndsWith(EnglishSuffix, StringComparison.Ordinal)).ToArray();
+            return english.Length > 0 && english.All(name => samples.Contains(
+                LocalizedPath(name[EnglishPrefix.Length..^EnglishSuffix.Length], requestedLanguage)))
                 ? requestedLanguage : "en";
         }
 

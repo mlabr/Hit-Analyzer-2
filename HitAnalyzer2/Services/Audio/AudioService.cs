@@ -65,7 +65,7 @@ namespace HitAnalyzer2.Services.Audio
             _updateTimer.Tick += Update;
         }
 
-        /// <summary>Starts a WAV named by its path relative to Data/Audio, using forward slashes.</summary>
+        /// <summary>Starts a WAV using its relative path or the unsuffixed en/ path for a localized sample.</summary>
         public void Play(string sample) => PlaySequence(sample);
 
         /// <summary>Plays the given WAVs in order, independently of other playbacks.</summary>
@@ -141,12 +141,12 @@ namespace HitAnalyzer2.Services.Audio
 
         private string ResolveSample(string sample)
         {
-            // Language-independent effects keep their original path.
-            if (!sample.StartsWith("en/", StringComparison.Ordinal))
+            if (!AudioSamples.IsLocalized(sample))
                 return sample;
 
             var language = AudioSamples.GetLanguageCode(LocalizationService.Current.SelectedLanguage.Code, _clips.Keys);
-            return $"{language}/{sample[3..]}";
+            var localizedPath = AudioSamples.ResolveLocalizedPath(sample, language);
+            return _clips.ContainsKey(localizedPath) ? localizedPath : sample;
         }
 
         private void Update(object? sender, EventArgs e)
