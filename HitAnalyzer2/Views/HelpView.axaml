@@ -61,6 +61,7 @@
             <TextBlock Text="{DynamicResource L.Help.audioText3}" />
             <TextBlock Text="{DynamicResource L.Help.audioText4}" />
             <TextBlock Text="{DynamicResource L.Help.audioText5}" />
+            <TextBlock Text="{DynamicResource L.Help.audioLanguage}" />
             <TextBlock x:Name="Help_camera" Classes="section" Text="{DynamicResource L.Help.cameraText1}" />
             <TextBlock Text="{DynamicResource L.Help.cameraText2}" />
             <TextBlock Text="{DynamicResource L.Help.cameraText3}" />
@@ -72,10 +73,19 @@
             <TextBlock Text="{DynamicResource L.Help.detectionText4}" />
             <TextBlock x:Name="Help_applink" Classes="section" Text="{DynamicResource L.Help.applinkText1}" />
             <TextBlock Text="{DynamicResource L.Help.applinkText2}" />
+            <TextBlock Text="{DynamicResource L.Help.applinkListener}" />
             <TextBlock Text="{DynamicResource L.Help.applinkText3}" />
             <TextBlock Text="{DynamicResource L.Help.applinkText4}" />
             <TextBlock x:Name="Help_general" Classes="section" Text="{DynamicResource L.Help.generalText1}" />
             <TextBlock Text="{DynamicResource L.Help.generalText2}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.generalLanguageHeading}" />
+            <TextBlock Text="{DynamicResource L.Help.generalLanguage}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.generalThemeHeading}" />
+            <TextBlock Text="{DynamicResource L.Help.generalTheme}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.generalCustomThemeHeading}" />
+            <TextBlock Text="{DynamicResource L.Help.generalCustomTheme}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.generalInformationHeading}" />
+            <TextBlock Text="{DynamicResource L.Help.generalInformation}" />
             <TextBlock x:Name="Help_troubleshooting" Classes="section" Text="{DynamicResource L.Help.troubleshootingText1}" />
             <TextBlock Classes="subsection" Text="{DynamicResource L.Help.troubleshootingText2}" />
             <TextBlock Text="{DynamicResource L.Help.troubleshootingText3}" />
@@ -85,6 +95,8 @@
             <TextBlock Text="{DynamicResource L.Help.troubleshootingText7}" />
             <TextBlock Classes="subsection" Text="{DynamicResource L.Help.troubleshootingText8}" />
             <TextBlock Text="{DynamicResource L.Help.troubleshootingText9}" />
+            <TextBlock Classes="subsection" Text="{DynamicResource L.Help.troubleshootingAppearanceHeading}" />
+            <TextBlock Text="{DynamicResource L.Help.troubleshootingAppearance}" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

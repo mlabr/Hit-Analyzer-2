@@ -2,8 +2,9 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nápověda Hit Analyzer 2</title>
 <style>:root{color-scheme:light dark}body{max-width:48rem;margin:2rem auto;padding:0 1rem;font:1rem/1.6 system-ui,sans-serif}h1,h2,h3{line-height:1.25}h2{margin-top:2rem}li+li{margin-top:.35rem}nav ul{padding-left:1.3rem}</style>
-</head><body><main><h1>Nápověda Hit Analyzer 2</h1>
-<p><a href="https://lishra.org">LISHRA — Libre Střelba Range · lishra.org</a></p>
+</head><body><main>
+<h1>Nápověda Hit Analyzer 2</h1>
+<p><a href="https://lishra.org">LISHRA — Libre Shooting Range · lishra.org</a></p>
 <p>V následujících kapitolách najdete ovládání jednotlivých záložek. Před zahájením střelby dokončete nastavení.</p>
 <nav aria-label="Obsah"><ul>
 <li><a href="#quick-start">První zásah</a></li>
@@ -14,7 +15,7 @@
 <li><a href="#camera">Kamera</a></li>
 <li><a href="#detection">Detekce</a></li>
 <li><a href="#applink">AppLink</a></li>
-<li><a href="#general">Obecné a společné ovládání</a></li>
+<li><a href="#general">Obecné</a></li>
 <li><a href="#troubleshooting">Řešení problémů</a></li>
 </ul></nav>
 <section id="quick-start"><h2>První zásah</h2>
@@ -27,28 +28,28 @@
 <p>Limit zásahů ukončí střelbu po zadaném počtu zásahů. Časový limit ji ukončí po zadaném počtu minut a sekund. Pokud jsou zapnuté oba, rozhoduje první dosažený limit. Ukončit střelbu vpravo vedle Uložit ručně dokončí běžící bodovanou střelbu a vyexportuje záznam i bez zapnutých limitů. Lze tak skončit i před dosažením limitu. Tlačítko je neaktivní před začátkem, po ukončení a v režimu Monoscope. Odpočet při zapnutém časovém limitu zobrazuje zbývající čas. Zahájení bodované střelby předchází třísekundový odpočet. Během odpočtu a běžící střelby jsou záložky nastavení zamčené.</p>
 <p>Vynulovat střelbu smaže zaznamenané zásahy, poslední zásah, stopy míření a stav střelby. Monoscope hlásí polohy na terči; ovládání limitu zásahů a času je v tomto režimu vypnuté.</p>
 <h3>Zamíření, připravenost a výsledky</h3>
-<p>Červený kříž ukazuje aktuální zamíření s korekcí zbraně. Zmizení stopy zobrazuje uloženou stopu před výstřelem. Externí spoušť je ve vývoji a není plně implementovaná; podporuje žlutou stopu před výstřelem a azurovou po něm. Stopa po výstřelu má výchozí limit dvě sekundy a při zmizení laseru může skončit dříve.</p>
-<p>Indikátor připravenosti zobrazuje Čekání, Sledování nebo Připraveno. První stopa je připravená po intervalu detekce. Nová stopa navíc vyžaduje zmizení předchozího bodu. Zmizení stopy je připravené po dosažení minimální délky sledování a platné konečné polohy v povolené oblasti. Připravenost externí spouště je součástí dosud nedokončené funkce.</p>
+<p>Značka zamíření ukazuje polohu laseru s korekcí zbraně. Zmizení stopy zobrazuje uloženou stopu přiblížení. Externí spoušť zaznamenává stopu před i po impulzu; výchozí barvy jsou žlutá před výstřelem a azurová po něm. Barvy závisí na zvoleném motivu. Výchozí limit stopy po výstřelu je dvě sekundy; při zmizení bodu může skončit dříve.</p>
+<p>Indikátor připravenosti ukazuje Čekání, Sledování nebo Připraveno. První stopa čeká na interval detekce. Nová stopa navíc vyžaduje zmizení předchozího bodu. Zmizení stopy je připravené po splnění minimální doby a podmínek povolené oblasti. Externí spoušť přijímá impulz přes AppLink a vyhodnocuje dostupná data zamíření; samotné přijetí zprávy nezaručuje zaznamenání zásahu.</p>
 <p>Po bodované střelbě se zobrazí zásahy a kruhy soustřelu. CEP50 (R50) a CEP80 (R80) mají střed ve středním bodu zásahu (MPI). Uvedená velikost soustřelu je průměr. Volitelný rozšířený R80 hledá nejmenší kruh obsahující alespoň 80 % zásahů; příslušný přepínač je v tomto sestavení skrytý. Histogram ukazuje počty zásahů podle bodového hodnocení. Výsledky i histogram zůstávají při změně velikosti okna viditelné a podle místa se přeskládají pod terč.</p>
 <h3>Automatický export shootlogu</h3>
-<p>Dokončená bodovaná střelba se automaticky exportuje do složky Exports vedle aplikace. Případná chyba exportu se objeví u zprávy o ukončení. Export počká na dokončení poslední stopy AimPathAfter; doba střelby se tím neprodlužuje a další zásahy se neregistrují. Externí spoušť je ve vývoji a není plně implementovaná. Vynulování nebo zastavení kamery uzavře stopu s dosud nasbíranými body.</p>
-<p>Shootlog verze 4 obsahuje údaje střelby, Hits, Terč a AimPath. Každý zásah se zaznamenanou stopou má tři řádky oddělené středníkem: T;HitNo;data, X;HitNo;data a Y;HitNo;data. T je čas v milisekundách vůči výstřelu; bod výstřelu má právě jednou čas nula. X a Y jsou milimetry od středu terče s korekcí zbraně, kladně doprava a nahoru. Záporný čas znamená dobu před výstřelem, kladný po něm. Délka se mezi zásahy liší, ale trojice řádků jednoho zásahu má stejný počet hodnot. Trojici lze přenést do tabulkového procesoru.</p>
+<p>Dokončené bodované střelby se automaticky exportují do Exports vedle aplikace. Chyby exportu se zobrazí u zprávy o dokončení. Export čeká na dokončení poslední zaznamenávané stopy po výstřelu; čas střelby se tím neprodlužuje a další zásahy se nezapočítávají. Reset nebo zastavení kamery uzavře stopu s dosud nasbíranými body.</p>
+<p>Shootlog verze 4 obsahuje údaje střelby, Hits, Target a AimPath. Každý zásah se zaznamenanou stopou má tři řádky oddělené středníkem: T;HitNo;data, X;HitNo;data a Y;HitNo;data. T je čas v milisekundách vůči výstřelu; bod výstřelu má právě jednou čas nula. X a Y jsou milimetry od středu terče s korekcí zbraně, kladně doprava a nahoru. Záporný čas znamená dobu před výstřelem, kladný po něm. Délka se mezi zásahy liší, ale trojice řádků jednoho zásahu má stejný počet hodnot. Trojici lze přenést do tabulkového procesoru.</p>
 </section>
 <section id="weapon"><h2>Zbraň</h2>
-<p>Výběr zbraně zobrazuje profily z Data/Zbraňs jako název a jméno souboru. Vybraný profil nastaví ráži, typ spouště, interval detekce a korekce. Uložit zapíše upravený profil a výběr pro příští spuštění. Pokud vybraný JSON chybí, aplikace se jej pokusí obnovit z SelectedZbraň.Profile v settings.json.</p>
+<p>Výběr zbraně zobrazuje profily z Data/Weapons jako název a jméno souboru. Vybraný profil nastaví ráži, typ spouště, interval detekce a korekce. Uložit zapíše upravený profil a výběr pro příští spuštění. Pokud vybraný JSON chybí, aplikace se jej pokusí obnovit z SelectedWeapon.Profile v settings.json.</p>
 <h3>Ráže</h3>
 <p>Zadejte průměr střely. Hodnoty pod 1 se považují za palce a přepočtou na milimetry; hodnoty od 1 jsou milimetry. Způsob interpretace ukazuje jednotka. Hodnotu potvrďte Enterem nebo opuštěním pole. Ráže ovlivňuje hodnocení na hranici kruhů a velikost značky zásahu. Dodané výchozí profily mají nulovou ráži a korekce.</p>
 <h3>Typ spouště</h3>
 <p>První stopa (FirstSpot) zaznamená zásah při viditelném laserovém bodu po uplynutí intervalu detekce. Trvale viditelný bod může vytvořit více zásahů.</p>
 <p>Nová stopa (NewSpot) zaznamená nově objevený bod po uplynutí intervalu. Bod, který se objeví příliš brzy, musí před dalším započítáním zmizet.</p>
-<p>Zmizení stopy (TimeOut) sleduje laser a po jeho zmizení a vypršení časového limitu zaznamená poslední polohu. Stopa musí dosáhnout minimální délky a konečné korigované zamíření musí být v povolené oblasti. Dodaná konfigurace používá minimum 1,5 sekundy a prodlevu 400 ms bez laseru; hodnoty jsou v settings.json.</p>
-<p>Externí spoušť (External Event) přijímá impulzy HIP 0401. Stiskem T lze jeden impulz simulovat přímo v aplikaci. Interval další detekce (ms) lze nastavit od 100 do 5 000; u První stopy a Nové stopy běží od zaznamenaného zásahu.</p>
+<p>Zmizení stopy (TimeOut) sleduje laser a po jeho zmizení a vypršení prodlevy bez bodu zaznamená poslední polohu. Stopa musí dosáhnout minimální délky a konečné korigované zamíření musí být v povolené oblasti. Pokročilé časování sledování a prodlev se nastavuje v settings.json.</p>
+<p>Externí spoušť (External Event) přijímá impulzy HIP 0401 přes AppLink. Zapněte komunikaci HIP, nastavte místní přijímací adresu a port a nastavení uložte. Klávesa T slouží pouze k testovací simulaci impulzu. Interval další detekce (ms) lze nastavit od 100 do 5 000; u První stopy a Nové stopy běží od zaznamenaného zásahu.</p>
 <h3>Korekce zbraně (px)</h3>
 <p>Šipky X a Y mění korekci o jeden pixel kamery; podržením se opakují. Rozsah je −100 až +100 pixelů. Zobrazené kladné X posouvá zamíření doprava, kladné Y nahoru. Na každém řádku je i celková korekce v milimetrech podle aktuální kalibrace. Pokud měřítko není dostupné, zobrazí se pomlčka.</p>
-<p>Červený kříž představuje korigované zamíření. Při nenulové korekci azurový kruh označuje původní polohu laseru. V záložce Zbraň lze korekci měnit tažením značky posledního zásahu v náhledu terče. Na střed zarovná poslední zásah na střed terče. Vynulovat vynuluje obě korekce. Zvětšení korekce nabízí 2×, 4× a 8× náhled oblasti zamíření.</p>
+<p>Kříž zamíření ukazuje korigovanou polohu. Při nenulové korekci další značka označuje původní polohu laseru; barvy značek závisí na motivu. V záložce Zbraň lze korekci měnit tažením značky posledního zásahu v náhledu terče. Na střed zarovná poslední zásah na střed terče. Vynulovat vynuluje obě korekce. Zvětšení korekce nabízí 2×, 4× a 8× náhled oblasti zamíření.</p>
 </section>
 <section id="target"><h2>Terč</h2>
-<p>Výběr terče čte profily z Data/Terčs a ukazuje jejich názvy a jména souborů. Průměry kruhů a body pocházejí z vybraného JSONu. MarkedRingPoints určuje kruh, kde začíná tmavý střed. Profily Monoscope používají obdélníkový terč a hlásí polohy namísto bodů.</p>
+<p>Výběr terče čte profily z Data/Targets a ukazuje jejich názvy a jména souborů. Průměry kruhů a body pocházejí z vybraného JSONu. MarkedRingPoints určuje kruh, kde začíná tmavý střed. Profily Monoscope používají obdélníkový terč a hlásí polohy namísto bodů.</p>
 <h3>Kalibrace</h3>
 <p>Před kalibrací nastavte kameru, rozlišení a převrácení. Středovým úchytem posuňte obrazec a čtyřmi rohy nastavte vnější kružnici na fyzický terč. U Monoscope přizpůsobte obdélník fyzickým hranicím. Žlutá označuje platnou geometrii, azurová neplatnou. Před střelbou opravte překřížené nebo zhroucené rohy.</p>
 <p>Obnovit kalibraci vrátí výchozí čtverec doprostřed obrazu. Také výběr jiného terče obnoví obrazec. Změna kamery, režimu nebo převrácení resetuje kalibraci. Změny kalibrace smažou zaznamenané zásahy, proto nejdřív dokončete a exportujte střelbu. Po kalibraci už s kamerou ani terčem nehýbejte.</p>
@@ -56,9 +57,10 @@
 </section>
 <section id="audio"><h2>Zvuk</h2>
 <p>Povolit zvuk zapíná přehrávání. Zvuk zásahu nabízí samotný zvuk, hlasové body nebo hlasové body se směrovým hlášením v 8 či 12 směrech. Hlasitost efektů ovládá zvuky zásahů i zahájení a ukončení od 0 do 100. Hlasitost navádění samostatně ovládá naváděcí tón; 50 odpovídá běžné hlasitosti při aktuálním systémovém nastavení.</p>
-<p>Zvukové navádění (SGA) je dostupné pro Zmizení stopy na bodovaných terčích. Podporuje i externí spoušť, která je ve vývoji a není plně implementovaná. S rostoucím skóre roste výška tónu, mimo bodovanou oblast tón s rostoucí vzdáleností slábne. Přepnutí na nepodporovanou spoušť SGA vypne.</p>
+<p>Zvukové navádění (SGA) je dostupné pro Zmizení stopy a Externí spoušť na bodovaných terčích. S rostoucím skóre roste výška tónu, mimo bodovanou oblast tón s rostoucí vzdáleností slábne. Přepnutí na nepodporovanou spoušť SGA vypne.</p>
 <p>Stereofonní navádění mění levý a pravý kanál. Zaměřit na Zamíření zvýrazní stranu zamíření; Zaměřit na Terč zvýrazní směr ke středu. Bez sterea mají oba kanály stejný tón. Zvukový náhled ukazuje korigované zamíření a úrovně reproduktorů.</p>
-<p>Uložit zapíše nastavení zvuku. Pokročilé frekvence, periody impulzů, zesílení tichého kanálu a střída jsou v Zvuk.SGA v settings.json; po úpravě aplikaci restartujte. Pokud zvuk nehraje, zkontrolujte zobrazenou chybovou zprávu.</p>
+<p>Uložit zapíše nastavení zvuku. Pokročilé frekvence, periody impulzů, zesílení tichého kanálu a střída jsou v Audio.SGA v settings.json; po úpravě aplikaci restartujte. Pokud zvuk nehraje, zkontrolujte zobrazenou chybovou zprávu.</p>
+<p>Hlasová hlášení se řídí jazykem rozhraní. Nahrávky se načítají z Data/Audio/&lt;kód jazyka&gt;, například en nebo cs. Soubory mají příponu jazyka v názvu, například en/center_en.wav a cs/center_cs.wav. Jazyk potřebuje kompletní sadu odpovídající anglickým nahrávkám; pokud složka nebo některá potřebná nahrávka chybí, použije se celá anglická sada. Skutečně používaný jazyk audia ukazuje záložka Obecné. Společný zvuk zásahu a generovaný tón SGA na jazyku hlášení nezávisí. Po přidání nahrávek aplikaci restartujte.</p>
 </section>
 <section id="camera"><h2>Kamera</h2>
 <p>Výběr kamery určuje webkameru. Rozlišení a snímková frekvence vybírá nabízený režim včetně formátu pixelů. Převrácení obrazu mění orientaci náhledu. Obnovit kamery opakuje vyhledání; Uložit zapíše kameru a režim. Po změně zkontrolujte kalibraci.</p>
@@ -73,21 +75,31 @@
 </section>
 <section id="applink"><h2>AppLink</h2>
 <p>Povolit komunikaci HIP zapíná výměnu s kompatibilními aplikacemi přes HIP a UDP. Přijímací port je vstupní port této aplikace, Cílový port patří přijímající aplikaci. Nastavte je podle druhé aplikace.</p>
-<p>Uložením nastavení HIP se použije místní adresa a přijímací port. Listener přijímá <code>HA-0401-&lt;SID&gt;-&lt;ID&gt;</code> s osmimístným SID odesílatele a nezáporným desetinným ID události. ID musí v rámci SID růst. Pokud odesílač vynuluje čítač, použijte nové SID. Každý datagram představuje jeden impulz bez zprávy o uvolnění.</p>
+<p>Uložením nastavení HIP se použije místní přijímací adresa a port. Listener přijímá HA-0401-&lt;SID&gt;-&lt;ID&gt; s osmimístným SID odesílatele a nezáporným celočíselným ID události. ID musí pro každé SID růst; pokud odesílatel vynuluje čítač, použijte nové SID. Každý datagram představuje jeden impulz bez zprávy o uvolnění. Pro střelbu vyberte ve Zbrani Externí spoušť. Listener rozpoznává také uvítací zprávy HIP 0400.</p>
 <p>Pokročilé nastavení zobrazí Místní IP adresu, Cílovou IP adresu a SID aplikace. Použijte platnou místní adresu nebo naslouchání na 0.0.0.0, platnou cílovou IP adresu, porty 1 až 65 535 a SID složené z přesně osmi číslic.</p>
 <p>Odeslat zkušební zprávu odešle test UDP s právě zadanými hodnotami. Stav potvrzuje odeslání; doručení ověřte v druhé aplikaci. Uložit zapíše komunikační nastavení. Při zapnuté komunikaci se zásahy odesílají na cíl; Monoscope posílá souřadnice terče.</p>
 </section>
-<section id="general"><h2>Obecné a společné ovládání</h2>
-<p>Záložka Obecné obsahuje nastavení jazyka a motivu, informace o Hit Analyzer 2 a jeho vazbě na LISHRA — Libre Shooting Range a odkazy na nápovědu. Názvy motivů se načítají z JSON souborů v Data/Themes. Změna jazyka se projeví ihned a uloží se pro příští spuštění. O aplikaci zobrazí verzi, licenci a web projektu. Nápověda (F1) otevře vestavěnou příručku; F1 funguje i v hlavním okně. Nápověda (HTML) otevře příručku v prohlížeči. Uložit zapisuje aktuální konfiguraci.</p>
+<section id="general"><h2>Obecné</h2>
+<p>Záložka Obecné odděluje nastavení jazyka a vzhledu od informací a nápovědy. Změny jazyka a vybraného motivu se projeví ihned a ukládají se pro příští spuštění.</p>
+<h3>Jazyk a audio</h3>
+<p>Jazyk vybírá překlad rozhraní. Údaj Jazyk audia pod výběrem ukazuje skutečně používanou sadu hlášení, včetně náhradní anglické sady, pokud pro zvolený jazyk není kompletní audio.</p>
+<h3>Vzhled</h3>
+<p>Motiv nabízí názvy uložené v JSON souborech motivů bez překladu. System sleduje světlý nebo tmavý vzhled operačního systému. Dodané motivy zahrnují Light, Dark, High Contrast Light a High Contrast Dark. Kontrastní motivy mají výraznější obrysy, mírně větší text a silnější kruhy terče. Rozložení obrazovky zůstává stejné.</p>
+<h3>Vlastní motivy</h3>
+<p>Zkopírujte dodaný JSON v Data/Themes pod novým názvem souboru a upravte Name, které se zobrazuje v nabídce. Variant musí být Light nebo Dark. Fluent, Colors a Brushes určují barvy; Typography velikosti písma; Controls tloušťku a zaoblení rámečků a minimální výšku; Preview sílu kruhů a nastavení bodových čísel. Zachovejte názvy vlastností a zadávejte platné barvy a povolené číselné hodnoty. Chybějící vlastnosti se doplní z vestavěných hodnot. Nové soubory se vyhledají po restartu. Výběr se ukládá podle názvu souboru, proto jej později neměňte. Neplatný vlastní motiv se v nabídce vynechá; při chybějícím nebo neplatném vybraném souboru při startu se použije System. Chybějící či neplatné dodané motivy použijí vestavěnou zálohu.</p>
+<h3>Informace a nápověda</h3>
+<p>O aplikaci zobrazí název, verzi, licenci a odkaz na lishra.org. Nápověda (F1) otevře tuto příručku; F1 funguje i v hlavním okně. Nápověda (HTML) otevře příručku ve zvoleném jazyce v prohlížeči, případně náhradní anglickou verzi. Uložit zapisuje aktuální konfiguraci.</p>
 </section>
 <section id="troubleshooting"><h2>Řešení problémů</h2>
 <h3>Chybějící náhled nebo režim</h3>
 <p>Zkontrolujte připojení kamery, ukončete ostatní aplikace používající kameru a stiskněte Obnovit kamery. Vyzkoušejte jiný režim. Pokud v Linuxu selže hledání režimů, nainstalujte v4l-utils.</p>
 <h3>Chybějící nebo falešné zásahy</h3>
-<p>Laser musí být v záběru a terč platně zkalibrovaný. Zapněte Zobrazit světlá místa a postupně upravujte Citlivost. Pokud Souvislá oblast odmítá malý bod, zkuste Jednoduchou detekci. Ověřte časování spouště; Nová stopa potřebuje nově objevený bod, Zmizení stopy dostatečnou dobu sledování a platnou konečnou polohu. Externí spoušť je ve vývoji a není plně implementovaná.</p>
+<p>Laser musí být v záběru a terč platně zkalibrovaný. Zapněte Zobrazit světlá místa a postupně upravujte Citlivost. Pokud Souvislá oblast odmítá malý bod, zkuste Jednoduchou detekci. Nová stopa potřebuje nově objevený bod, Zmizení stopy dostatečnou dobu sledování a platnou konečnou polohu. U Externí spouště vyberte správný typ spouště, zapněte komunikaci HIP a uložte místní nastavení listeneru. Zkontrolujte přijímací port, SID odesílatele, rostoucí ID událostí a případnou chybu komunikace.</p>
 <h3>Posunuté zásahy nebo chybějící zbraň</h3>
-<p>Nejdřív zarovnejte kalibraci s terčem, pak při stejném posunu všech zásahů upravte Korekci zbraně. Pokud chybí zbraň, zkontrolujte Data/Zbraňs a hlášení při načítání. Platná část SelectedZbraň.Profile v settings.json umožní obnovit chybějící soubor.</p>
+<p>Nejdřív zarovnejte kalibraci s terčem, pak při stejném posunu všech zásahů upravte Korekci zbraně. Pokud chybí zbraň, zkontrolujte Data/Weapons a hlášení při načítání. Platná část SelectedWeapon.Profile v settings.json umožní obnovit chybějící soubor.</p>
 <h3>Chybějící export</h3>
 <p>Automatický export vyžaduje dokončenou bodovanou střelbu. Střelbu bez limitů dokončete tlačítkem Ukončit střelbu. Zkontrolujte složku Exports a chybové hlášení u ukončení. Pokud se ještě sbírá stopa po výstřelu, počkejte do jejího limitu, výchozí jsou dvě sekundy. Složka aplikace musí být zapisovatelná.</p>
+<h3>Chybějící motiv nebo jiný jazyk audia</h3>
+<p>Po přidání motivu nebo nahrávek aplikaci restartujte. Vlastní motiv potřebuje neprázdné Name, Variant nastavené na Light nebo Dark a platné hodnoty vlastností. Ověřte, že vybraný soubor stále existuje. Anglické audio se používá záměrně, pokud zvolený jazyk nemá kompletní sadu nahrávek; porovnejte názvy souborů a jazykové přípony s anglickou sadou.</p>
 </section>
 </main></body></html>
