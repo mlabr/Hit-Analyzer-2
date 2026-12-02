@@ -6,12 +6,53 @@ using Avalonia.Themes.Fluent;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
 namespace HitAnalyzer2.Services.Theming;
 
+public sealed record ThemeOption(string Id, string Name)
+{
+    public override string ToString() => Name;
+}
+
 internal static class ThemeService
 {
+    private static readonly string[] BuiltInIds = ["light", "dark", "high-contrast-light", "high-contrast-dark"];
+
+    internal static string NormalizeId(string id) => id switch
+    {
+        "Light" => "light",
+        "Dark" => "dark",
+        "HighContrastLight" => "high-contrast-light",
+        "HighContrastDark" => "high-contrast-dark",
+        _ => id
+    };
+
+    internal static ThemeOption[] GetOptions()
+    {
+        var options = new List<ThemeOption> { new("System", "System") };
+        var directory = Path.Combine(AppContext.BaseDirectory, "Data", "Themes");
+        var files = Directory.Exists(directory)
+            ? Directory.EnumerateFiles(directory, "*.json").Select(Path.GetFileNameWithoutExtension).OfType<string>()
+            : Enumerable.Empty<string>();
+        foreach (var id in BuiltInIds.Concat(files.OrderBy(name => name, StringComparer.OrdinalIgnoreCase)).Distinct(StringComparer.Ordinal))
+        {
+            if (id == "System")
+                continue;
+            try
+            {
+                var definition = Load(id);
+                options.Add(new(id, definition.Name));
+            }
+            catch (Exception ex) when (IsThemeError(ex))
+            {
+                System.Diagnostics.Trace.WriteLine($"Could not list theme '{id}'. {ex.Message}");
+            }
+        }
+        return options.ToArray();
+    }
+
     private sealed class ThemeDefinition
     {
         public string Name { get; set; } = "";
@@ -24,16 +65,32 @@ internal static class ThemeService
         public Dictionary<string, double> Preview { get; set; } = new();
     }
 
-    internal static void Initialize(Application application)
-    {
-        var fluent = new FluentTheme();
-        Add("light", ThemeVariant.Light);
-        Add("dark", ThemeVariant.Dark);
-        application.Styles.Insert(0, fluent);
+    private static FluentTheme? _fluent;
 
-        void Add(string file, ThemeVariant variant)
+    internal static ThemeVariant Initialize(Application application, string selectedId = "System")
+    {
+        selectedId = NormalizeId(selectedId);
+        ThemeDefinition? selected = null;
+        if (selectedId != "System")
         {
-            var definition = Load(file, variant.ToString());
+            try { selected = Load(selectedId); }
+            catch (Exception ex) when (IsThemeError(ex))
+            {
+                System.Diagnostics.Trace.WriteLine($"Could not apply theme '{selectedId}'; using system theme. {ex.Message}");
+            }
+        }
+        var fluent = new FluentTheme();
+        Add(selected?.Variant == "Light" ? selected : Load("light"), ThemeVariant.Light);
+        Add(selected?.Variant == "Dark" ? selected : Load("dark"), ThemeVariant.Dark);
+        if (_fluent is not null)
+            application.Styles.Remove(_fluent);
+        application.Styles.Insert(0, fluent);
+        _fluent = fluent;
+        return selected is null ? ThemeVariant.Default
+            : selected.Variant == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+
+        void Add(ThemeDefinition definition, ThemeVariant variant)
+        {
             var resources = new ResourceDictionary();
             foreach (var (key, value) in definition.Colors)
                 resources[key] = Color.Parse(value);
@@ -59,26 +116,35 @@ internal static class ThemeService
         }
     }
 
-    private static ThemeDefinition Load(string file, string variant)
+    private static bool IsThemeError(Exception ex) =>
+        ex is IOException or UnauthorizedAccessException or JsonException or FormatException or ArgumentException;
+
+    private static ThemeDefinition Load(string file)
     {
-        using var embedded = typeof(ThemeService).Assembly
-            .GetManifestResourceStream($"HitAnalyzer2.Data.Themes.{file}.json")
-            ?? throw new InvalidOperationException($"Missing built-in theme '{file}'.");
-        var defaults = JsonSerializer.Deserialize<ThemeDefinition>(embedded)!;
+        if (string.IsNullOrWhiteSpace(file) || file.IndexOfAny(['/', '\\', ':']) >= 0 || file is "." or "..")
+            throw new JsonException("Invalid theme identifier.");
+        var builtIn = BuiltInIds.Contains(file);
+        ThemeDefinition? defaults = builtIn ? ReadEmbedded(file) : null;
         var path = Path.Combine(AppContext.BaseDirectory, "Data", "Themes", file + ".json");
         if (!File.Exists(path))
-            return defaults;
+            return defaults ?? throw new FileNotFoundException("Theme file is missing.", path);
         try
         {
             using var stream = File.OpenRead(path);
             var custom = JsonSerializer.Deserialize<ThemeDefinition>(stream)
                 ?? throw new JsonException("Empty theme.");
-            if (custom.Variant != variant)
+            if (string.IsNullOrWhiteSpace(custom.Name))
+                throw new JsonException("Theme name is missing.");
+            if (custom.Variant is not ("Light" or "Dark") || (defaults is not null && custom.Variant != defaults.Variant))
                 throw new JsonException("Incorrect theme variant.");
+            defaults ??= ReadEmbedded(custom.Variant.ToLowerInvariant());
             // Validate every override before changing defaults, so a broken file is rejected as a whole.
             Validate(custom.Fluent, defaults.Fluent);
             Validate(custom.Colors, defaults.Colors);
-            Validate(custom.Brushes, defaults.Brushes);
+            var allowedBrushes = new Dictionary<string, string>(defaults.Brushes);
+            foreach (var (key, value) in ReadEmbedded("high-contrast-" + custom.Variant.ToLowerInvariant()).Brushes)
+                allowedBrushes.TryAdd(key, value);
+            Validate(custom.Brushes, allowedBrushes);
             ValidateNumbers(custom.Typography, defaults.Typography, "Typography");
             ValidateNumbers(custom.Controls, defaults.Controls, "Controls");
             ValidateNumbers(custom.Preview, defaults.Preview, "Preview");
@@ -88,12 +154,20 @@ internal static class ThemeService
             Merge(custom.Fluent, defaults.Fluent);
             Merge(custom.Colors, defaults.Colors);
             Merge(custom.Brushes, defaults.Brushes);
+            defaults.Name = custom.Name;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or FormatException or ArgumentException)
+        catch (Exception ex) when (builtIn && IsThemeError(ex))
         {
             System.Diagnostics.Trace.WriteLine($"Could not load theme '{path}'; using built-in palette. {ex.Message}");
         }
-        return defaults;
+        return defaults!;
+    }
+
+    private static ThemeDefinition ReadEmbedded(string file)
+    {
+        using var stream = typeof(ThemeService).Assembly.GetManifestResourceStream($"HitAnalyzer2.Data.Themes.{file}.json")
+            ?? throw new InvalidOperationException($"Missing built-in theme '{file}'.");
+        return JsonSerializer.Deserialize<ThemeDefinition>(stream)!;
     }
 
     private static void Validate(Dictionary<string, string>? overrides, Dictionary<string, string> defaults)

@@ -19,14 +19,15 @@ internal sealed record PreviewPalette(Scalar Background, Scalar Paper, Scalar Ou
     internal static Scalar Before { get; private set; }
     internal static Scalar After { get; private set; }
 
-    internal static void Initialize(Application application)
+    internal static void Initialize(Application application, ThemeVariant? traceTheme = null)
     {
         Light = Read(ThemeVariant.Light);
         Dark = Read(ThemeVariant.Dark);
-        AimPosition = Color("AimPositionColor", ThemeVariant.Light);
-        LaserPosition = Color("LaserPositionColor", ThemeVariant.Light);
-        Before = Color("AimPathBeforeColor", ThemeVariant.Light);
-        After = Color("AimPathAfterColor", ThemeVariant.Light);
+        traceTheme ??= ThemeVariant.Light;
+        AimPosition = Color("AimPositionColor", traceTheme);
+        LaserPosition = Color("LaserPositionColor", traceTheme);
+        Before = Color("AimPathBeforeColor", traceTheme);
+        After = Color("AimPathAfterColor", traceTheme);
 
         PreviewPalette Read(ThemeVariant theme) => new(
             Color("PreviewBackgroundColor", theme), Color("PreviewPaperColor", theme),

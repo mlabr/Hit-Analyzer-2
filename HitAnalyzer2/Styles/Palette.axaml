@@ -5,8 +5,43 @@
         <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}" />
     </Style>
     <Style Selector="Button, ComboBox, TextBox, NumericUpDown">
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
         <Setter Property="BorderThickness" Value="{DynamicResource ThemeBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource ThemeCornerRadius}" />
         <Setter Property="MinHeight" Value="{DynamicResource ThemeMinHeight}" />
+    </Style>
+    <Style Selector="Button:focus-visible, ComboBox:focus-visible, TextBox:focus-within, NumericUpDown:focus-within">
+        <Setter Property="BorderBrush" Value="{DynamicResource FocusBorderBrush}" />
+    </Style>
+    <Style Selector="ComboBox, ComboBoxItem">
+        <Setter Property="Foreground" Value="{DynamicResource DropdownTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DropdownBackgroundBrush}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="ComboBox /template/ ContentPresenter, ComboBoxItem /template/ ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource DropdownTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DropdownBackgroundBrush}" />
+    </Style>
+    <Style Selector="ComboBoxItem TextBlock, ComboBoxItem /template/ ContentPresenter TextBlock, ComboBox /template/ ContentPresenter TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource DropdownTextBrush}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover, ComboBoxItem:selected, ComboBoxItem:focus-visible">
+        <Setter Property="Foreground" Value="{DynamicResource DropdownHighlightTextBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Background" Value="{DynamicResource DropdownHighlightBackgroundBrush}" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter, ComboBoxItem:selected /template/ ContentPresenter, ComboBoxItem:focus-visible /template/ ContentPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource DropdownHighlightTextBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Background" Value="{DynamicResource DropdownHighlightBackgroundBrush}" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover TextBlock, ComboBoxItem:selected TextBlock, ComboBoxItem:focus-visible TextBlock, ComboBoxItem:pressed TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource DropdownHighlightTextBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter TextBlock, ComboBoxItem:selected /template/ ContentPresenter TextBlock, ComboBoxItem:focus-visible /template/ ContentPresenter TextBlock, ComboBoxItem:pressed /template/ ContentPresenter TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource DropdownHighlightTextBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
     </Style>
 </Styles>

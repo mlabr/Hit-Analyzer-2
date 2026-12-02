@@ -71,15 +71,18 @@ namespace HitAnalyzer2
             base.OnFrameworkInitializationCompleted();
         }
 
-        internal static void ApplyTheme(ThemePreference theme)
+        internal static event Action? ThemeChanged;
+
+        internal static void ApplyTheme(string theme)
         {
             if (Current is { } application)
-                application.RequestedThemeVariant = theme switch
-                {
-                    ThemePreference.Light => ThemeVariant.Light,
-                    ThemePreference.Dark => ThemeVariant.Dark,
-                    _ => ThemeVariant.Default
-                };
+            {
+                var variant = Services.Theming.ThemeService.Initialize(application, theme);
+                Services.Rendering.PreviewPalette.Initialize(application,
+                    variant == ThemeVariant.Default ? application.ActualThemeVariant : variant);
+                application.RequestedThemeVariant = variant;
+                ThemeChanged?.Invoke();
+            }
         }
 
         private static string GetSettingsPath(string baseDirectory)

@@ -11,7 +11,7 @@ namespace HitAnalyzer2
     internal sealed record AppSettings
     {
         public string Language { get; init; } = "en";
-        public ThemePreference Theme { get; init; } = ThemePreference.System;
+        public string Theme { get; init; } = "System";
         public ShootingSettings Shooting { get; init; } = new();
         public CameraSettings Camera { get; init; } = new();
         public TargetSettings Target { get; init; } = new();
@@ -66,13 +66,6 @@ namespace HitAnalyzer2
         public string LocalAddress { get; init; } = "127.0.0.1";
         public string DestinationAddress { get; init; } = "127.0.0.1";
         public string Sid { get; init; } = DefaultSid;
-    }
-
-    public enum ThemePreference
-    {
-        System,
-        Light,
-        Dark
     }
 
     internal sealed record TargetSettings

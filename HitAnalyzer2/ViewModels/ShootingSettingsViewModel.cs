@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HitAnalyzer2.Services.Recording;
 using HitAnalyzer2.Services.Shooting;
+using HitAnalyzer2.Services.Theming;
 using System;
 
 namespace HitAnalyzer2.ViewModels
@@ -17,7 +18,7 @@ namespace HitAnalyzer2.ViewModels
         private decimal _realDistanceMeters;
         private decimal _simulatedDistanceMeters;
 
-        public string[] ThemeOptions { get; } = ["System", "Light", "Dark"];
+        public ThemeOption[] ThemeOptions { get; } = ThemeService.GetOptions();
 
         [ObservableProperty]
         private int selectedThemeIndex;
@@ -26,12 +27,12 @@ namespace HitAnalyzer2.ViewModels
         {
             if (value >= 0 && value < ThemeOptions.Length)
             {
-                App.ApplyTheme((ThemePreference)value);
+                App.ApplyTheme(ThemeOptions[value].Id);
                 _saveConfiguration();
             }
         }
 
-        internal ThemePreference SelectedTheme => (ThemePreference)SelectedThemeIndex;
+        internal string SelectedTheme => ThemeOptions[SelectedThemeIndex].Id;
 
         public decimal RealDistanceMeters
         {
@@ -189,7 +190,8 @@ namespace HitAnalyzer2.ViewModels
             _shootingSession = shootingSession;
             _recording = recording;
             _saveConfiguration = saveConfiguration;
-            selectedThemeIndex = (int)settings.Current.Theme;
+            selectedThemeIndex = Math.Max(0, Array.FindIndex(ThemeOptions,
+                option => option.Id == ThemeService.NormalizeId(settings.Current.Theme)));
             countdown = settings.Current.Shooting.Countdown;
             shooter = settings.Current.Shooting.Shooter ?? string.Empty;
             showSmallestHitGroup = settings.Current.Shooting.ShowSmallestHitGroup;

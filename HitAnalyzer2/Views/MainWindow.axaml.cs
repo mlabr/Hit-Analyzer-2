@@ -30,6 +30,7 @@ namespace HitAnalyzer2.Views
         public MainWindow()
         {
             InitializeComponent();
+            App.ThemeChanged += UpdatePreviewTheme;
             CameraPreview.Margin = PreviewMargin;
             AudioTargetPreview.Margin = PreviewMargin;
             PreviewImage.PropertyChanged += OnPreviewImageChanged;
@@ -90,6 +91,7 @@ namespace HitAnalyzer2.Views
             Closing += StopCameraBeforeClosing;
             Closed += (_, _) =>
             {
+                App.ThemeChanged -= UpdatePreviewTheme;
                 _previewViewModel?.AudioSettings.Dispose();
                 SetPreviewViewModel(null);
                 AudioPreview.IsVisible = false;

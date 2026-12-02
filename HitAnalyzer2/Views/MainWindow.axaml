@@ -17,6 +17,13 @@
             <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
             <Setter Property="Background" Value="{DynamicResource AccentSurfaceBrush}" />
         </Style>
+        <Style Selector="Menu#SettingsMenu MenuItem:pointerover, Menu#SettingsMenu MenuItem:selected, Menu#SettingsMenu MenuItem:focus-visible">
+            <Setter Property="Foreground" Value="{DynamicResource MenuHighlightTextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource MenuHighlightBackgroundBrush}" />
+        </Style>
+        <Style Selector="Menu#SettingsMenu MenuItem:pointerover /template/ ContentPresenter, Menu#SettingsMenu MenuItem:selected /template/ ContentPresenter, Menu#SettingsMenu MenuItem:focus-visible /template/ ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource MenuHighlightTextBrush}" />
+        </Style>
     </Window.Styles>
 
     <Grid RowDefinitions="Auto,*">
@@ -326,18 +333,11 @@
                                               SelectedIndex="{Binding ShootingSettings.SelectedThemeIndex, Mode=TwoWay}"
                                               AutomationProperties.Name="{DynamicResource L.MainWindow.ApplicationTheme}"
                                               HorizontalAlignment="Stretch">
-            <ComboBox.ItemTemplate>
-                <DataTemplate x:CompileBindings="False">
-                    <TextBlock>
-                        <TextBlock.Text>
-                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                                <Binding Path="." />
-                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
-                            </MultiBinding>
-                        </TextBlock.Text>
-                    </TextBlock>
-                </DataTemplate>
-            </ComboBox.ItemTemplate>
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:CompileBindings="False">
+                                                <TextBlock Text="{Binding Name}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
         </ComboBox>
                                 </StackPanel>
                                 <Button Content="{DynamicResource L.MainWindow.HelpF1}" Click="ShowHelp" />
