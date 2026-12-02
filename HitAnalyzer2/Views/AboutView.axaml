@@ -8,6 +8,7 @@
                     <TextBlock Text="Hit Analyzer 2" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" />
                     <TextBlock Text="{Binding Source={x:Static loc:LocalizationService.Current}, Path=VersionText}"
                                TextWrapping="Wrap" />
+                    <TextBlock Text="{DynamicResource L.About.License}" TextWrapping="Wrap" />
                 </StackPanel>
                 <Image Source="/Assets/HA2_icon.png" Width="120" Height="120"
                        HorizontalAlignment="Left" VerticalAlignment="Top" />

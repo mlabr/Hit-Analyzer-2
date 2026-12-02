@@ -4,6 +4,7 @@
     "Culture": "cs"
   },
   "About": {
+    "License": "Licence GNU GPL verze 3 (GPL-3.0-only).",
     "HitAnalyzer2UsesAWebcamToDetectALaserSpotRegisterHitsAndShowWhereThe": "Hit Analyzer 2 pomocí webkamery detekuje laserovou stopu, zaznamenává zásahy a zobrazuje jejich polohu na kalibrovaném terči.",
     "OpenHelpOrPressF1ForSetupInstructionsCalibrationAndTroubleshooting": "Pokyny k nastavení, kalibraci a řešení problémů najdete v nápovědě nebo po stisknutí F1.",
     "HitAnalyzer2IsPartOfProjectLishraLibreShootingRange": "Hit Analyzer 2 je součástí projektu LISHRA — Libre Shooting Range"
