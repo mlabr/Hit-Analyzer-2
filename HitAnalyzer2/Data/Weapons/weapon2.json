@@ -2,7 +2,7 @@
   "Type": "ha_weapon",
   "Name": "weapon2",
   "Caliber": 0,
-  "Trigger": "FirstSpot",
+  "Trigger": "InstantSpot",
   "NexDetectionInterval": 500,
   "OffsetX": 0,
   "OffsetY": 0

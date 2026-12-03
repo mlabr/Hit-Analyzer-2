@@ -99,7 +99,7 @@ namespace HitAnalyzer2
     {
         public int OffsetX { get; init; }
         public int OffsetY { get; init; }
-        public TriggerTypeEnum Trigger { get; init; } = TriggerTypeEnum.FirstSpot;
+        public TriggerTypeEnum Trigger { get; init; } = TriggerTypeEnum.InstantSpot;
         public int NexDetectionInterval { get; init; } = ShootingSessionService.NextDetectionMinimumInterval;
     }
 

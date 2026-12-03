@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using HitAnalyzer2.ViewModels;
@@ -8,9 +7,6 @@ namespace HitAnalyzer2.Views
 {
     public partial class WeaponSettingsView : UserControl
     {
-        public static FuncValueConverter<TriggerTypeEnum, string> TriggerLabel { get; } =
-            new(trigger => trigger == TriggerTypeEnum.ExternalEvent ? "External Event" : trigger.ToString());
-
         public WeaponSettingsView()
         {
             InitializeComponent();

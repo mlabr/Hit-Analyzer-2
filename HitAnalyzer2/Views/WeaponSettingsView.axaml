@@ -2,7 +2,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:HitAnalyzer2.ViewModels"
              xmlns:views="using:HitAnalyzer2.Views"
-             xmlns:models="using:HitAnalyzer2"
              x:Class="HitAnalyzer2.Views.WeaponSettingsView"
              x:DataType="vm:WeaponSettingsViewModel">
     <StackPanel Spacing="4">
@@ -26,20 +25,7 @@
         <TextBlock Text="{DynamicResource L.Weapon.TriggerType}" FontWeight="SemiBold" />
         <ComboBox HorizontalAlignment="Stretch" AutomationProperties.Name="{DynamicResource L.Weapon.TriggerType}"
                   ItemsSource="{Binding Triggers}"
-                  SelectedItem="{Binding SelectedTrigger, Mode=TwoWay}">
-            <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="models:TriggerTypeEnum">
-                    <TextBlock>
-                        <TextBlock.Text>
-                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                                <Binding Converter="{x:Static views:WeaponSettingsView.TriggerLabel}" />
-                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
-                            </MultiBinding>
-                        </TextBlock.Text>
-                    </TextBlock>
-                </DataTemplate>
-            </ComboBox.ItemTemplate>
-        </ComboBox>
+                  SelectedItem="{Binding SelectedTrigger, Mode=TwoWay}" />
         <TextBlock Text="{DynamicResource L.Weapon.NextDetectionIntervalMs}" FontWeight="SemiBold" />
         <NumericUpDown Minimum="100" Maximum="5000" Increment="1" ShowButtonSpinner="False"
                        ClipValueToMinMax="True" ParsingNumberStyle="Integer" FormatString="0"

@@ -623,7 +623,7 @@ namespace HitAnalyzer2.Services.Shooting
                 return HitDetectionReadiness.Waiting;
 
             if (elapsed >= NextDetectionTimestamp &&
-                (trigger == TriggerTypeEnum.FirstSpot || (trigger == TriggerTypeEnum.NewSpot && !_spotWasVisible)))
+                (trigger == TriggerTypeEnum.InstantSpot || (trigger == TriggerTypeEnum.NewSpot && !_spotWasVisible)))
                 return HitDetectionReadiness.Ready;
 
             if (trigger == TriggerTypeEnum.ExternalEvent)
@@ -687,7 +687,7 @@ namespace HitAnalyzer2.Services.Shooting
                 return position is not null && IsExternalTriggerActive(capturedAt);
             }
 
-            if (trigger == TriggerTypeEnum.FirstSpot)
+            if (trigger == TriggerTypeEnum.InstantSpot)
                 return position is not null && intervalElapsed;
 
             // Observe every frame so a spot that appeared during the interval is not a new spot afterward.

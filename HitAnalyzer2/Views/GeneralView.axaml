@@ -19,7 +19,7 @@
             <TextBlock Text="{DynamicResource L.About.OpenHelpOrPressF1ForSetupInstructionsCalibrationAndTroubleshooting}"
                        TextWrapping="Wrap" />
 
-          <Image Source="/Assets/logo_lishra3.png" Width="1072" Height="150" HorizontalAlignment="Center" />
+          <Image Source="/Assets/logo_lishra4.png" Width="1072" Height="150" HorizontalAlignment="Center" />
           <TextBlock Text="{DynamicResource L.About.HitAnalyzer2IsPartOfProjectLishraLibreShootingRange}" TextWrapping="Wrap"
                        Foreground="{DynamicResource AccentTextBrush}" HorizontalAlignment="Center" />
           <HyperlinkButton Content="lishra.org" NavigateUri="https://lishra.org"

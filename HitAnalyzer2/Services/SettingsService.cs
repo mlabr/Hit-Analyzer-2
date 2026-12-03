@@ -23,7 +23,7 @@ namespace HitAnalyzer2
             {
                 new JsonStringEnumConverter<FlipMode>(),
                 new JsonStringEnumConverter<DetectionMethod>(),
-                new JsonStringEnumConverter<TriggerTypeEnum>(),
+                new TriggerTypeJsonConverter(),
                 new JsonStringEnumConverter<AudioEffectMode>()
             }
         };

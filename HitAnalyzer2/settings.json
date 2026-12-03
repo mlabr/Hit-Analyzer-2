@@ -1,5 +1,5 @@
 {
-  "Language": "en",
+  "Language": "cs",
   "Theme": "light",
   "Shooting": {
     "Shooter": "Tuxer",
@@ -28,7 +28,7 @@
     "Flip": "X"
   },
   "Target": {
-    "SelectedTargetFileName": "monoscope_640.json",
+    "SelectedTargetFileName": "10m_air_pistol.json",
     "CalibrationZoom": 4,
     "RealDistanceMeters": 5,
     "SimulatedDistanceMeters": 10,
@@ -54,11 +54,11 @@
     }
   },
   "Audio": {
-    "IsEnabled": false,
+    "IsEnabled": true,
     "Effect": "HitOnly",
     "EffectVolume": 50,
     "SGA": {
-      "IsEnabled": false,
+      "IsEnabled": true,
       "IsStereo": true,
       "FocusOnTarget": false,
       "Volume": 50,
@@ -98,9 +98,9 @@
       "Type": "ha_weapon",
       "Name": "weapon1",
       "Caliber": 0,
-      "OffsetX": 1,
-      "OffsetY": -3,
-      "Trigger": "FirstSpot",
+      "OffsetX": 0,
+      "OffsetY": 0,
+      "Trigger": "InstantSpot",
       "NexDetectionInterval": 500
     }
   }

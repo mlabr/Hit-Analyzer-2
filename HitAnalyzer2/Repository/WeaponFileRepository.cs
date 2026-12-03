@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace HitAnalyzer2.Repository
 {
@@ -14,7 +13,7 @@ namespace HitAnalyzer2.Repository
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
             WriteIndented = true,
-            Converters = { new JsonStringEnumConverter<TriggerTypeEnum>() }
+            Converters = { new TriggerTypeJsonConverter() }
         };
 
         public IReadOnlyList<SavedWeaponProfile> LoadProfileList(out string? loadError)
