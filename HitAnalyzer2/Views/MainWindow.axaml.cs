@@ -185,6 +185,8 @@ namespace HitAnalyzer2.Views
 
             if (e.ExtentDelta.Y != 0 || e.ViewportDelta.Y != 0)
             {
+                if (scroll.Extent.Height <= scroll.Viewport.Height)
+                    _followHipConsole = true;
                 if (_followHipConsole)
                     scroll.ScrollToEnd();
             }

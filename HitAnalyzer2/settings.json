@@ -28,7 +28,7 @@
     "Flip": "X"
   },
   "Target": {
-    "SelectedTargetFileName": "10m_air_pistol.json",
+    "SelectedTargetFileName": "monoscope_640.json",
     "CalibrationZoom": 4,
     "RealDistanceMeters": 5,
     "SimulatedDistanceMeters": 10,
@@ -93,14 +93,14 @@
     "Sid": "00000001"
   },
   "SelectedWeapon": {
-    "FileName": "weapon4.json",
+    "FileName": "weapon1.json",
     "Profile": {
       "Type": "ha_weapon",
-      "Name": "weapon4",
+      "Name": "weapon1",
       "Caliber": 0,
-      "OffsetX": 0,
-      "OffsetY": 0,
-      "Trigger": "ExternalEvent",
+      "OffsetX": 1,
+      "OffsetY": -3,
+      "Trigger": "FirstSpot",
       "NexDetectionInterval": 500
     }
   }

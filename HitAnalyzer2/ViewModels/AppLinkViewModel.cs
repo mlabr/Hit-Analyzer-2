@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using HitAnalyzer2.Models;
 using HitAnalyzer2.Services.AppLink;
 using System;
-using System.Collections.ObjectModel;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net;
@@ -18,13 +18,12 @@ namespace HitAnalyzer2.ViewModels
     {
         private readonly AppLinkService _appLinkService = new();
         private readonly HipListener _listener;
-        private readonly ObservableCollection<string> _traffic = new();
+        private readonly Queue<string> _traffic = new(TrafficCapacity);
         private const int TrafficCapacity = 500;
         private const int MaxPayloadLength = 1024;
-        public ReadOnlyObservableCollection<string> Traffic { get; }
+        public string TrafficText => string.Join(Environment.NewLine, _traffic);
 
         [ObservableProperty] private bool _isEnabled;
-        [ObservableProperty] private bool _showAdvanced;
         [ObservableProperty] private string? _receivePort;
         [ObservableProperty] private string? _destinationPort;
         [ObservableProperty] private string? _localAddress;
@@ -34,7 +33,6 @@ namespace HitAnalyzer2.ViewModels
 
         internal AppLinkViewModel(AppLinkSettings settings, Action<long> onTrigger)
         {
-            Traffic = new(_traffic);
             _listener = new HipListener(onTrigger, message => LogTraffic("RECEIVED", message));
             _isEnabled = settings.IsEnabled;
             ReceivePort = settings.ReceivePort.ToString(CultureInfo.InvariantCulture);
@@ -94,6 +92,13 @@ namespace HitAnalyzer2.ViewModels
         [RelayCommand]
         private Task SendTestAsync() => SendAsync(HipMessages.GetTest());
 
+        [RelayCommand]
+        private void ClearConsole()
+        {
+            _traffic.Clear();
+            OnPropertyChanged(nameof(TrafficText));
+        }
+
         internal Task SendMonoscopeHitAsync(Position? position) =>
             SendAsync(position is null
                 ? HipMessages.GetMonoscopeOutOfRange()
@@ -130,8 +135,9 @@ namespace HitAnalyzer2.ViewModels
                     display.Append(character);
             }
             if (_traffic.Count == TrafficCapacity)
-                _traffic.RemoveAt(0);
-            _traffic.Add(FormattableString.Invariant($"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}  {direction,-8}  {display}"));
+                _traffic.Dequeue();
+            _traffic.Enqueue(FormattableString.Invariant($"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}  {direction,-8}  {display}"));
+            OnPropertyChanged(nameof(TrafficText));
         }
 
         private static int ParsePort(string? value, string label)

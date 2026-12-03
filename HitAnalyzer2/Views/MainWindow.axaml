@@ -66,7 +66,8 @@
                     <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="{DynamicResource ThemeStatusFontSize}" FontWeight="SemiBold" Text="{Binding ShootingSettings.SessionElapsedText}" />
                 </StackPanel>
             </Grid>
-            <Border Grid.Row="1" Grid.Column="1" Margin="12"
+            <Border Grid.Row="1" Grid.Column="1" Margin="12" BorderThickness="1"
+                    BorderBrush="{DynamicResource ControlBorderBrush}"
                     IsVisible="{Binding #AppLink.IsVisible}" Background="{DynamicResource HipConsoleBackground}">
                 <Border.Resources>
                     <ResourceDictionary>
@@ -84,15 +85,9 @@
                 </Border.Resources>
                 <ScrollViewer x:Name="HipConsole" Padding="12" HorizontalScrollBarVisibility="Disabled"
                               ScrollChanged="OnHipConsoleScrollChanged" AutomationProperties.Name="{DynamicResource L.AppLink.TrafficConsole}">
-                    <ItemsControl ItemsSource="{Binding AppLink.Traffic}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="x:String">
-                                <SelectableTextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="13"
-                                                     FontFamily="Cascadia Mono,Consolas,DejaVu Sans Mono,monospace"
-                                                     Foreground="{DynamicResource HipConsoleForeground}" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <SelectableTextBlock Text="{Binding AppLink.TrafficText}" TextWrapping="Wrap" FontSize="13" Focusable="True"
+                                         FontFamily="Cascadia Mono,Consolas,DejaVu Sans Mono,monospace"
+                                         Foreground="{DynamicResource HipConsoleForeground}" />
                 </ScrollViewer>
             </Border>
             <Grid x:Name="AudioPreview" Grid.Row="1" Grid.Column="1" RowDefinitions="*,Auto" IsVisible="False">
