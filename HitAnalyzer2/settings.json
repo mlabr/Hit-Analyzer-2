@@ -1,6 +1,6 @@
 {
   "Language": "cs",
-  "Theme": "light",
+  "Theme": "System",
   "Shooting": {
     "Shooter": "Tuxer",
     "IsHitLimitEnable": true,
