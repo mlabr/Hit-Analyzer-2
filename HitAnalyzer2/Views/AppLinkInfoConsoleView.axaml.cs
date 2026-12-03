@@ -2,9 +2,9 @@ using Avalonia.Controls;
 
 namespace HitAnalyzer2.Views
 {
-    public partial class AppLinkView : UserControl
+    public partial class AppLinkInfoConsoleView : UserControl
     {
-        public AppLinkView()
+        public AppLinkInfoConsoleView()
         {
             InitializeComponent();
         }

@@ -345,7 +345,7 @@
                                                       DataContext="{Binding TargetSettings}" />
                             <views:AudioSettingsView x:Name="AudioSettings" IsVisible="False"
                                                      DataContext="{Binding AudioSettings}" />
-                            <views:AppLinkView x:Name="AppLink" IsVisible="False"
+                            <views:AppLinkInfoConsoleView x:Name="AppLink" IsVisible="False"
                                                DataContext="{Binding AppLink}" />
                             <StackPanel x:Name="GeneralSettings" IsVisible="False" Spacing="4">
                                 <TextBlock Text="{DynamicResource L.General.Settings}" FontWeight="Bold" Margin="0,0,0,8" />
