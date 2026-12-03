@@ -26,6 +26,7 @@
   },
   "Common": {
     "Save": "Save",
+    "SaveTooltip": "Save all settings to the configuration file.",
     "About": "About",
     "Reset": "Reset",
     "Language": "Language",
@@ -48,7 +49,8 @@
     "ResolutionAndFrameRate": "Resolution and frame rate",
     "ShowAllFormats": "Show all formats",
     "ImageFlip": "Image flip",
-    "RefreshWebcams": "Refresh webcams"
+    "Reload": "Reload",
+    "ReloadTooltip": "Find cameras again and reload their available modes."
   },
   "Detection": {
     "DetectionType": "Detection type",
@@ -239,10 +241,10 @@
     "audioText4": "Stereo guidance varies the left and right channels. Focus on Aim emphasizes the side of the aim; Focus on Target emphasizes the direction toward the center. With stereo off, both channels receive the same tone. The Audio preview shows the corrected aim and speaker levels.",
     "audioText5": "Save stores the audio settings. Advanced frequencies, pulse periods, quiet-channel gain and duty cycle are in Audio.SGA in settings.json; restart after editing them. Check the displayed audio error if playback is unavailable.",
     "cameraText1": "Camera",
-    "cameraText2": "Select Camera chooses the webcam. Resolution and frame rate selects an offered mode, including its pixel format. Image flip changes the preview orientation. Refresh webcams repeats discovery; Save stores the camera selection and mode. Recheck calibration after changing these settings.",
+    "cameraText2": "Select Camera chooses the webcam. Resolution and frame rate selects an offered mode, including its pixel format. Image flip changes the preview orientation. Reload repeats discovery; Save stores the camera selection and mode. Recheck calibration after changing these settings.",
     "cameraText3": "The FPS overlay on the camera image measures accepted samples over a time interval. The mode selector shows the requested nominal rate. Lighting, exposure, the driver and processing can affect delivered images; a new sample timestamp can accompany repeated image content.",
     "cameraText4": "Camera mode detection on Linux",
-    "cameraText5": "Install v4l-utils so that v4l2-ctl can list supported camera modes, then use Refresh webcams. The list includes modes of at least 640 × 480 and 25 FPS. Without the tool, mode selection may be unavailable and the camera opens with its driver defaults.",
+    "cameraText5": "Install v4l-utils so that v4l2-ctl can list supported camera modes, then use Reload. The list includes modes of at least 640 × 480 and 25 FPS. Without the tool, mode selection may be unavailable and the camera opens with its driver defaults.",
     "detectionText1": "Detection",
     "detectionText2": "Detection type selects Simple or Blob. Simple uses the brightest matching pixels to locate the spot. Blob uses the center of the largest connected bright region meeting the configured minimum area.",
     "detectionText3": "Sensitivity ranges from 1 to 99. Increase it for dim spots; reduce it when reflections or lights cause hits. Brightness, Contrast and Saturation adjust the image before detection, so they also affect which pixels qualify.",
@@ -255,7 +257,7 @@
     "generalText2": "General groups language and appearance settings separately from information and help. Changes to the language and selected theme take effect immediately and are saved for the next launch.",
     "troubleshootingText1": "Troubleshooting",
     "troubleshootingText2": "No preview or missing mode",
-    "troubleshootingText3": "Check the camera connection, close other camera applications and use Refresh webcams. Try another mode. On Linux, install v4l-utils if mode detection fails.",
+    "troubleshootingText3": "Check the camera connection, close other camera applications and use Reload. Try another mode. On Linux, install v4l-utils if mode detection fails.",
     "troubleshootingText4": "Missed or unwanted hits",
     "troubleshootingText5": "Keep the spot inside the frame and verify target calibration. Use Show flares to inspect the threshold, then adjust Sensitivity gradually. Try Simple if Blob rejects a small spot. NewSpot requires a fresh appearance; TimeOut requires sufficient tracking time and an allowed final position. For External Event, select the correct trigger type, enable HIP communication and save the local listener settings. Check the receive port, sender SID, increasing event IDs and any communication error.",
     "troubleshootingText6": "Shifted hits or missing weapon",

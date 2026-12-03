@@ -63,10 +63,10 @@
 <p>Hlasová hlášení se řídí jazykem rozhraní. Nahrávky se načítají z Data/Audio/&lt;kód jazyka&gt;, například en nebo cs. Soubory mají příponu jazyka v názvu, například en/center_en.wav a cs/center_cs.wav. Jazyk potřebuje kompletní sadu odpovídající anglickým nahrávkám; pokud složka nebo některá potřebná nahrávka chybí, použije se celá anglická sada. Skutečně používaný jazyk audia ukazuje záložka Obecné. Společný zvuk zásahu a generovaný tón SGA na jazyku hlášení nezávisí. Po přidání nahrávek aplikaci restartujte.</p>
 </section>
 <section id="camera"><h2>Kamera</h2>
-<p>Výběr kamery určuje webkameru. Rozlišení a snímková frekvence vybírá nabízený režim včetně formátu pixelů. Převrácení obrazu mění orientaci náhledu. Obnovit kamery opakuje vyhledání; Uložit zapíše kameru a režim. Po změně zkontrolujte kalibraci.</p>
+<p>Výběr kamery určuje webkameru. Rozlišení a snímková frekvence vybírá nabízený režim včetně formátu pixelů. Převrácení obrazu mění orientaci náhledu. Znovu načíst opakuje vyhledání; Uložit zapíše kameru a režim. Po změně zkontrolujte kalibraci.</p>
 <p>FPS v kamerovém obrazu měří přijaté vzorky za časový interval. Seznam režimů ukazuje požadovanou nominální frekvenci. Osvětlení, expozice, ovladač a zpracování mohou ovlivnit dodávané obrazy; nová časová značka může doprovázet opakovaný obraz.</p>
 <h3>Vyhledání režimů kamery na Linuxu</h3>
-<p>Nainstalujte v4l-utils, aby příkaz v4l2-ctl mohl vypsat režimy kamery, a stiskněte Obnovit kamery. Seznam zahrnuje režimy alespoň 640 × 480 a 25 FPS. Bez nástroje nemusí být výběr režimu dostupný a kamera se otevře s výchozím nastavením ovladače.</p>
+<p>Nainstalujte v4l-utils, aby příkaz v4l2-ctl mohl vypsat režimy kamery, a stiskněte Znovu načíst. Seznam zahrnuje režimy alespoň 640 × 480 a 25 FPS. Bez nástroje nemusí být výběr režimu dostupný a kamera se otevře s výchozím nastavením ovladače.</p>
 </section>
 <section id="detection"><h2>Detekce</h2>
 <p>Typ detekce vybírá Jednoduchá (Simple) nebo Souvislá oblast (Blob). Jednoduchá používá nejjasnější odpovídající pixely. Souvislá oblast hledá střed největší spojené světlé oblasti splňující minimální velikost.</p>
@@ -92,7 +92,7 @@
 </section>
 <section id="troubleshooting"><h2>Řešení problémů</h2>
 <h3>Chybějící náhled nebo režim</h3>
-<p>Zkontrolujte připojení kamery, ukončete ostatní aplikace používající kameru a stiskněte Obnovit kamery. Vyzkoušejte jiný režim. Pokud v Linuxu selže hledání režimů, nainstalujte v4l-utils.</p>
+<p>Zkontrolujte připojení kamery, ukončete ostatní aplikace používající kameru a stiskněte Znovu načíst. Vyzkoušejte jiný režim. Pokud v Linuxu selže hledání režimů, nainstalujte v4l-utils.</p>
 <h3>Chybějící nebo falešné zásahy</h3>
 <p>Laser musí být v záběru a terč platně zkalibrovaný. Zapněte Zobrazit světlá místa a postupně upravujte Citlivost. Pokud Souvislá oblast odmítá malý bod, zkuste Jednoduchou detekci. Nová stopa potřebuje nově objevený bod, Zmizení stopy dostatečnou dobu sledování a platnou konečnou polohu. U Externí spouště vyberte správný typ spouště, zapněte komunikaci HIP a uložte místní nastavení listeneru. Zkontrolujte přijímací port, SID odesílatele, rostoucí ID událostí a případnou chybu komunikace.</p>
 <h3>Posunuté zásahy nebo chybějící zbraň</h3>

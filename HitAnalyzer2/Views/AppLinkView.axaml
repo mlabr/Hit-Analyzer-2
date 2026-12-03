@@ -45,6 +45,7 @@
             </TextBlock.Text>
         </TextBlock>
         <Button Content="{DynamicResource L.Common.Save}"
+                ToolTip.Tip="{DynamicResource L.Common.SaveTooltip}"
                 Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
     </StackPanel>
 </UserControl>

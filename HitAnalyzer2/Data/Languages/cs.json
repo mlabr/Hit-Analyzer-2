@@ -26,6 +26,7 @@
   },
   "Common": {
     "Save": "Uložit",
+    "SaveTooltip": "Uložit všechna nastavení do konfiguračního souboru.",
     "About": "O aplikaci",
     "Reset": "Vynulovat",
     "Language": "Jazyk",
@@ -48,7 +49,8 @@
     "ResolutionAndFrameRate": "Rozlišení a snímková frekvence",
     "ShowAllFormats": "Zobrazit všechny formáty",
     "ImageFlip": "Převrácení obrazu",
-    "RefreshWebcams": "Obnovit kamery"
+    "Reload": "Znovu načíst",
+    "ReloadTooltip": "Znovu vyhledat kamery a načíst jejich režimy."
   },
   "Detection": {
     "DetectionType": "Typ detekce",
@@ -239,10 +241,10 @@
     "audioText4": "Stereofonní navádění mění levý a pravý kanál. Zaměřit na Zamíření zvýrazní stranu zamíření; Zaměřit na Terč zvýrazní směr ke středu. Bez sterea mají oba kanály stejný tón. Zvukový náhled ukazuje korigované zamíření a úrovně reproduktorů.",
     "audioText5": "Uložit zapíše nastavení zvuku. Pokročilé frekvence, periody impulzů, zesílení tichého kanálu a střída jsou v Audio.SGA v settings.json; po úpravě aplikaci restartujte. Pokud zvuk nehraje, zkontrolujte zobrazenou chybovou zprávu.",
     "cameraText1": "Kamera",
-    "cameraText2": "Výběr kamery určuje webkameru. Rozlišení a snímková frekvence vybírá nabízený režim včetně formátu pixelů. Převrácení obrazu mění orientaci náhledu. Obnovit kamery opakuje vyhledání; Uložit zapíše kameru a režim. Po změně zkontrolujte kalibraci.",
+    "cameraText2": "Výběr kamery určuje webkameru. Rozlišení a snímková frekvence vybírá nabízený režim včetně formátu pixelů. Převrácení obrazu mění orientaci náhledu. Znovu načíst opakuje vyhledání; Uložit zapíše kameru a režim. Po změně zkontrolujte kalibraci.",
     "cameraText3": "FPS v kamerovém obrazu měří přijaté vzorky za časový interval. Seznam režimů ukazuje požadovanou nominální frekvenci. Osvětlení, expozice, ovladač a zpracování mohou ovlivnit dodávané obrazy; nová časová značka může doprovázet opakovaný obraz.",
     "cameraText4": "Vyhledání režimů kamery na Linuxu",
-    "cameraText5": "Nainstalujte v4l-utils, aby příkaz v4l2-ctl mohl vypsat režimy kamery, a stiskněte Obnovit kamery. Seznam zahrnuje režimy alespoň 640 × 480 a 25 FPS. Bez nástroje nemusí být výběr režimu dostupný a kamera se otevře s výchozím nastavením ovladače.",
+    "cameraText5": "Nainstalujte v4l-utils, aby příkaz v4l2-ctl mohl vypsat režimy kamery, a stiskněte Znovu načíst. Seznam zahrnuje režimy alespoň 640 × 480 a 25 FPS. Bez nástroje nemusí být výběr režimu dostupný a kamera se otevře s výchozím nastavením ovladače.",
     "detectionText1": "Detekce",
     "detectionText2": "Typ detekce vybírá Jednoduchá (Simple) nebo Souvislá oblast (Blob). Jednoduchá používá nejjasnější odpovídající pixely. Souvislá oblast hledá střed největší spojené světlé oblasti splňující minimální velikost.",
     "detectionText3": "Citlivost je od 1 do 99. Zvyšte ji pro slabý bod, snižte při falešných zásazích od odlesků a světel. Jas, Kontrast a Sytost upravují obraz před detekcí a ovlivňují, které pixely splní podmínky.",
@@ -255,7 +257,7 @@
     "generalText2": "Záložka Obecné odděluje nastavení jazyka a vzhledu od informací a nápovědy. Změny jazyka a vybraného motivu se projeví ihned a ukládají se pro příští spuštění.",
     "troubleshootingText1": "Řešení problémů",
     "troubleshootingText2": "Chybějící náhled nebo režim",
-    "troubleshootingText3": "Zkontrolujte připojení kamery, ukončete ostatní aplikace používající kameru a stiskněte Obnovit kamery. Vyzkoušejte jiný režim. Pokud v Linuxu selže hledání režimů, nainstalujte v4l-utils.",
+    "troubleshootingText3": "Zkontrolujte připojení kamery, ukončete ostatní aplikace používající kameru a stiskněte Znovu načíst. Vyzkoušejte jiný režim. Pokud v Linuxu selže hledání režimů, nainstalujte v4l-utils.",
     "troubleshootingText4": "Chybějící nebo falešné zásahy",
     "troubleshootingText5": "Laser musí být v záběru a terč platně zkalibrovaný. Zapněte Zobrazit světlá místa a postupně upravujte Citlivost. Pokud Souvislá oblast odmítá malý bod, zkuste Jednoduchou detekci. Nová stopa potřebuje nově objevený bod, Zmizení stopy dostatečnou dobu sledování a platnou konečnou polohu. U Externí spouště vyberte správný typ spouště, zapněte komunikaci HIP a uložte místní nastavení listeneru. Zkontrolujte přijímací port, SID odesílatele, rostoucí ID událostí a případnou chybu komunikace.",
     "troubleshootingText6": "Posunuté zásahy nebo chybějící zbraň",

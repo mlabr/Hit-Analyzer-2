@@ -88,6 +88,8 @@
         </Grid>
         <CheckBox Content="{DynamicResource L.Detection.ShowFlares}" IsChecked="{Binding ShowFlares, Mode=TwoWay}" />
         <CheckBox Content="{DynamicResource L.Detection.ShowAllowedArea}" IsChecked="{Binding ShowAllowedArea, Mode=TwoWay}" />
-        <Button Content="{DynamicResource L.Common.Save}" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
+        <Button Content="{DynamicResource L.Common.Save}"
+                ToolTip.Tip="{DynamicResource L.Common.SaveTooltip}"
+                Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
     </StackPanel>
 </UserControl>

@@ -63,10 +63,10 @@
 <p>Spoken announcements follow the interface language. Recordings are read from Data/Audio/&lt;language code&gt;, for example en or cs. Files include the language suffix, for example en/center_en.wav and cs/center_cs.wav. A language needs the complete set of recordings corresponding to the English set; if the folder or any required recording is missing, the entire English set is used. General displays the actual audio language. The shared hit sound and generated SGA tone are independent of the spoken language. Restart after adding recordings.</p>
 </section>
 <section id="camera"><h2>Camera</h2>
-<p>Select Camera chooses the webcam. Resolution and frame rate selects an offered mode, including its pixel format. Image flip changes the preview orientation. Refresh webcams repeats discovery; Save stores the camera selection and mode. Recheck calibration after changing these settings.</p>
+<p>Select Camera chooses the webcam. Resolution and frame rate selects an offered mode, including its pixel format. Image flip changes the preview orientation. Reload repeats discovery; Save stores the camera selection and mode. Recheck calibration after changing these settings.</p>
 <p>The FPS overlay on the camera image measures accepted samples over a time interval. The mode selector shows the requested nominal rate. Lighting, exposure, the driver and processing can affect delivered images; a new sample timestamp can accompany repeated image content.</p>
 <h3>Camera mode detection on Linux</h3>
-<p>Install v4l-utils so that v4l2-ctl can list supported camera modes, then use Refresh webcams. The list includes modes of at least 640 × 480 and 25 FPS. Without the tool, mode selection may be unavailable and the camera opens with its driver defaults.</p>
+<p>Install v4l-utils so that v4l2-ctl can list supported camera modes, then use Reload. The list includes modes of at least 640 × 480 and 25 FPS. Without the tool, mode selection may be unavailable and the camera opens with its driver defaults.</p>
 </section>
 <section id="detection"><h2>Detection</h2>
 <p>Detection type selects Simple or Blob. Simple uses the brightest matching pixels to locate the spot. Blob uses the center of the largest connected bright region meeting the configured minimum area.</p>
@@ -92,7 +92,7 @@
 </section>
 <section id="troubleshooting"><h2>Troubleshooting</h2>
 <h3>No preview or missing mode</h3>
-<p>Check the camera connection, close other camera applications and use Refresh webcams. Try another mode. On Linux, install v4l-utils if mode detection fails.</p>
+<p>Check the camera connection, close other camera applications and use Reload. Try another mode. On Linux, install v4l-utils if mode detection fails.</p>
 <h3>Missed or unwanted hits</h3>
 <p>Keep the spot inside the frame and verify target calibration. Use Show flares to inspect the threshold, then adjust Sensitivity gradually. Try Simple if Blob rejects a small spot. NewSpot requires a fresh appearance; TimeOut requires sufficient tracking time and an allowed final position. For External Event, select the correct trigger type, enable HIP communication and save the local listener settings. Check the receive port, sender SID, increasing event IDs and any communication error.</p>
 <h3>Shifted hits or missing weapon</h3>

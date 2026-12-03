@@ -69,6 +69,7 @@
         <views:CalibrationZoomView x:Name="ZoomPreview" Height="180" IsHitTestVisible="False" />
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,8,0,0">
             <Button Content="{DynamicResource L.Common.Save}" HorizontalAlignment="Left"
+                    ToolTip.Tip="{DynamicResource L.Common.SaveTooltip}"
                     Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
             <Button x:Name="ResetCalibrationButton" Grid.Column="1" Content="{DynamicResource L.Common.Reset}"
                     HorizontalAlignment="Right" IsEnabled="False" />
