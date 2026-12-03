@@ -46,6 +46,7 @@
     "SelectCamera": "Select Camera",
     "SelectCamera2": "Select camera",
     "ResolutionAndFrameRate": "Resolution and frame rate",
+    "ShowAllFormats": "Show all formats",
     "ImageFlip": "Image flip",
     "RefreshWebcams": "Refresh webcams"
   },

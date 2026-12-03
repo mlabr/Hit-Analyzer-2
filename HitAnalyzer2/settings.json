@@ -24,6 +24,7 @@
       "FpsDenominator": 1,
       "Format": "3231564e-0000-0010-8000-00aa00389b71"
     },
+    "ShowAllFormats": false,
     "Flip": "X"
   },
   "Target": {

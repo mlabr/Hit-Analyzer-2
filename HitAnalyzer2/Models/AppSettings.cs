@@ -108,6 +108,7 @@ namespace HitAnalyzer2
         public string? DeviceId { get; init; }
         public int? DeviceIndex { get; init; }
         public CameraMode? Mode { get; init; }
+        public bool ShowAllFormats { get; init; }
         public FlipMode? Flip { get; init; } = FlipMode.XY;
     }
 

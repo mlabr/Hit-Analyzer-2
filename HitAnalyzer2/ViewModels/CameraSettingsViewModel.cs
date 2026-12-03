@@ -16,6 +16,11 @@ namespace HitAnalyzer2.ViewModels
         public override string ToString() => Label;
     }
 
+    public sealed record CameraModeOption(CameraMode Mode, string Label)
+    {
+        public override string ToString() => Label;
+    }
+
     public partial class CameraSettingsViewModel : ViewModelBase
     {
         private readonly SettingsService _settings;
@@ -38,6 +43,7 @@ namespace HitAnalyzer2.ViewModels
             _captureSession = captureSession;
             Calibration = calibration;
             selectedCameraFlip = CameraFlipOptions.First(option => option.Mode == settings.Current.Camera.Flip);
+            showAllFormats = settings.Current.Camera.ShowAllFormats;
         }
 
         [ObservableProperty]
@@ -48,10 +54,15 @@ namespace HitAnalyzer2.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(CanSelectCameraMode))]
-        private IReadOnlyList<CameraMode> cameraModes = Array.Empty<CameraMode>();
+        private IReadOnlyList<CameraModeOption> cameraModes = Array.Empty<CameraModeOption>();
 
         [ObservableProperty]
-        private CameraMode? selectedCameraMode;
+        private CameraModeOption? selectedCameraModeOption;
+
+        private CameraMode? SelectedCameraMode => SelectedCameraModeOption?.Mode;
+
+        [ObservableProperty]
+        private bool showAllFormats;
 
         [ObservableProperty]
         private CameraFlipOption selectedCameraFlip;
@@ -126,7 +137,7 @@ namespace HitAnalyzer2.ViewModels
         internal Task StopCameraAsync() => _captureSession.StopAsync();
 
         internal CameraSettings GetConfiguration(CameraSettings current) =>
-            !IsDiscoveringCameras && SelectedCamera is { } camera
+            (!IsDiscoveringCameras && SelectedCamera is { } camera
                 ? current with
                 {
                     DeviceId = camera.DeviceId,
@@ -134,7 +145,7 @@ namespace HitAnalyzer2.ViewModels
                     Mode = SelectedCameraMode,
                     Flip = SelectedCameraFlip.Mode
                 }
-                : current;
+                : current) with { ShowAllFormats = ShowAllFormats };
 
         partial void OnSelectedCameraChanged(CameraDevice? value)
         {
@@ -145,11 +156,14 @@ namespace HitAnalyzer2.ViewModels
             }
         }
 
-        partial void OnSelectedCameraModeChanged(CameraMode? value)
+        partial void OnSelectedCameraModeOptionChanged(CameraModeOption? oldValue, CameraModeOption? newValue)
         {
-            if (!_captureSession.IsClosing && !IsDiscoveringCameras && !_updatingModes)
+            if (!_captureSession.IsClosing && !IsDiscoveringCameras && !_updatingModes &&
+                newValue is not null && oldValue?.Mode != newValue.Mode)
                 SwitchToSelectedCamera();
         }
+
+        partial void OnShowAllFormatsChanged(bool value) => UpdateCameraModes(SelectedCameraMode);
 
         partial void OnSelectedCameraFlipChanged(CameraFlipOption value)
         {
@@ -174,8 +188,16 @@ namespace HitAnalyzer2.ViewModels
             try
             {
                 var camera = SelectedCamera;
-                CameraModes = camera?.Modes ?? Array.Empty<CameraMode>();
-                SelectedCameraMode = CameraModes.FirstOrDefault(mode => mode == preferredMode)
+                var modes = camera?.Modes ?? Array.Empty<CameraMode>();
+                CameraModes = ShowAllFormats
+                    ? modes.Select(mode => new CameraModeOption(mode, mode.ToString())).ToArray()
+                    : modes.GroupBy(mode => (mode.Width, mode.Height, mode.FramesPerSecond))
+                        .Select(group =>
+                        {
+                            var mode = group.FirstOrDefault(mode => mode == preferredMode) ?? group.First();
+                            return new CameraModeOption(mode, $"{mode.Width} × {mode.Height} · {mode.FramesPerSecond:0.##} FPS");
+                        }).ToArray();
+                SelectedCameraModeOption = CameraModes.FirstOrDefault(option => option.Mode == preferredMode)
                     ?? CameraModes.FirstOrDefault();
                 CameraModePlaceholder = camera switch
                 {

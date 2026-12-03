@@ -11,7 +11,7 @@
                   AutomationProperties.Name="{DynamicResource L.Camera.SelectCamera}" />
         <TextBlock Text="{DynamicResource L.Camera.ResolutionAndFrameRate}" />
         <ComboBox HorizontalAlignment="Stretch"
-                  ItemsSource="{Binding CameraModes}" SelectedItem="{Binding SelectedCameraMode, Mode=TwoWay}"
+                  ItemsSource="{Binding CameraModes}" SelectedItem="{Binding SelectedCameraModeOption, Mode=TwoWay}"
                   IsEnabled="{Binding CanSelectCameraMode}"
                   AutomationProperties.Name="{DynamicResource L.Camera.ResolutionAndFrameRate}">
             <ComboBox.PlaceholderText>
@@ -21,6 +21,8 @@
                 </MultiBinding>
             </ComboBox.PlaceholderText>
         </ComboBox>
+        <CheckBox Content="{DynamicResource L.Camera.ShowAllFormats}" IsChecked="{Binding ShowAllFormats, Mode=TwoWay}"
+                  IsEnabled="{Binding CanSelectCameraMode}" />
         <TextBlock Text="{DynamicResource L.Camera.ImageFlip}" />
         <ComboBox HorizontalAlignment="Stretch"
                   ItemsSource="{Binding CameraFlipOptions}" SelectedItem="{Binding SelectedCameraFlip, Mode=TwoWay}"
