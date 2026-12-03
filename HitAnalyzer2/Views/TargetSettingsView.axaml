@@ -32,18 +32,18 @@
                 <ColumnDefinition Width="64" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="{DynamicResource L.Target.PhysicalDistance}" VerticalAlignment="Center" />
+            <TextBlock Text="{DynamicResource L.Target.PhysicalDistance}" FontWeight="SemiBold" VerticalAlignment="Center" />
             <NumericUpDown Grid.Column="1" MinWidth="0"
                            Value="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ShootingSettings.RealDistanceMeters, Mode=TwoWay}" Minimum="0.01"
                            Increment="1" ClipValueToMinMax="True" ShowButtonSpinner="False"
                            AutomationProperties.Name="{DynamicResource L.Target.PhysicalDistanceInMeters}" />
-            <TextBlock Grid.Column="2" Text="(m)" VerticalAlignment="Center" />
-            <TextBlock Grid.Row="1" Text="{DynamicResource L.Target.SimulatedDistance}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Text="m" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1" Text="{DynamicResource L.Target.SimulatedDistance}" FontWeight="SemiBold" VerticalAlignment="Center" />
             <NumericUpDown Grid.Row="1" Grid.Column="1" MinWidth="0"
                            Value="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ShootingSettings.SimulatedDistanceMeters, Mode=TwoWay}" Minimum="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ShootingSettings.RealDistanceMeters}"
                            Increment="1" ClipValueToMinMax="True" ShowButtonSpinner="False"
                            AutomationProperties.Name="{DynamicResource L.Target.SimulatedDistanceInMeters}" />
-            <TextBlock Grid.Row="1" Grid.Column="2" Text="(m)" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="m" VerticalAlignment="Center" />
         </Grid>
         <TextBlock>
             <TextBlock.Text>
@@ -58,7 +58,7 @@
                 <ColumnDefinition Width="Auto" SharedSizeGroup="TargetSettingLabel" />
                 <ColumnDefinition Width="64" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="{DynamicResource L.Target.CalibrationZoom}" VerticalAlignment="Center" />
+            <TextBlock Text="{DynamicResource L.Target.CalibrationZoom}" FontWeight="SemiBold" VerticalAlignment="Center" />
             <ComboBox x:Name="ZoomSelector" Grid.Column="1" SelectedIndex="{Binding CalibrationZoomIndex, Mode=TwoWay}"
                       HorizontalAlignment="Stretch" MinWidth="0" AutomationProperties.Name="{DynamicResource L.Target.CalibrationZoom}">
                 <ComboBoxItem Content="2×" />
@@ -67,10 +67,10 @@
             </ComboBox>
         </Grid>
         <views:CalibrationZoomView x:Name="ZoomPreview" Height="180" IsHitTestVisible="False" />
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,8,0,0">
             <Button Content="{DynamicResource L.Common.Save}" HorizontalAlignment="Left"
                     Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
-            <Button x:Name="ResetCalibrationButton" Grid.Column="1" Content="{DynamicResource L.Target.ResetCalibration}"
+            <Button x:Name="ResetCalibrationButton" Grid.Column="1" Content="{DynamicResource L.Common.Reset}"
                     HorizontalAlignment="Right" IsEnabled="False" />
         </Grid>
     </StackPanel>

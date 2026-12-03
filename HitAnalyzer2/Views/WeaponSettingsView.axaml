@@ -78,7 +78,6 @@
                 <TextBlock Grid.Row="1" Grid.Column="5" VerticalAlignment="Center" IsVisible="False"
                            Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TargetSettings.OffsetStepText}" />
             </Grid>
-            <views:CalibrationZoomView x:Name="OffsetZoomPreview" Height="180" IsHitTestVisible="False" />
             <Grid ColumnDefinitions="Auto,64" ColumnSpacing="8">
                 <TextBlock Text="{DynamicResource L.Weapon.OffsetZoom}" FontWeight="SemiBold" VerticalAlignment="Center" />
                 <ComboBox x:Name="OffsetZoomSelector" Grid.Column="1" SelectedIndex="0" MinWidth="0"
@@ -88,6 +87,7 @@
                     <ComboBoxItem Content="8×" />
                 </ComboBox>
             </Grid>
+            <views:CalibrationZoomView x:Name="OffsetZoomPreview" Height="180" IsHitTestVisible="False" />
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                 <Button Content="{DynamicResource L.Weapon.ToCenter}" Command="{Binding ToCenterCommand}" HorizontalAlignment="Left" />
                 <Button Grid.Column="1" Content="{DynamicResource L.Common.Reset}" Command="{Binding ResetOffsetCommand}"
