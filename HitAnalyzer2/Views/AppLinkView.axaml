@@ -4,18 +4,15 @@
              x:Class="HitAnalyzer2.Views.AppLinkView"
              x:DataType="vm:AppLinkViewModel">
     <StackPanel Spacing="4">
-        <CheckBox Content="{DynamicResource L.AppLink.EnableHipCommunication}" IsChecked="{Binding IsEnabled}" />
-        <TextBlock Text="{DynamicResource L.AppLink.ReceivePort}" />
-        <TextBox Text="{Binding ReceivePort}" AutomationProperties.Name="{DynamicResource L.AppLink.ReceivePort}" />
-        <TextBlock IsVisible="{Binding HasHelloStatus}" TextWrapping="Wrap" FontWeight="SemiBold">
-            <TextBlock.Text>
-                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                    <Binding Path="HelloStatus" />
-                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
-                </MultiBinding>
-            </TextBlock.Text>
-        </TextBlock>
-        <TextBlock TextWrapping="Wrap">
+        <CheckBox Content="{DynamicResource L.AppLink.EnableHipCommunication}" FontWeight="SemiBold" IsChecked="{Binding IsEnabled}" />
+        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="8" RowSpacing="4">
+            <TextBlock Text="{DynamicResource L.AppLink.ReceivePort}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Text="{Binding ReceivePort}" AutomationProperties.Name="{DynamicResource L.AppLink.ReceivePort}" />
+            <TextBlock Grid.Row="1" Text="{DynamicResource L.AppLink.DestinationPort}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DestinationPort}"
+                     AutomationProperties.Name="{DynamicResource L.AppLink.DestinationPort}" />
+        </Grid>
+        <TextBlock IsVisible="{Binding ReceiveStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" TextWrapping="Wrap">
             <TextBlock.Text>
                 <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
                     <Binding Path="ReceiveStatus" />
@@ -23,27 +20,17 @@
                 </MultiBinding>
             </TextBlock.Text>
         </TextBlock>
-        <TextBlock Text="{DynamicResource L.AppLink.DestinationPort}" />
-        <TextBox Text="{Binding DestinationPort}" AutomationProperties.Name="{DynamicResource L.AppLink.DestinationPort}" />
-        <CheckBox Content="{DynamicResource L.AppLink.AdvancedSettings}" IsChecked="{Binding ShowAdvanced}" />
-        <StackPanel Spacing="4" IsVisible="{Binding ShowAdvanced}">
-            <TextBlock Text="{DynamicResource L.AppLink.LocalIpAddress}" />
-            <TextBox Text="{Binding LocalAddress}" AutomationProperties.Name="{DynamicResource L.AppLink.LocalIpAddress}" />
-            <TextBlock Text="{DynamicResource L.AppLink.DestinationIpAddress}" />
-            <TextBox Text="{Binding DestinationAddress}" AutomationProperties.Name="{DynamicResource L.AppLink.DestinationIpAddress}" />
-            <TextBlock Text="{DynamicResource L.AppLink.ApplicationSid}" />
-            <TextBox Text="{Binding Sid}" MaxLength="8" AutomationProperties.Name="{DynamicResource L.AppLink.ApplicationSid}" />
-        </StackPanel>
         <Button Content="{DynamicResource L.AppLink.SendTestMessage}" Margin="0,8,0,0"
                 Command="{Binding SendTestCommand}" IsEnabled="{Binding IsEnabled}" />
-        <TextBlock TextWrapping="Wrap">
-            <TextBlock.Text>
-                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                    <Binding Path="TestStatus" />
-                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
-                </MultiBinding>
-            </TextBlock.Text>
-        </TextBlock>
+        <CheckBox Content="{DynamicResource L.AppLink.AdvancedSettings}" FontWeight="SemiBold" IsChecked="{Binding ShowAdvanced}" />
+        <StackPanel Spacing="4" IsVisible="{Binding ShowAdvanced}">
+            <TextBlock Text="{DynamicResource L.AppLink.LocalIpAddress}" FontWeight="SemiBold" />
+            <TextBox Text="{Binding LocalAddress}" AutomationProperties.Name="{DynamicResource L.AppLink.LocalIpAddress}" />
+            <TextBlock Text="{DynamicResource L.AppLink.DestinationIpAddress}" FontWeight="SemiBold" />
+            <TextBox Text="{Binding DestinationAddress}" AutomationProperties.Name="{DynamicResource L.AppLink.DestinationIpAddress}" />
+            <TextBlock Text="{DynamicResource L.AppLink.ApplicationSid}" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Sid}" MaxLength="8" AutomationProperties.Name="{DynamicResource L.AppLink.ApplicationSid}" />
+        </StackPanel>
         <Button Content="{DynamicResource L.Common.Save}"
                 ToolTip.Tip="{DynamicResource L.Common.SaveTooltip}"
                 Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />

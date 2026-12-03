@@ -7,8 +7,6 @@ namespace HitAnalyzer2.Services.AppLink
 {
     internal sealed class AppLinkService
     {
-        public Task SendTestAsync(AppLinkSettings settings) => SendAsync(settings, HipMessages.GetTest());
-
         public async Task SendAsync(AppLinkSettings settings, string message)
         {
             var destination = new IPEndPoint(IPAddress.Parse(settings.DestinationAddress), settings.DestinationPort);

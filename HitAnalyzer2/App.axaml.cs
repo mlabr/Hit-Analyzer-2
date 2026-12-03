@@ -62,8 +62,7 @@ namespace HitAnalyzer2
                     DataContext = viewModel,
                 };
                 _ = new ExternalTriggerHandler(mainWindow, viewModel.AppLink.SimulateTrigger);
-                mainWindow.Opened += (_, _) =>
-                    viewModel.AppLink.ConfigureListener(settings.Current.AppLink ?? new AppLinkSettings());
+                mainWindow.Opened += (_, _) => viewModel.AppLink.ConfigureListener();
                 mainWindow.Closed += (_, _) => viewModel.AppLink.StopListening();
                 desktop.MainWindow = mainWindow;
             }

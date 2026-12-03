@@ -16,7 +16,7 @@
   "AppLink": {
     "EnableHipCommunication": "Enable HIP communication",
     "ReceivePort": "Receive port",
-    "HelloReceived": "HIP hello received ({0}).",
+    "TrafficConsole": "HIP message console",
     "DestinationPort": "Destination port",
     "AdvancedSettings": "Advanced settings",
     "LocalIpAddress": "Local IP address",
@@ -252,7 +252,7 @@
     "applinkText1": "AppLink",
     "applinkText2": "Enable HIP communication enables exchange with compatible software through HIP over UDP. Receive port is the application's incoming port; Destination port is the receiving application's port. Match these to the other application's settings.",
     "applinkText3": "Advanced settings exposes Local IP address, Destination IP address and Application SID. Use a valid local IP address or the listening wildcard 0.0.0.0, a valid destination IP address, ports from 1 to 65,535 and an SID of exactly eight digits.",
-    "applinkText4": "Send test message sends a UDP test using the entered settings. Its status confirms sending; check the receiving application to verify delivery. Save stores the communication settings. When enabled, registered hits are sent to the destination; Monoscope messages contain target coordinates.",
+    "applinkText4": "Send test message sends a UDP test using the entered settings. The HIP console lists sent and received datagrams. Check the receiving application to verify delivery. Save stores the communication settings. When enabled, registered hits are sent to the destination; Monoscope messages contain target coordinates.",
     "generalText1": "General",
     "generalText2": "General groups language and appearance settings separately from information and help. Changes to the language and selected theme take effect immediately and are saved for the next launch.",
     "troubleshootingText1": "Troubleshooting",

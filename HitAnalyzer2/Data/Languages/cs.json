@@ -16,7 +16,7 @@
   "AppLink": {
     "EnableHipCommunication": "Povolit komunikaci HIP",
     "ReceivePort": "Přijímací port",
-    "HelloReceived": "Přijat pozdrav HIP ({0}).",
+    "TrafficConsole": "Konzole zpráv HIP",
     "DestinationPort": "Cílový port",
     "AdvancedSettings": "Pokročilé nastavení",
     "LocalIpAddress": "Místní IP adresa",
@@ -252,7 +252,7 @@
     "applinkText1": "AppLink",
     "applinkText2": "Povolit komunikaci HIP zapíná výměnu s kompatibilními aplikacemi přes HIP a UDP. Přijímací port je vstupní port této aplikace, Cílový port patří přijímající aplikaci. Nastavte je podle druhé aplikace.",
     "applinkText3": "Pokročilé nastavení zobrazí Místní IP adresu, Cílovou IP adresu a SID aplikace. Použijte platnou místní adresu nebo naslouchání na 0.0.0.0, platnou cílovou IP adresu, porty 1 až 65 535 a SID složené z přesně osmi číslic.",
-    "applinkText4": "Odeslat zkušební zprávu odešle test UDP s právě zadanými hodnotami. Stav potvrzuje odeslání; doručení ověřte v druhé aplikaci. Uložit zapíše komunikační nastavení. Při zapnuté komunikaci se zásahy odesílají na cíl; Monoscope posílá souřadnice terče.",
+    "applinkText4": "Odeslat zkušební zprávu odešle test UDP s právě zadanými hodnotami. Konzole HIP zobrazuje odeslané a přijaté datagramy. Doručení ověřte v druhé aplikaci. Uložit zapíše komunikační nastavení. Při zapnuté komunikaci se zásahy odesílají na cíl; Monoscope posílá souřadnice terče.",
     "generalText1": "Obecné",
     "generalText2": "Záložka Obecné odděluje nastavení jazyka a vzhledu od informací a nápovědy. Změny jazyka a vybraného motivu se projeví ihned a ukládají se pro příští spuštění.",
     "troubleshootingText1": "Řešení problémů",

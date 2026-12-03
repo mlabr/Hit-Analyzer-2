@@ -1,13 +1,14 @@
-using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HitAnalyzer2.Models;
 using HitAnalyzer2.Services.AppLink;
 using System;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -17,7 +18,10 @@ namespace HitAnalyzer2.ViewModels
     {
         private readonly AppLinkService _appLinkService = new();
         private readonly HipListener _listener;
-        private readonly DispatcherTimer _helloTimer = new() { Interval = TimeSpan.FromSeconds(2) };
+        private readonly ObservableCollection<string> _traffic = new();
+        private const int TrafficCapacity = 500;
+        private const int MaxPayloadLength = 1024;
+        public ReadOnlyObservableCollection<string> Traffic { get; }
 
         [ObservableProperty] private bool _isEnabled;
         [ObservableProperty] private bool _showAdvanced;
@@ -26,19 +30,13 @@ namespace HitAnalyzer2.ViewModels
         [ObservableProperty] private string? _localAddress;
         [ObservableProperty] private string? _destinationAddress;
         [ObservableProperty] private string? _sid;
-        [ObservableProperty] private string? _testStatus;
         [ObservableProperty] private string? _receiveStatus;
-        [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(HasHelloStatus))]
-        private string? _helloStatus;
-
-        public bool HasHelloStatus => HelloStatus is not null;
 
         internal AppLinkViewModel(AppLinkSettings settings, Action<long> onTrigger)
         {
-            _listener = new HipListener(onTrigger, ShowHello);
-            _helloTimer.Tick += (_, _) => ClearHello();
-            IsEnabled = settings.IsEnabled;
+            Traffic = new(_traffic);
+            _listener = new HipListener(onTrigger, message => LogTraffic("RECEIVED", message));
+            _isEnabled = settings.IsEnabled;
             ReceivePort = settings.ReceivePort.ToString(CultureInfo.InvariantCulture);
             DestinationPort = settings.DestinationPort.ToString(CultureInfo.InvariantCulture);
             LocalAddress = settings.LocalAddress;
@@ -46,45 +44,31 @@ namespace HitAnalyzer2.ViewModels
             Sid = settings.Sid;
         }
 
-        internal void ConfigureListener(AppLinkSettings settings)
+        partial void OnIsEnabledChanged(bool value) => ConfigureListener();
+
+        internal void ConfigureListener()
         {
             ReceiveStatus = null;
-            if (!settings.IsEnabled)
+            if (!IsEnabled)
             {
                 StopListening();
                 return;
             }
 
-            if (!IPAddress.TryParse(settings.LocalAddress, out var address) ||
-                settings.ReceivePort is < 1 or > 65535)
+            if (!IPAddress.TryParse(LocalAddress?.Trim(), out var address) ||
+                !int.TryParse(ReceivePort, NumberStyles.None, CultureInfo.InvariantCulture, out var port) ||
+                port is < 1 or > 65535)
             {
                 StopListening();
                 ReceiveStatus = "Invalid HIP receive address or port.";
                 return;
             }
 
-            _listener.Configure(new IPEndPoint(address, settings.ReceivePort),
+            _listener.Configure(new IPEndPoint(address, port),
                 ex => ReceiveStatus = $"Could not receive HIP messages. {ex.Message}");
         }
 
-        internal void StopListening()
-        {
-            _listener.Dispose();
-            ClearHello();
-        }
-
-        private void ShowHello(string type, string sid)
-        {
-            _helloTimer.Stop();
-            HelloStatus = $"HIP hello received ({type}, SID {sid}).";
-            _helloTimer.Start();
-        }
-
-        private void ClearHello()
-        {
-            _helloTimer.Stop();
-            HelloStatus = null;
-        }
+        internal void StopListening() => _listener.Dispose();
 
         internal void SimulateTrigger() => _listener.SimulateTrigger();
 
@@ -108,7 +92,14 @@ namespace HitAnalyzer2.ViewModels
         }
 
         [RelayCommand]
-        private async Task SendTestAsync()
+        private Task SendTestAsync() => SendAsync(HipMessages.GetTest());
+
+        internal Task SendMonoscopeHitAsync(Position? position) =>
+            SendAsync(position is null
+                ? HipMessages.GetMonoscopeOutOfRange()
+                : HipMessages.GetMonoscopeHit(position.X, position.Y));
+
+        private async Task SendAsync(string message)
         {
             if (!IsEnabled)
                 return;
@@ -116,36 +107,31 @@ namespace HitAnalyzer2.ViewModels
             try
             {
                 var settings = GetConfiguration();
-                await _appLinkService.SendTestAsync(settings);
-                TestStatus = "UDP test message sent. Check the receiving application.";
+                await _appLinkService.SendAsync(settings, message);
+                LogTraffic("SENT", message);
             }
-            catch (JsonException ex)
+            catch (Exception ex) when (ex is JsonException or SocketException)
             {
-                TestStatus = ex.Message;
-            }
-            catch (SocketException ex)
-            {
-                TestStatus = $"Could not send UDP test message. {ex.Message}";
+                LogTraffic("ERROR", ex.Message);
             }
         }
 
-        internal async Task SendMonoscopeHitAsync(Position? position)
+        private void LogTraffic(string direction, string message)
         {
-            if (!IsEnabled)
-                return;
+            if (message.Length > MaxPayloadLength)
+                message = message[..MaxPayloadLength] + "…";
 
-            try
+            var display = new StringBuilder(message.Length);
+            foreach (char character in message)
             {
-                var settings = GetConfiguration();
-                var message = position is null
-                    ? HipMessages.GetMonoscopeOutOfRange()
-                    : HipMessages.GetMonoscopeHit(position.X, position.Y);
-                await _appLinkService.SendAsync(settings, message);
+                if (char.IsControl(character))
+                    display.Append($"\\u{(int)character:X4}");
+                else
+                    display.Append(character);
             }
-            catch (System.Exception ex) when (ex is JsonException or SocketException)
-            {
-                TestStatus = $"Could not send HIP message. {ex.Message}";
-            }
+            if (_traffic.Count == TrafficCapacity)
+                _traffic.RemoveAt(0);
+            _traffic.Add(FormattableString.Invariant($"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}  {direction,-8}  {display}"));
         }
 
         private static int ParsePort(string? value, string label)

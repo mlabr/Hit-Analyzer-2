@@ -1,6 +1,6 @@
 {
   "Language": "en",
-  "Theme": "System",
+  "Theme": "light",
   "Shooting": {
     "Shooter": "Tuxer",
     "IsHitLimitEnable": true,
@@ -85,7 +85,7 @@
     "HorizontalForbiddenZoneSize": 50
   },
   "AppLink": {
-    "IsEnabled": false,
+    "IsEnabled": true,
     "ReceivePort": 45100,
     "DestinationPort": 45101,
     "LocalAddress": "127.0.0.1",

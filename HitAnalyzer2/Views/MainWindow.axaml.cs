@@ -22,6 +22,7 @@ namespace HitAnalyzer2.Views
         private PixelSize? _previewPixelSize;
         private bool _stoppingCamera;
         private bool _cameraStopped;
+        private bool _followHipConsole = true;
         private CameraSettingsViewModel? _cameraSettingsViewModel;
         private MainWindowViewModel? _previewViewModel;
         private Point? _zoomPointer;
@@ -176,6 +177,22 @@ namespace HitAnalyzer2.Views
         private void ShowDetectionSettings(object? sender, RoutedEventArgs e) => ShowSettings(DetectionSettings);
 
         private void ShowAppLink(object? sender, RoutedEventArgs e) => ShowSettings(AppLink);
+
+        private void OnHipConsoleScrollChanged(object? sender, ScrollChangedEventArgs e)
+        {
+            if (sender is not ScrollViewer scroll || !scroll.IsEffectivelyVisible)
+                return;
+
+            if (e.ExtentDelta.Y != 0 || e.ViewportDelta.Y != 0)
+            {
+                if (_followHipConsole)
+                    scroll.ScrollToEnd();
+            }
+            else if (e.OffsetDelta.Y != 0)
+            {
+                _followHipConsole = scroll.Extent.Height - scroll.Viewport.Height - scroll.Offset.Y <= 1;
+            }
+        }
 
         private void ShowTargetSettings(object? sender, RoutedEventArgs e) =>
             ShowSettings(TargetSettings);

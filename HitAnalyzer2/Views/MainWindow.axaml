@@ -66,6 +66,35 @@
                     <TextBlock Foreground="{DynamicResource HitTextBrush}" FontSize="{DynamicResource ThemeStatusFontSize}" FontWeight="SemiBold" Text="{Binding ShootingSettings.SessionElapsedText}" />
                 </StackPanel>
             </Grid>
+            <Border Grid.Row="1" Grid.Column="1" Margin="12"
+                    IsVisible="{Binding #AppLink.IsVisible}" Background="{DynamicResource HipConsoleBackground}">
+                <Border.Resources>
+                    <ResourceDictionary>
+                        <ResourceDictionary.ThemeDictionaries>
+                            <ResourceDictionary x:Key="Light">
+                                <SolidColorBrush x:Key="HipConsoleBackground" Color="White" />
+                                <SolidColorBrush x:Key="HipConsoleForeground" Color="Black" />
+                            </ResourceDictionary>
+                            <ResourceDictionary x:Key="Dark">
+                                <SolidColorBrush x:Key="HipConsoleBackground" Color="Black" />
+                                <SolidColorBrush x:Key="HipConsoleForeground" Color="#53F77B" />
+                            </ResourceDictionary>
+                        </ResourceDictionary.ThemeDictionaries>
+                    </ResourceDictionary>
+                </Border.Resources>
+                <ScrollViewer x:Name="HipConsole" Padding="12" HorizontalScrollBarVisibility="Disabled"
+                              ScrollChanged="OnHipConsoleScrollChanged" AutomationProperties.Name="{DynamicResource L.AppLink.TrafficConsole}">
+                    <ItemsControl ItemsSource="{Binding AppLink.Traffic}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <SelectableTextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="13"
+                                                     FontFamily="Cascadia Mono,Consolas,DejaVu Sans Mono,monospace"
+                                                     Foreground="{DynamicResource HipConsoleForeground}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
             <Grid x:Name="AudioPreview" Grid.Row="1" Grid.Column="1" RowDefinitions="*,Auto" IsVisible="False">
                 <Image x:Name="AudioTargetPreview" Stretch="Uniform" />
                 <views:AimOverlay Aim="{Binding CameraPreview.AudioAim}"

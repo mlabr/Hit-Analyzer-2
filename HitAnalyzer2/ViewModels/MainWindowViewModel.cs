@@ -309,7 +309,7 @@ namespace HitAnalyzer2.ViewModels
             {
                 var appLink = AppLink.GetConfiguration();
                 _settings.SaveConfiguration(configuration with { AppLink = appLink }, weapon);
-                AppLink.ConfigureListener(appLink);
+                AppLink.ConfigureListener();
                 if (weapon is not null && WeaponSettings.SelectedWeapon is { } selected)
                     selected.Profile = weapon.Profile;
                 ConfigurationMessage = "Settings saved.";
