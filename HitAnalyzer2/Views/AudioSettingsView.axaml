@@ -4,8 +4,8 @@
              x:Class="HitAnalyzer2.Views.AudioSettingsView"
              x:DataType="vm:AudioSettingsViewModel">
     <StackPanel Spacing="8">
-        <CheckBox Content="{DynamicResource L.Audio.EnableAudio}" IsChecked="{Binding IsEnabled, Mode=TwoWay}" />
-        <TextBlock Text="{DynamicResource L.Audio.HitSoundEffect}" />
+        <CheckBox Content="{DynamicResource L.Audio.EnableAudio}" FontWeight="SemiBold" IsChecked="{Binding IsEnabled, Mode=TwoWay}" />
+        <TextBlock Text="{DynamicResource L.Audio.HitSoundEffect}" FontWeight="SemiBold" />
         <ComboBox HorizontalAlignment="Stretch"
                   AutomationProperties.Name="{DynamicResource L.Audio.HitSoundEffect}"
                   IsEnabled="{Binding IsEnabled}"
@@ -26,7 +26,7 @@
         </ComboBox>
         <StackPanel Spacing="4" IsEnabled="{Binding IsEnabled}">
             <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Text="{DynamicResource L.Audio.EffectVolume}" />
+                <TextBlock Text="{DynamicResource L.Audio.EffectVolume}" FontWeight="SemiBold" />
                 <TextBlock Grid.Column="1" Text="{Binding EffectVolume}" />
             </Grid>
             <Slider AutomationProperties.Name="{DynamicResource L.Audio.EffectVolume}" Minimum="0" Maximum="100"
@@ -34,18 +34,18 @@
                     Value="{Binding EffectVolume, Mode=TwoWay}" />
         </StackPanel>
         <StackPanel Spacing="4" IsEnabled="{Binding IsEnabled}">
-            <CheckBox Content="{DynamicResource L.Audio.SoundGuidedAiming}" IsChecked="{Binding IsSgaEnabled}" />
+            <CheckBox Content="{DynamicResource L.Audio.SoundGuidedAiming}" FontWeight="SemiBold" IsChecked="{Binding IsSgaEnabled}" />
             <StackPanel Spacing="4" IsEnabled="{Binding IsSgaEnabled}">
                 <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Text="{DynamicResource L.Audio.SgaVolume}" />
+                    <TextBlock Text="{DynamicResource L.Audio.SgaVolume}" FontWeight="SemiBold" />
                     <TextBlock Grid.Column="1" Text="{Binding SgaVolume}" />
                 </Grid>
                 <Slider AutomationProperties.Name="{DynamicResource L.Audio.SgaVolume}" Minimum="0" Maximum="100"
                         TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                         Value="{Binding SgaVolume, Mode=TwoWay}" />
-                <CheckBox Content="{DynamicResource L.Audio.StereoGuidance}" IsChecked="{Binding IsSgaStereo}" />
+                <CheckBox Content="{DynamicResource L.Audio.StereoGuidance}" FontWeight="SemiBold" IsChecked="{Binding IsSgaStereo}" />
                 <StackPanel Orientation="Horizontal" Spacing="8" IsEnabled="{Binding IsSgaStereo}">
-                    <TextBlock Text="{DynamicResource L.Audio.FocusOn}" VerticalAlignment="Center" />
+                    <TextBlock Text="{DynamicResource L.Audio.FocusOn}" FontWeight="SemiBold" VerticalAlignment="Center" />
                     <ComboBox AutomationProperties.Name="{DynamicResource L.Audio.FocusOn}"
                               SelectedIndex="{Binding SgaFocusIndex, Mode=TwoWay}">
                         <ComboBoxItem Content="{DynamicResource L.Audio.Target}" />

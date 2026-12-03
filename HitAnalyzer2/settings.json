@@ -53,7 +53,7 @@
     }
   },
   "Audio": {
-    "IsEnabled": true,
+    "IsEnabled": false,
     "Effect": "HitOnly",
     "EffectVolume": 50,
     "SGA": {
