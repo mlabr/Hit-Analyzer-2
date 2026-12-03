@@ -19,27 +19,29 @@
     </UserControl.Styles>
 
     <StackPanel Spacing="4">
-        <TextBlock Text="{DynamicResource L.Detection.DetectionType}" FontWeight="SemiBold" />
-        <ComboBox HorizontalAlignment="Stretch"
-                  AutomationProperties.Name="{DynamicResource L.Detection.DetectionMethod}"
-                  ItemsSource="{Binding Methods}"
-                  SelectedItem="{Binding SelectedMethod, Mode=TwoWay}">
-            <ComboBox.ItemTemplate>
-                <DataTemplate x:CompileBindings="False">
-                    <TextBlock>
-                        <TextBlock.Text>
-                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                                <Binding Path="." />
-                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
-                            </MultiBinding>
-                        </TextBlock.Text>
-                    </TextBlock>
-                </DataTemplate>
-            </ComboBox.ItemTemplate>
-        </ComboBox>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+            <TextBlock Text="{DynamicResource L.Detection.DetectionType}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                      AutomationProperties.Name="{DynamicResource L.Detection.DetectionMethod}"
+                      ItemsSource="{Binding Methods}"
+                      SelectedItem="{Binding SelectedMethod, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:CompileBindings="False">
+                        <TextBlock>
+                            <TextBlock.Text>
+                                <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
+                                    <Binding Path="." />
+                                    <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
 
         <Grid Classes="detectionAdjustment" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="6" RowSpacing="4">
-            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Sensitivity}" />
+            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Sensitivity}" FontWeight="SemiBold" />
             <Slider Grid.Row="1" Minimum="1" Maximum="99" TickFrequency="1" SmallChange="1"
                     IsSnapToTickEnabled="True" VerticalAlignment="Center"
                     Value="{Binding DetectionSensitivity, Mode=TwoWay}"
@@ -51,7 +53,7 @@
                            AutomationProperties.Name="{DynamicResource L.Detection.ManualSensitivityInput}" />
         </Grid>
         <Grid Classes="detectionAdjustment" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="6" RowSpacing="4">
-            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Brightness}" />
+            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Brightness}" FontWeight="SemiBold" />
             <Slider Grid.Row="1"
                     Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                     Value="{Binding BrightnessPercent, Mode=TwoWay}"
@@ -63,7 +65,7 @@
                            AutomationProperties.Name="{DynamicResource L.Detection.ManualBrightnessInput}" />
         </Grid>
         <Grid Classes="detectionAdjustment" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="6" RowSpacing="4">
-            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Contrast}" />
+            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Contrast}" FontWeight="SemiBold" />
             <Slider Grid.Row="1"
                     Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                     Value="{Binding ContrastPercent, Mode=TwoWay}"
@@ -75,7 +77,7 @@
                            AutomationProperties.Name="{DynamicResource L.Detection.ManualContrastInput}" />
         </Grid>
         <Grid Classes="detectionAdjustment" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="6" RowSpacing="4">
-            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Saturation}" />
+            <TextBlock Grid.ColumnSpan="2" Text="{DynamicResource L.Detection.Saturation}" FontWeight="SemiBold" />
             <Slider Grid.Row="1"
                     Minimum="0" Maximum="100" TickFrequency="1" SmallChange="1" IsSnapToTickEnabled="True"
                     Value="{Binding SaturationPercent, Mode=TwoWay}"
@@ -86,8 +88,8 @@
                            Value="{Binding SaturationPercent, Mode=TwoWay}"
                            AutomationProperties.Name="{DynamicResource L.Detection.ManualSaturationInput}" />
         </Grid>
-        <CheckBox Content="{DynamicResource L.Detection.ShowFlares}" IsChecked="{Binding ShowFlares, Mode=TwoWay}" />
-        <CheckBox Content="{DynamicResource L.Detection.ShowAllowedArea}" IsChecked="{Binding ShowAllowedArea, Mode=TwoWay}" />
+        <CheckBox Content="{DynamicResource L.Detection.ShowFlares}" FontWeight="SemiBold" IsChecked="{Binding ShowFlares, Mode=TwoWay}" />
+        <CheckBox Content="{DynamicResource L.Detection.ShowAllowedArea}" FontWeight="SemiBold" IsChecked="{Binding ShowAllowedArea, Mode=TwoWay}" />
         <Button Content="{DynamicResource L.Common.Save}"
                 ToolTip.Tip="{DynamicResource L.Common.SaveTooltip}"
                 Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />

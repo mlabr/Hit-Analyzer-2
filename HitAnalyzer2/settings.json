@@ -78,7 +78,7 @@
     "ContrastPercent": 54,
     "SaturationPercent": 0,
     "MinimumHitAreaPixels": null,
-    "ShowFlares": true,
+    "ShowFlares": false,
     "ShowAllowedArea": false,
     "ShowTargetPreview": true,
     "VerticalForbiddenZoneSize": 50,
