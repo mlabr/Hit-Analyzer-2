@@ -14,7 +14,6 @@ namespace HitAnalyzer2.ViewModels
         private readonly RecordingService _recording;
         private readonly Action _saveConfiguration;
         private readonly DispatcherTimer _sessionDisplayTimer = new() { Interval = TimeSpan.FromSeconds(1) };
-        private readonly DispatcherTimer _sessionCompleteTimer = new() { Interval = TimeSpan.FromSeconds(1.5) };
         private decimal _realDistanceMeters;
         private decimal _simulatedDistanceMeters;
 
@@ -145,14 +144,8 @@ namespace HitAnalyzer2.ViewModels
         }
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(IsSessionComplete))]
         [NotifyPropertyChangedFor(nameof(ShowScoredSessionResults))]
-        private string? sessionCompletionReason;
-
-        [ObservableProperty]
-        private bool isSessionCompleteOverlayVisible;
-
-        public bool IsSessionComplete => SessionCompletionReason is not null;
+        private bool isSessionComplete;
         public bool ShowScoredSessionResults => IsSessionComplete && !IsMonoscope;
 
         public string SessionElapsedText
@@ -200,11 +193,6 @@ namespace HitAnalyzer2.ViewModels
             recording.HitCountChanged += RefreshHitStatistics;
             shootingSession.MonoscopeHitCountChanged += RefreshHitStatistics;
             _sessionDisplayTimer.Tick += (_, _) => OnPropertyChanged(nameof(SessionElapsedText));
-            _sessionCompleteTimer.Tick += (_, _) =>
-            {
-                _sessionCompleteTimer.Stop();
-                IsSessionCompleteOverlayVisible = false;
-            };
             shootingSession.SessionStatusChanged += () => Dispatcher.UIThread.Post(RefreshSessionStatus);
         }
 
@@ -263,21 +251,7 @@ namespace HitAnalyzer2.ViewModels
             else
                 _sessionDisplayTimer.Stop();
 
-            var reason = status.EndReason switch
-            {
-                ShootingSessionService.SessionEndReason.TimeLimit => "Time limit reached",
-                ShootingSessionService.SessionEndReason.HitLimit => "Hit limit reached",
-                ShootingSessionService.SessionEndReason.Manual => "Session ended manually",
-                _ => null
-            };
-            if (reason != SessionCompletionReason)
-            {
-                SessionCompletionReason = reason;
-                _sessionCompleteTimer.Stop();
-                IsSessionCompleteOverlayVisible = reason is not null;
-                if (IsSessionCompleteOverlayVisible)
-                    _sessionCompleteTimer.Start();
-            }
+            IsSessionComplete = status.EndReason.HasValue;
 
             StartSessionCommand.NotifyCanExecuteChanged();
             EndSessionCommand.NotifyCanExecuteChanged();

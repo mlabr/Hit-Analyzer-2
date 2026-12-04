@@ -54,8 +54,8 @@
         </Grid>
         <Border Padding="0,4">
             <StackPanel Spacing="4"
-                        DataContext="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).CameraPreview}"
-                        x:DataType="vm:CameraPreviewViewModel">
+                        DataContext="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext)}"
+                        x:DataType="vm:MainWindowViewModel">
                 <StackPanel.Styles>
                     <Style Selector="Ellipse.ReadinessIndicator">
                         <Setter Property="Fill" Value="{DynamicResource DetectionWaitingBrush}" />
@@ -66,19 +66,26 @@
                     <Style Selector="Ellipse.ReadinessIndicator.tracking">
                         <Setter Property="Fill" Value="{DynamicResource DetectionTrackingBrush}" />
                     </Style>
+                    <Style Selector="Ellipse.ReadinessIndicator.ended">
+                        <Setter Property="Fill" Value="{DynamicResource AccentTextBrush}" />
+                    </Style>
                 </StackPanel.Styles>
                 <Grid ColumnDefinitions="19*,42*,19*">
                     <Ellipse Grid.Column="1" Height="{Binding $self.Bounds.Width}" Classes="ReadinessIndicator"
-                             Classes.ready="{Binding IsDetectionReady}" Classes.tracking="{Binding IsDetectionTracking}" />
+                             Classes.ready="{Binding CameraPreview.IsDetectionReady}"
+                             Classes.tracking="{Binding CameraPreview.IsDetectionTracking}"
+                             Classes.ended="{Binding ShootingSettings.IsSessionComplete}" />
                 </Grid>
-                <TextBlock HorizontalAlignment="Center">
+                <TextBlock HorizontalAlignment="Center" IsVisible="{Binding !ShootingSettings.IsSessionComplete}">
                     <TextBlock.Text>
                         <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                            <Binding Path="DetectionReadiness" />
+                            <Binding Path="CameraPreview.DetectionReadiness" />
                             <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
                         </MultiBinding>
                     </TextBlock.Text>
                 </TextBlock>
+                <TextBlock HorizontalAlignment="Center" IsVisible="{Binding ShootingSettings.IsSessionComplete}"
+                           Text="{DynamicResource L.MainWindow.SessionComplete}" />
             </StackPanel>
         </Border>
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">

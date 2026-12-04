@@ -1,11 +1,11 @@
 {
-  "Language": "en",
+  "Language": "cs",
   "Theme": "System",
   "Shooting": {
     "Shooter": "Tuxer",
-    "IsHitLimitEnable": true,
+    "IsHitLimitEnable": false,
     "HitLimit": 5,
-    "IsTimeLimitEnable": false,
+    "IsTimeLimitEnable": true,
     "Countdown": true,
     "ShowSmallestHitGroup": true,
     "TimeLimitSeconds": 10,

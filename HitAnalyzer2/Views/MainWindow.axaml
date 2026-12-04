@@ -217,27 +217,13 @@
                         </Border>
                     </WrapPanel>
                     <Viewbox x:Name="SessionStartCountdown" Stretch="Uniform"
+                             IsVisible="{Binding ShootingSettings.IsStartCountdownVisible}"
                              HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <Viewbox.IsVisible>
-                            <MultiBinding Converter="{x:Static BoolConverters.Or}">
-                                <Binding Path="ShootingSettings.IsStartCountdownVisible" />
-                                <Binding Path="ShootingSettings.IsSessionCompleteOverlayVisible" />
-                            </MultiBinding>
-                        </Viewbox.IsVisible>
                         <Grid Width="160" Height="160">
-                            <Grid IsVisible="{Binding ShootingSettings.IsStartCountdownVisible}">
-                                <Border Background="{DynamicResource PanelBrush}" Opacity="0.85" />
-                                <TextBlock Foreground="{DynamicResource AccentTextBrush}"
-                                           FontSize="128" FontWeight="Bold"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding ShootingSettings.StartCountdown}" />
-                            </Grid>
-                            <Grid IsVisible="{Binding ShootingSettings.IsSessionCompleteOverlayVisible}">
-                                <Border Background="{DynamicResource PanelBrush}" Opacity="0.85" />
-                                <StackPanel Margin="8" Spacing="4" VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource L.MainWindow.SessionComplete}" TextAlignment="Center" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource AccentTextBrush}" FontSize="{DynamicResource ThemeResultFontSize}" FontWeight="Bold" />
-                                </StackPanel>
-                            </Grid>
+                            <Border Background="{DynamicResource PanelBrush}" Opacity="0.85" />
+                            <TextBlock Foreground="{DynamicResource AccentTextBrush}"
+                                       FontSize="128" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding ShootingSettings.StartCountdown}" />
                         </Grid>
                     </Viewbox>
                 </Grid>
