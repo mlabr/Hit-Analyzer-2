@@ -10,6 +10,15 @@ namespace HitAnalyzer2
 {
     internal sealed record AppSettings
     {
+        internal static AppSettings CreateDefaults() => new()
+        {
+            SelectedWeapon = new SavedWeaponProfile("weapon1.json", new WeaponProfileModel
+            {
+                Type = "ha_weapon",
+                Name = "weapon1"
+            })
+        };
+
         public string Language { get; init; } = "en";
         public string Theme { get; init; } = "System";
         public ShootingSettings Shooting { get; init; } = new();

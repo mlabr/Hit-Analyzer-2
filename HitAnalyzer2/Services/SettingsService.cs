@@ -195,7 +195,7 @@ namespace HitAnalyzer2
         {
             try
             {
-                Write(_current, overwrite: false);
+                Write(AppSettings.CreateDefaults(), overwrite: false);
             }
             catch (IOException) when (File.Exists(_path))
             {
