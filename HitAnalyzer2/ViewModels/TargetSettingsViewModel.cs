@@ -12,14 +12,16 @@ namespace HitAnalyzer2.ViewModels
 {
     public sealed class TargetOption
     {
-        internal TargetOption(string fileName, TargetModel target)
+        internal TargetOption(string fileName, TargetModel target, TargetProfile profile)
         {
             FileName = fileName;
             Target = target;
+            Profile = profile;
         }
 
         internal string FileName { get; }
         internal TargetModel Target { get; }
+        internal TargetProfile Profile { get; }
         public string? Name => Target.TargetName;
         public string Label => $"{Name} ({Path.GetFileNameWithoutExtension(FileName)})";
     }
@@ -51,6 +53,7 @@ namespace HitAnalyzer2.ViewModels
         internal TargetSettings GetConfiguration() => new()
         {
             SelectedTargetFileName = SelectedTarget?.FileName,
+            SelectedTargetProfile = SelectedTarget?.Profile,
             CalibrationZoom = 2 << CalibrationZoomIndex,
             RealDistanceMeters = _shootingSettings!.RealDistanceMeters,
             SimulatedDistanceMeters = _shootingSettings.SimulatedDistanceMeters,
@@ -86,9 +89,9 @@ namespace HitAnalyzer2.ViewModels
             _calibration = calibration;
             _calibrationZoomIndex = settings.CalibrationZoom switch { 4 => 1, 8 => 2, _ => 0 };
             Targets = repository.LoadTargets(out var loadError)
-                .Select(item => new TargetOption(item.FileName, item.Target)).ToList().AsReadOnly();
+                .Select(item => new TargetOption(item.FileName, item.Target, item.Profile)).ToList().AsReadOnly();
             LoadMessage = loadError ?? (Targets.Count == 0 ? "No targets found in Data/Targets." : null);
-            selectedTarget = FindTarget(selectedFileName) ?? FindTarget("air_rifle_cz.json") ?? Targets.FirstOrDefault();
+            selectedTarget = FindTarget(selectedFileName) ?? FindTarget(TargetProfile.DefaultFileName) ?? Targets.FirstOrDefault();
             if (selectedTarget is { } initialTarget)
                 _calibration.SetTarget(initialTarget.Target);
             _calibration.CalibrationGeometryChanged += RefreshScale;

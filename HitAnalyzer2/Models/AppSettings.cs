@@ -1,6 +1,7 @@
 using HitAnalyzer2.Services.Shooting;
 using HitAnalyzer2.Models;
 using HitAnalyzer2.Services.Video;
+using HitAnalyzer2.Repository;
 using OpenCvSharp;
 using System;
 using System.Text.Json;
@@ -12,6 +13,11 @@ namespace HitAnalyzer2
     {
         internal static AppSettings CreateDefaults() => new()
         {
+            Target = new TargetSettings
+            {
+                SelectedTargetFileName = TargetProfile.DefaultFileName,
+                SelectedTargetProfile = TargetFileRepository.LoadDefaultProfile()
+            },
             SelectedWeapon = new SavedWeaponProfile("weapon1.json", new WeaponProfileModel
             {
                 Type = "ha_weapon",
@@ -81,6 +87,8 @@ namespace HitAnalyzer2
     {
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? SelectedTargetFileName { get; init; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public TargetProfile? SelectedTargetProfile { get; init; }
         public int CalibrationZoom { get; init; } = 2;
         public decimal RealDistanceMeters { get; init; } = 5;
         public decimal SimulatedDistanceMeters { get; init; } = 10;

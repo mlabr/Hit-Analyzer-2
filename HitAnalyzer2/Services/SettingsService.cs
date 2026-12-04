@@ -1,4 +1,5 @@
 using HitAnalyzer2.Models;
+using HitAnalyzer2.Enums;
 using HitAnalyzer2.Repository;
 using OpenCvSharp;
 using System;
@@ -24,6 +25,7 @@ namespace HitAnalyzer2
                 new JsonStringEnumConverter<FlipMode>(),
                 new JsonStringEnumConverter<DetectionMethod>(),
                 new TriggerTypeJsonConverter(),
+                new JsonStringEnumConverter<TargetTypeEnum>(),
                 new JsonStringEnumConverter<AudioEffectMode>()
             }
         };
@@ -46,7 +48,7 @@ namespace HitAnalyzer2
         private readonly object _saveGate = new();
         private volatile AppSettings _current = new();
 
-        public SettingsService(string path, WeaponFileRepository weaponProfiles)
+        public SettingsService(string path, WeaponFileRepository weaponProfiles, TargetFileRepository targetProfiles)
         {
             _path = path;
             _weaponProfiles = weaponProfiles;
@@ -151,6 +153,16 @@ namespace HitAnalyzer2
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
             {
                 LoadError = $"Could not restore the saved weapon profile. {ex.Message}";
+            }
+
+            try
+            {
+                if (_current.Target is { SelectedTargetFileName: { } fileName, SelectedTargetProfile: { } profile })
+                    targetProfiles.RestoreMissingProfile(fileName, profile);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+            {
+                LoadError ??= $"Could not restore the saved target profile. {ex.Message}";
             }
         }
 

@@ -29,7 +29,8 @@ namespace HitAnalyzer2
             {
                 var weaponsDirectory = Path.Combine(AppContext.BaseDirectory, "Data", "Weapons");
                 var weaponProfiles = new WeaponFileRepository(weaponsDirectory);
-                var settings = new SettingsService(GetSettingsPath(AppContext.BaseDirectory), weaponProfiles);
+                var targetFiles = new TargetFileRepository(Path.Combine(AppContext.BaseDirectory, "Data", "Targets"));
+                var settings = new SettingsService(GetSettingsPath(AppContext.BaseDirectory), weaponProfiles, targetFiles);
                 Services.Localization.LocalizationService.Current.Initialize(settings);
                 ApplyTheme(settings.Current.Theme);
                 var detection = settings.Current.Detection;
@@ -44,7 +45,6 @@ namespace HitAnalyzer2
                 var aimPositionHandler = new AimPositionHandler(settings.Current.Shooting);
                 var weaponHandler = new WeaponHandler(settings.InitialWeapon);
                 var cameraCalibration = new TargetCalibrationService(settings.Current.Target.Calibration);
-                var targetFiles = new TargetFileRepository(Path.Combine(AppContext.BaseDirectory, "Data", "Targets"));
                 var targetSettings = new TargetSettingsViewModel(targetFiles, cameraCalibration,
                     settings.Current.Target.SelectedTargetFileName, settings.Current.Target);
                 var recording = new RecordingService(cameraCalibration);

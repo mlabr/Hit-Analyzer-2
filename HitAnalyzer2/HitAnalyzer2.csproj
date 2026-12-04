@@ -21,6 +21,7 @@
     <None Include="..\LICENSE.txt" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="Data\Languages\*.json" />
     <EmbeddedResource Include="Data\Themes\*.json" />
+    <EmbeddedResource Include="Data\Targets\air_rifle_cz.json" />
     <None Update="Data\Themes\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="Data\Languages\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="settings.json" CopyToPublishDirectory="PreserveNewest" />
