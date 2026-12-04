@@ -24,6 +24,19 @@
     "ApplicationSid": "Application SID",
     "SendTestMessage": "Send test message"
   },
+  "Tooltips": {
+    "EndSession": "End the current session and export its results automatically.",
+    "ResetShooting": "Clear hits and aim paths. Results from a running session are discarded.",
+    "ResetCalibration": "Restore the default calibration guide and clear recorded hits.",
+    "ToCenter": "Adjust the offset to align the last hit with the target center.",
+    "ResetOffset": "Reset the horizontal and vertical offsets to zero.",
+    "OffsetLeft": "Move the offset one pixel left. Hold to repeat.",
+    "OffsetRight": "Move the offset one pixel right. Hold to repeat.",
+    "OffsetUp": "Move the offset one pixel up. Hold to repeat.",
+    "OffsetDown": "Move the offset one pixel down. Hold to repeat.",
+    "SendTest": "Send a HIP test message to the destination IP address and port. Check the console for the result.",
+    "ClearConsole": "Clear the console history. Incoming messages continue to be logged."
+  },
   "Common": {
     "Save": "Save",
     "SaveTooltip": "Save all settings to the configuration file.",

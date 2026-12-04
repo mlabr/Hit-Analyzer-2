@@ -50,7 +50,7 @@
                   IsEnabled="{Binding CanUseCountdown}" />
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
             <Button Content="{DynamicResource L.Shooting.StartSession}" Command="{Binding StartSessionCommand}" HorizontalAlignment="Left" />
-            <Button Grid.Column="1" Content="{DynamicResource L.Shooting.EndSession}" Command="{Binding EndSessionCommand}" />
+            <Button ToolTip.Tip="{DynamicResource L.Tooltips.EndSession}" Grid.Column="1" Content="{DynamicResource L.Shooting.EndSession}" Command="{Binding EndSessionCommand}" />
         </Grid>
         <Border Padding="0,4">
             <StackPanel Spacing="4"
@@ -85,7 +85,7 @@
             <Button Content="{DynamicResource L.Common.Save}" HorizontalAlignment="Left"
                     ToolTip.Tip="{DynamicResource L.Common.SaveTooltip}"
                     Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
-            <Button Grid.Column="1" Content="{DynamicResource L.Common.Reset}" Command="{Binding ResetCommand}"
+            <Button ToolTip.Tip="{DynamicResource L.Tooltips.ResetShooting}" Grid.Column="1" Content="{DynamicResource L.Common.Reset}" Command="{Binding ResetCommand}"
                     HorizontalAlignment="Right" />
         </Grid>
     </StackPanel>

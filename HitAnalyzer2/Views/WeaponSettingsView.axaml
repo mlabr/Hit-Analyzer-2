@@ -45,9 +45,9 @@
             <Grid RowDefinitions="Auto,Auto" RowSpacing="4" ColumnDefinitions="Auto,32,Auto,Auto,Auto,*" ColumnSpacing="4">
                 <TextBlock Text="X" VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding OffsetX}" />
-                <RepeatButton Grid.Column="2" Classes="settingsButton" Content="←" Command="{Binding NudgeOffsetCommand}" CommandParameter="Left"
+                <RepeatButton ToolTip.Tip="{DynamicResource L.Tooltips.OffsetLeft}" Grid.Column="2" Classes="settingsButton" Content="←" Command="{Binding NudgeOffsetCommand}" CommandParameter="Left"
                               AutomationProperties.Name="{DynamicResource L.Weapon.MoveOffsetLeftOnePixel}" />
-                <RepeatButton Grid.Column="3" Classes="settingsButton" Content="→" Command="{Binding NudgeOffsetCommand}" CommandParameter="Right"
+                <RepeatButton ToolTip.Tip="{DynamicResource L.Tooltips.OffsetRight}" Grid.Column="3" Classes="settingsButton" Content="→" Command="{Binding NudgeOffsetCommand}" CommandParameter="Right"
                               AutomationProperties.Name="{DynamicResource L.Weapon.MoveOffsetRightOnePixel}" />
                 <TextBlock Grid.Column="4" VerticalAlignment="Center"
                            HorizontalAlignment="Right" AutomationProperties.Name="{DynamicResource L.Weapon.TotalHorizontalOffsetInMillimeters}" Text="{Binding OffsetXMmText}" />
@@ -55,9 +55,9 @@
                            Text="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TargetSettings.OffsetStepText}" />
                 <TextBlock Grid.Row="1" Text="Y" VerticalAlignment="Center" />
                 <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Text="{Binding DisplayOffsetY}" />
-                <RepeatButton Grid.Row="1" Grid.Column="2" Classes="settingsButton" Content="↑" Command="{Binding NudgeOffsetCommand}" CommandParameter="Up"
+                <RepeatButton ToolTip.Tip="{DynamicResource L.Tooltips.OffsetUp}" Grid.Row="1" Grid.Column="2" Classes="settingsButton" Content="↑" Command="{Binding NudgeOffsetCommand}" CommandParameter="Up"
                               AutomationProperties.Name="{DynamicResource L.Weapon.MoveOffsetUpOnePixel}" />
-                <RepeatButton Grid.Row="1" Grid.Column="3" Classes="settingsButton" Content="↓" Command="{Binding NudgeOffsetCommand}" CommandParameter="Down"
+                <RepeatButton ToolTip.Tip="{DynamicResource L.Tooltips.OffsetDown}" Grid.Row="1" Grid.Column="3" Classes="settingsButton" Content="↓" Command="{Binding NudgeOffsetCommand}" CommandParameter="Down"
                               AutomationProperties.Name="{DynamicResource L.Weapon.MoveOffsetDownOnePixel}" />
                 <TextBlock Grid.Row="1" Grid.Column="4" VerticalAlignment="Center"
                            HorizontalAlignment="Right" AutomationProperties.Name="{DynamicResource L.Weapon.TotalVerticalOffsetInMillimeters}" Text="{Binding OffsetYMmText}" />
@@ -75,8 +75,8 @@
             </Grid>
             <views:CalibrationZoomView x:Name="OffsetZoomPreview" Height="180" IsHitTestVisible="False" />
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                <Button Content="{DynamicResource L.Weapon.ToCenter}" Command="{Binding ToCenterCommand}" HorizontalAlignment="Left" />
-                <Button Grid.Column="1" Content="{DynamicResource L.Common.Reset}" Command="{Binding ResetOffsetCommand}"
+                <Button ToolTip.Tip="{DynamicResource L.Tooltips.ToCenter}" Content="{DynamicResource L.Weapon.ToCenter}" Command="{Binding ToCenterCommand}" HorizontalAlignment="Left" />
+                <Button ToolTip.Tip="{DynamicResource L.Tooltips.ResetOffset}" Grid.Column="1" Content="{DynamicResource L.Common.Reset}" Command="{Binding ResetOffsetCommand}"
                         AutomationProperties.Name="{DynamicResource L.Weapon.ResetWeaponOffset}" HorizontalAlignment="Right" />
             </Grid>
             <Button Content="{DynamicResource L.Common.Save}"

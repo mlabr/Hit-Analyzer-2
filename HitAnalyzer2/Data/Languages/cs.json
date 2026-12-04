@@ -24,6 +24,19 @@
     "ApplicationSid": "SID aplikace",
     "SendTestMessage": "Odeslat zkušební zprávu"
   },
+  "Tooltips": {
+    "EndSession": "Ukončí běžící relaci a automaticky vyexportuje výsledky.",
+    "ResetShooting": "Vymaže zásahy a stopy míření. Výsledky rozběhnuté relace se zahodí.",
+    "ResetCalibration": "Vrátí kalibrační obrazec do výchozí polohy a vymaže zaznamenané zásahy.",
+    "ToCenter": "Upraví korekci tak, aby poslední zásah ležel ve středu terče.",
+    "ResetOffset": "Vynuluje vodorovnou i svislou korekci.",
+    "OffsetLeft": "Posune korekci o jeden pixel doleva. Podržením se posun opakuje.",
+    "OffsetRight": "Posune korekci o jeden pixel doprava. Podržením se posun opakuje.",
+    "OffsetUp": "Posune korekci o jeden pixel nahoru. Podržením se posun opakuje.",
+    "OffsetDown": "Posune korekci o jeden pixel dolů. Podržením se posun opakuje.",
+    "SendTest": "Odešle test HIP na zadanou cílovou IP adresu a port. Výsledek uvidíte v konzoli.",
+    "ClearConsole": "Vymaže historii konzole. Příjem zpráv pokračuje."
+  },
   "Common": {
     "Save": "Uložit",
     "SaveTooltip": "Uložit všechna nastavení do konfiguračního souboru.",

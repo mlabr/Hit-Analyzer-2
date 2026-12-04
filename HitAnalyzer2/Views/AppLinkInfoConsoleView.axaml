@@ -31,13 +31,13 @@
             <TextBox Grid.Row="5" Grid.Column="1" Margin="0,8,0,0" Text="{Binding Sid}" MaxLength="8"
                      AutomationProperties.Name="{DynamicResource L.AppLink.ApplicationSid}" />
         </Grid>
-        <Button Content="{DynamicResource L.AppLink.SendTestMessage}" Margin="0,8,0,0"
+        <Button ToolTip.Tip="{DynamicResource L.Tooltips.SendTest}" Content="{DynamicResource L.AppLink.SendTestMessage}" Margin="0,8,0,0"
                 Command="{Binding SendTestCommand}" IsEnabled="{Binding IsEnabled}" />
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
             <Button Content="{DynamicResource L.Common.Save}" HorizontalAlignment="Left"
                     ToolTip.Tip="{DynamicResource L.Common.SaveTooltip}"
                     Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
-            <Button Grid.Column="1" Content="{DynamicResource L.AppLink.ClearConsole}" Command="{Binding ClearConsoleCommand}" />
+            <Button ToolTip.Tip="{DynamicResource L.Tooltips.ClearConsole}" Grid.Column="1" Content="{DynamicResource L.AppLink.ClearConsole}" Command="{Binding ClearConsoleCommand}" />
         </Grid>
     </StackPanel>
 </UserControl>

@@ -71,7 +71,7 @@
             <Button Content="{DynamicResource L.Common.Save}" HorizontalAlignment="Left"
                     ToolTip.Tip="{DynamicResource L.Common.SaveTooltip}"
                     Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SaveConfigurationCommand}" />
-            <Button x:Name="ResetCalibrationButton" Grid.Column="1" Content="{DynamicResource L.Common.Reset}"
+            <Button ToolTip.Tip="{DynamicResource L.Tooltips.ResetCalibration}" x:Name="ResetCalibrationButton" Grid.Column="1" Content="{DynamicResource L.Common.Reset}"
                     HorizontalAlignment="Right" IsEnabled="False" />
         </Grid>
     </StackPanel>
