@@ -180,6 +180,7 @@
     "Mpi0": "Střední bod zásahu {0}",
     "Fps0": "FPS {0}",
     "CouldNotExportSession0": "Nepodařilo se exportovat střelbu. {0}",
+    "ShootlogSavedTo": "Shotlog uložen do {0}",
     "CouldNotLoadWeaponProfiles0": "Nepodařilo se načíst profily zbraní. {0}",
     "CouldNotLoadWeaponProfile0": "Nepodařilo se načíst profil zbraně {0}.",
     "UdpTestMessageSentCheckTheReceivingApplication": "Zkušební UDP zpráva odeslána. Zkontrolujte přijímající aplikaci.",

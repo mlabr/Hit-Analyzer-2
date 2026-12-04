@@ -192,6 +192,13 @@ namespace HitAnalyzer2.Services.Shooting
             return true;
         }
 
+        internal bool IsCurrentCompletedSession(CompletedSession session)
+        {
+            lock (_hitGate)
+                return _sessionEndedAt.HasValue && _sessionStartedAt is { } startedAt &&
+                    Stopwatch.GetElapsedTime(appStartedTimestampMs, startedAt) == session.HitTimeOrigin;
+        }
+
         internal void EndSessionManually()
         {
             lock (_hitGate)

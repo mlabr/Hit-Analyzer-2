@@ -53,7 +53,7 @@ namespace HitAnalyzer2.ViewModels
         [ObservableProperty]
         private string? configurationMessage;
         [ObservableProperty]
-        private string? exportError;
+        private string? exportStatus;
         [ObservableProperty]
         private Bitmap? sessionResultsImage;
         [ObservableProperty]
@@ -121,6 +121,9 @@ namespace HitAnalyzer2.ViewModels
             CameraSettings = new CameraSettingsViewModel(settings, captureSession, cameraCalibration);
             ShootingSettings.PropertyChanged += (_, e) =>
             {
+                if (e.PropertyName == nameof(ShootingSettingsViewModel.IsSessionComplete) && !ShootingSettings.IsSessionComplete)
+                    ExportStatus = null;
+
                 if (e.PropertyName is nameof(ShootingSettingsViewModel.IsSessionComplete) or
                     nameof(ShootingSettingsViewModel.ShowSmallestHitGroup))
                     RefreshSessionResults();
@@ -129,15 +132,22 @@ namespace HitAnalyzer2.ViewModels
 
         private void ExportSession(ShootingSessionService.CompletedSession session)
         {
+            string status;
             try
             {
-                ShootLogExportService.Export(session);
-                Dispatcher.UIThread.Post(() => ExportError = null);
+                var path = ShootLogExportService.Export(session);
+                status = $"Shootlog saved to {Path.GetRelativePath(AppContext.BaseDirectory, path)}";
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
             {
-                Dispatcher.UIThread.Post(() => ExportError = $"Could not export session. {ex.Message}");
+                status = $"Could not export session. {ex.Message}";
             }
+
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_shootingSession.IsCurrentCompletedSession(session))
+                    ExportStatus = status;
+            });
         }
 
         internal void RefreshSessionResults()

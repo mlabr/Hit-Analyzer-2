@@ -180,6 +180,7 @@
     "Mpi0": "MPI {0}",
     "Fps0": "FPS {0}",
     "CouldNotExportSession0": "Could not export session. {0}",
+    "ShootlogSavedTo": "Shootlog saved to {0}",
     "CouldNotLoadWeaponProfiles0": "Could not load weapon profiles. {0}",
     "CouldNotLoadWeaponProfile0": "Could not load weapon profile {0}.",
     "UdpTestMessageSentCheckTheReceivingApplication": "UDP test message sent. Check the receiving application.",

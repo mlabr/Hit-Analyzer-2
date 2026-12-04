@@ -41,21 +41,11 @@
             <Grid x:Name="SessionElapsed" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8"
                   Margin="12,0" IsHitTestVisible="False">
                 <StackPanel VerticalAlignment="Center" IsVisible="{Binding ShootingSettings.IsSessionComplete}">
-                    <TextBlock Text="{DynamicResource L.MainWindow.SessionComplete}" FontWeight="SemiBold"
-                               Foreground="{DynamicResource AccentTextBrush}" />
-                    <TextBlock TextWrapping="Wrap">
-                        <TextBlock.Text>
-                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                                <Binding Path="ShootingSettings.SessionCompletionReason" />
-                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
-                            </MultiBinding>
-                        </TextBlock.Text>
-                    </TextBlock>
                     <TextBlock TextWrapping="Wrap"
-                               IsVisible="{Binding ExportError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                               IsVisible="{Binding ExportStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                         <TextBlock.Text>
                             <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                                <Binding Path="ExportError" />
+                                <Binding Path="ExportStatus" />
                                 <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
                             </MultiBinding>
                         </TextBlock.Text>
@@ -246,14 +236,6 @@
                                 <StackPanel Margin="8" Spacing="4" VerticalAlignment="Center">
                                     <TextBlock Text="{DynamicResource L.MainWindow.SessionComplete}" TextAlignment="Center" TextWrapping="Wrap"
                                                Foreground="{DynamicResource AccentTextBrush}" FontSize="{DynamicResource ThemeResultFontSize}" FontWeight="Bold" />
-                                    <TextBlock TextAlignment="Center" TextWrapping="Wrap" FontSize="{DynamicResource ThemeCaptionFontSize}">
-                                        <TextBlock.Text>
-                                            <MultiBinding Converter="{x:Static loc:LocalizedTextConverter.Instance}">
-                                                <Binding Path="ShootingSettings.SessionCompletionReason" />
-                                                <Binding Source="{x:Static loc:LocalizationService.Current}" Path="SelectedLanguage" />
-                                            </MultiBinding>
-                                        </TextBlock.Text>
-                                    </TextBlock>
                                 </StackPanel>
                             </Grid>
                         </Grid>

@@ -35,30 +35,30 @@
     "Calibration": {
       "Corners": {
         "TopLeft": {
-          "X": 0.2000,
-          "Y": 0.1000
+          "X": 0.2891,
+          "Y": 0.2625
         },
         "TopRight": {
-          "X": 0.8000,
-          "Y": 0.1000
+          "X": 0.6969,
+          "Y": 0.2604
         },
         "BottomRight": {
-          "X": 0.8000,
-          "Y": 0.9000
+          "X": 0.7266,
+          "Y": 0.7646
         },
         "BottomLeft": {
-          "X": 0.2000,
-          "Y": 0.9000
+          "X": 0.2953,
+          "Y": 0.7792
         }
       }
     }
   },
   "Audio": {
-    "IsEnabled": true,
+    "IsEnabled": false,
     "Effect": "HitOnly",
     "EffectVolume": 50,
     "SGA": {
-      "IsEnabled": true,
+      "IsEnabled": false,
       "IsStereo": true,
       "FocusOnTarget": false,
       "Volume": 50,
