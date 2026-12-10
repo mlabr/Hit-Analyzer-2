@@ -10,8 +10,6 @@ namespace HitAnalyzer2.Services.Exporting
 {
     internal static class ShootLogExportService
     {
-        private static readonly CultureInfo NumberCulture = CultureInfo.GetCultureInfo("cs-CZ");
-
         internal static string Export(ShootingSessionService.CompletedSession session)
         {
             string directory = Path.Combine(AppContext.BaseDirectory, "Exports");
@@ -61,8 +59,8 @@ namespace HitAnalyzer2.Services.Exporting
             writer.WriteLine($"Target type: {session.Target.TargetType}");
             if (session.Target.MarkedRingPoints is { } markedRing)
                 writer.WriteLine($"Marked ring: {Number(markedRing)}");
-            writer.WriteLine($"Physical distance (m): {session.Info.RealRange.ToString(NumberCulture)}");
-            writer.WriteLine($"Simulated distnce (m): {session.Info.SimulatedRange.ToString(NumberCulture)}");
+            writer.WriteLine($"Physical distance (m): {session.Info.RealRange.ToString(CultureInfo.InvariantCulture)}");
+            writer.WriteLine($"Simulated distnce (m): {session.Info.SimulatedRange.ToString(CultureInfo.InvariantCulture)}");
             writer.WriteLine($"Elapsed (ms): {Milliseconds(session.Elapsed)}");
             writer.WriteLine($"Time limit (ms): {(session.TimeLimit is { } limit ? Milliseconds(limit) : "")}");
             writer.WriteLine($"Hit limit: {session.HitLimit?.ToString(CultureInfo.InvariantCulture)}");
@@ -136,7 +134,7 @@ namespace HitAnalyzer2.Services.Exporting
             return name.Length == 0 ? "Unknown" : name;
         }
 
-        private static string Number(double? value) => value?.ToString("0.#", NumberCulture) ?? "";
+        private static string Number(double? value) => value?.ToString("0.#", CultureInfo.InvariantCulture) ?? "";
 
         private static string Milliseconds(TimeSpan value) =>
             ((long)value.TotalMilliseconds).ToString(CultureInfo.InvariantCulture);
