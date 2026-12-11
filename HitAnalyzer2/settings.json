@@ -1,5 +1,5 @@
 {
-  "Language": "cs",
+  "Language": "en",
   "Theme": "System",
   "Shooting": {
     "Shooter": "Tuxer",
@@ -15,7 +15,7 @@
     "AimPathAfterTimeLimit": 2
   },
   "Camera": {
-    "DeviceId": "\\\\?\\usb#vid_1e2f\u0026pid_9801\u0026mi_00#6\u00261a040c39\u00261\u00260000#{e5323777-f976-4f5b-9b55-b94699c46e44}\\global",
+    "DeviceId": "\\\\?\\usb#vid_045e\u0026pid_0779\u0026mi_00#6\u002622fbc4d2\u00260\u00260000#{e5323777-f976-4f5b-9b55-b94699c46e44}\\global",
     "DeviceIndex": null,
     "Mode": {
       "Width": 640,
@@ -82,27 +82,27 @@
     "Calibration": {
       "Corners": {
         "TopLeft": {
-          "X": 0.2891,
-          "Y": 0.2625
+          "X": 0.2781,
+          "Y": 0.0833
         },
         "TopRight": {
-          "X": 0.6969,
-          "Y": 0.2604
+          "X": 0.7641,
+          "Y": 0.2062
         },
         "BottomRight": {
-          "X": 0.7266,
-          "Y": 0.7646
+          "X": 0.7797,
+          "Y": 0.8667
         },
         "BottomLeft": {
-          "X": 0.2953,
-          "Y": 0.7792
+          "X": 0.2391,
+          "Y": 0.8792
         }
       }
     }
   },
   "Audio": {
-    "IsEnabled": false,
-    "Effect": "HitOnly",
+    "IsEnabled": true,
+    "Effect": "Spotter12Directions",
     "EffectVolume": 50,
     "SGA": {
       "IsEnabled": false,
