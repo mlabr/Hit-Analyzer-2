@@ -92,11 +92,10 @@ namespace HitAnalyzer2.ViewModels
             ShootingSettings = new ShootingSettingsViewModel(settings, shootingSession, recording, SaveConfiguration);
             shootingSession.SessionCompleted += session => _ = Task.Run(() => ExportSession(session));
             shootingSession.MonoscopeHitEvaluated += position =>
-                Dispatcher.UIThread.Post(async () =>
-                {
-                    AudioSettings.PlayHit(null);
-                    await AppLink.SendMonoscopeHitAsync(position);
-                });
+            {
+                _ = AppLink.SendMonoscopeHitAsync(position);
+                Dispatcher.UIThread.Post(() => AudioSettings.PlayHit(null));
+            };
             shootingSession.HitRecorded += (hit, target) =>
                 Dispatcher.UIThread.Post(() => AudioSettings.PlayHit(hit, target));
             shootingSession.SessionRunningChanged += running =>

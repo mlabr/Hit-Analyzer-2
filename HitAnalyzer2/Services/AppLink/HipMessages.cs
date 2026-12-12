@@ -44,11 +44,11 @@ namespace HitAnalyzer2.Services.AppLink
             return coordinate < 0 && magnitude != "0.0" ? $"N{magnitude}" : magnitude;
         }
 
-        public static string GetMonoscopeHit(double x, double y) =>
-            FormattableString.Invariant($"HA-0101-{Sid}-{x:0000.0}-{y:0000.0}");
+        public static string GetMonoscopeHit(string sid, double x, double y) =>
+            FormattableString.Invariant($"HA-0101-{sid}-{x:0000.0}-{y:0000.0}");
 
-        public static string GetMonoscopeOutOfRange() =>
-            $"HA-0199-{Sid}-Hit is out of range.";
+        public static string GetMonoscopeOutOfRange(string sid) =>
+            $"HA-0199-{sid}-Hit is out of range.";
 
 
 
@@ -56,8 +56,8 @@ namespace HitAnalyzer2.Services.AppLink
 
 
 		//200
-		public static string GetTest() =>
-            $"HA-0200-{Sid}-Hello world!";
+		public static string GetTest(string sid) =>
+            $"HA-0200-{sid}-Hello world!";
 
 
 

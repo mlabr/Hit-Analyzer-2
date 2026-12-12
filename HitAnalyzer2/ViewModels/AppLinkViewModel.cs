@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HitAnalyzer2.Models;
@@ -18,6 +19,8 @@ namespace HitAnalyzer2.ViewModels
     {
         private readonly AppLinkService _appLinkService = new();
         private readonly HipListener _listener;
+        private sealed record SendConfiguration(AppLinkSettings? Settings, string? Error);
+        private volatile SendConfiguration? _sendConfiguration;
         private readonly Queue<string> _traffic = new(TrafficCapacity);
         private const int TrafficCapacity = 500;
         private const int MaxPayloadLength = 1024;
@@ -40,6 +43,13 @@ namespace HitAnalyzer2.ViewModels
             LocalAddress = settings.LocalAddress;
             DestinationAddress = settings.DestinationAddress;
             Sid = settings.Sid;
+            RefreshSendConfiguration();
+            PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName is nameof(IsEnabled) or nameof(ReceivePort) or nameof(DestinationPort)
+                    or nameof(LocalAddress) or nameof(DestinationAddress) or nameof(Sid))
+                    RefreshSendConfiguration();
+            };
         }
 
         partial void OnIsEnabledChanged(bool value) => ConfigureListener();
@@ -90,7 +100,7 @@ namespace HitAnalyzer2.ViewModels
         }
 
         [RelayCommand]
-        private Task SendTestAsync() => SendAsync(HipMessages.GetTest());
+        private Task SendTestAsync() => SendAsync(HipMessages.GetTest);
 
         [RelayCommand]
         private void ClearConsole()
@@ -100,28 +110,57 @@ namespace HitAnalyzer2.ViewModels
         }
 
         internal Task SendMonoscopeHitAsync(Position? position) =>
-            SendAsync(position is null
-                ? HipMessages.GetMonoscopeOutOfRange()
-                : HipMessages.GetMonoscopeHit(position.X, position.Y));
+            SendAsync(sid => position is null
+                ? HipMessages.GetMonoscopeOutOfRange(sid)
+                : HipMessages.GetMonoscopeHit(sid, position.X, position.Y));
 
-        private async Task SendAsync(string message)
+        private void RefreshSendConfiguration()
         {
-            if (!IsEnabled)
-                return;
-
+            // Publish a complete snapshot for hits evaluated on the camera thread.
             try
             {
-                var settings = GetConfiguration();
-                await _appLinkService.SendAsync(settings, message);
-                LogTraffic("SENT", message);
+                _sendConfiguration = IsEnabled ? new(GetConfiguration(), null) : null;
             }
-            catch (Exception ex) when (ex is JsonException or SocketException)
+            catch (JsonException ex)
             {
-                LogTraffic("ERROR", ex.Message);
+                _sendConfiguration = new(null, ex.Message);
             }
         }
 
-        private void LogTraffic(string direction, string message)
+        private async Task SendAsync(Func<string, string> createMessage)
+        {
+            var configuration = _sendConfiguration;
+            if (configuration is null)
+                return;
+
+            if (configuration.Settings is not { } settings)
+            {
+                LogSendResult("ERROR", configuration.Error!);
+                return;
+            }
+
+            string message = createMessage(settings.Sid);
+            try
+            {
+                await _appLinkService.SendAsync(settings, message).ConfigureAwait(false);
+                LogSendResult("SENT", message);
+            }
+            catch (SocketException ex)
+            {
+                LogSendResult("ERROR", ex.Message);
+            }
+        }
+
+        private void LogSendResult(string direction, string message)
+        {
+            var timestamp = DateTime.Now;
+            if (Dispatcher.UIThread.CheckAccess())
+                LogTraffic(direction, message, timestamp);
+            else
+                Dispatcher.UIThread.Post(() => LogTraffic(direction, message, timestamp));
+        }
+
+        private void LogTraffic(string direction, string message, DateTime? timestamp = null)
         {
             if (message.Length > MaxPayloadLength)
                 message = message[..MaxPayloadLength] + "…";
@@ -136,7 +175,7 @@ namespace HitAnalyzer2.ViewModels
             }
             if (_traffic.Count == TrafficCapacity)
                 _traffic.Dequeue();
-            _traffic.Enqueue(FormattableString.Invariant($"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}  {direction,-8}  {display}"));
+            _traffic.Enqueue(FormattableString.Invariant($"{timestamp ?? DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}  {direction,-8}  {display}"));
             OnPropertyChanged(nameof(TrafficText));
         }
 

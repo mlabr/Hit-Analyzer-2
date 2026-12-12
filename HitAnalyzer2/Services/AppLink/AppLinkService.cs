@@ -13,7 +13,7 @@ namespace HitAnalyzer2.Services.AppLink
             var payload = Encoding.UTF8.GetBytes(message);
 
             using var client = new UdpClient(destination.AddressFamily);
-            await client.SendAsync(payload, payload.Length, destination);
+            await client.SendAsync(payload, payload.Length, destination).ConfigureAwait(false);
         }
     }
 }
